@@ -77,6 +77,7 @@
         :disabled="!chat.room?.id || chat.isLoadingMessages || chat.awaitingAi"
         :uploading="chat.isUploadingImage"
         :progress="chat.imageUploadProgress ?? undefined"
+        :initial-text="initialDraft"
         @send-text="handleSendText"
         @send-image="handleSendImage"
       />
@@ -114,6 +115,8 @@ const ui = useUiStore()
 const productsStore = useProductsStore()
 const cart = useCartStore()
 const wsStatus = ref<WsStatus>('idle')
+
+const initialDraft = chat.consumeDraftMessage()
 
 const connectionLabel = computed(() => {
   switch (wsStatus.value) {

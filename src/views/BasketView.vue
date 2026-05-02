@@ -43,6 +43,17 @@
           <ShoppingCartIcon :size="20" />
           <span>Buyurtma berish</span>
         </button>
+        <button class="btn btnAi" type="button" @click="analyzeBasket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+            <rect x="4" y="8" width="16" height="11" rx="3"/>
+            <circle cx="9" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+            <circle cx="15" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+            <path d="M12 8V5"/>
+            <circle cx="12" cy="4" r="1" fill="currentColor" stroke="none"/>
+            <path d="M4 12H2M22 12h-2"/>
+          </svg>
+          <span>AI tahlil</span>
+        </button>
       </div>
     </div>
 
@@ -249,6 +260,7 @@ import { nominatimReverseGeocode } from '../utils/nominatim'
 import { openExternalUrl } from '../utils/openExternalUrl'
 import { haversineKm, pickNearestBranch, sortBranchesByDistance } from '../utils/distance'
 import ShoppingCartIcon from '../components/icons/ShoppingCartIcon.vue'
+import { useChatStore } from '../stores/chat'
 
 // Leaflet is ~150KB + ~14KB CSS; load it only when checkout actually needs
 // a map (DELIVERY picker or PICK_UP preview). Splits it out of the main bundle.
@@ -256,6 +268,13 @@ const LocationPicker = defineAsyncComponent(() => import('../components/Location
 const BranchMapPreview = defineAsyncComponent(() => import('../components/BranchMapPreview.vue'))
 
 const router = useRouter()
+const chatStore = useChatStore()
+
+function analyzeBasket() {
+  const names = cart.items.map((i) => i.productName).join(', ')
+  chatStore.setDraftMessage(`Mening savatimda: ${names}. Bular bir-biriga mos keladimi? Birga qo'llash mumkinmi, va to'g'ri tartib qanday?`)
+  router.push('/chat')
+}
 const ui = useUiStore()
 const auth = useAuthStore()
 const cart = useCartStore()
@@ -524,6 +543,15 @@ async function placeOrder() {
   background: var(--color-primary);
   color: #fff;
   border: none;
+}
+
+.btnAi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+  border: 1.5px solid rgba(47, 115, 80, 0.2);
 }
 
 .btnOrder {

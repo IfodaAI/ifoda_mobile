@@ -56,14 +56,26 @@
             <p class="priceValue">{{ formatPrice(selectedPrice) }}</p>
           </div>
 
-          <button
-            class="add"
-            type="button"
-            :disabled="!selectedSku"
-            @click="handleAddToCart"
-          >
-            Savatga qo‘shish
-          </button>
+          <div class="actionRow">
+            <button
+              class="add"
+              type="button"
+              :disabled="!selectedSku"
+              @click="handleAddToCart"
+            >
+              Savatga qo’shish
+            </button>
+            <button class="askAi" type="button" @click="askAi" aria-label="AI dan so’rash">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                <rect x="4" y="8" width="16" height="11" rx="3"/>
+                <circle cx="9" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="15" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+                <path d="M12 8V5"/>
+                <circle cx="12" cy="4" r="1" fill="currentColor" stroke="none"/>
+                <path d="M4 12H2M22 12h-2"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -77,16 +89,19 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useUiStore } from '../stores/ui'
 import { humanizeApiError, isGloballyHandled } from '../utils/errors'
 import type { Product } from '../api/products'
 import { useProductsStore } from '../stores/products'
 import { useCartStore } from '../stores/cart'
+import { useChatStore } from '../stores/chat'
 import { sanitizeRichHtml } from '../utils/sanitize'
 
 const route = useRoute()
+const router = useRouter()
 const ui = useUiStore()
+const chatStore = useChatStore()
 const productsStore = useProductsStore()
 const cart = useCartStore()
 
@@ -171,6 +186,15 @@ async function handleAddToCart() {
     1
   )
   ui.toast('Savatga qo‘shildi.', 'success', 2200, { label: 'Savat', to: '/basket' })
+}
+
+function askAi() {
+  if (!product.value) return
+  const name = product.value.name
+  const sku = selectedSku.value
+  const skuInfo = sku ? ` (${sku.quantity} ${sku.unit})` : ''
+  chatStore.setDraftMessage(`"${name}"${skuInfo} haqida batafsil ma'lumot bering: qanday ishlatiladi, dozasi, qaysi ekinlarga mos keladi?`)
+  router.push('/chat')
 }
 
 onMounted(() => load(false))
@@ -360,9 +384,14 @@ onMounted(() => load(false))
   letter-spacing: -0.3px;
 }
 
-.add {
+.actionRow {
   margin-top: 12px;
-  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.add {
+  flex: 1;
   border: none;
   border-radius: 16px;
   padding: 12px 14px;
@@ -375,6 +404,23 @@ onMounted(() => load(false))
 .add:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.askAi {
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+  border-radius: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.askAi:active {
+  opacity: 0.75;
 }
 
 .section {

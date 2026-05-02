@@ -436,6 +436,18 @@ export const useChatStore = defineStore('chat', () => {
   /**
    * Chatni reset qilish
    */
+  const draftMessage = ref('')
+
+  function setDraftMessage(text: string) {
+    draftMessage.value = text
+  }
+
+  function consumeDraftMessage(): string {
+    const text = draftMessage.value
+    draftMessage.value = ''
+    return text
+  }
+
   function reset() {
     room.value = null
     messages.value = []
@@ -481,6 +493,9 @@ export const useChatStore = defineStore('chat', () => {
     setAiStatus: (s: AiStatusEvent | null) => {
       aiStatus.value = s
     },
+    draftMessage,
+    setDraftMessage,
+    consumeDraftMessage,
     reset,
   }
 })

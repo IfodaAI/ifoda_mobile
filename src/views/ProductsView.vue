@@ -13,47 +13,38 @@
 
       <div class="toolbar">
         <div class="search">
-          <!-- Use inline SVG: Unicode glyphs render as tofu on some iOS fonts -->
           <svg class="sIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path
-              d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M16.2 16.2 21 21"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.2 16.2 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <input v-model="q" class="sInput" type="text" placeholder="Qidirish..." />
         </div>
-        <button class="filter" type="button" @click="reload(true)">
+        <button class="filter" type="button" @click="reload(true)" aria-label="Yangilash">
           <svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path
-              d="M20 12a8 8 0 1 1-2.34-5.66"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M20 4v6h-6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+            <path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Yangilash</span>
+        </button>
+        <button class="filter calcTrigger" type="button" @click="showDosage = true" aria-label="Doza kalkulyatori">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="rIcon" aria-hidden="true">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Daily AI tip -->
+      <div v-if="tip && !tipDismissed" class="tip">
+        <div class="tipContent">
+          <svg class="tipIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path v-if="tip.icon === 'sun'" d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M3 12h1M20 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>
+            <path v-else-if="tip.icon === 'rain'" d="M7 15a4 4 0 0 1 .6-7.96A6 6 0 0 1 19 9.5 3.5 3.5 0 0 1 18.5 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/>
+            <path v-else-if="tip.icon === 'wind'" d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>
+            <path v-else d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M3 12h1M20 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>
+          </svg>
+          <p class="tipText">{{ tip.tip }}</p>
+        </div>
+        <button class="tipClose" type="button" @click="tipDismissed = true" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="12" height="12"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -147,6 +138,8 @@
       </div>
     </div>
   </div>
+
+  <DosageCalculator v-model="showDosage" />
 </template>
 
 <script setup lang="ts">
@@ -159,11 +152,17 @@ import { useProductsStore } from '../stores/products'
 import { isGloballyHandled } from '../utils/errors'
 import WeatherIcon from '../components/WeatherIcon.vue'
 import BasketTopButton from '../components/BasketTopButton.vue'
+import DosageCalculator from '../components/DosageCalculator.vue'
+import { getDailyTip, type DailyTipResponse } from '../api/aiFeatures'
 
 const ui = useUiStore()
 const appLocation = useAppLocationStore()
 
 const weatherWmo = computed(() => appLocation.weather?.wmoCode ?? -1)
+
+const showDosage = ref(false)
+const tip = ref<DailyTipResponse | null>(null)
+const tipDismissed = ref(false)
 
 const weatherTemp = computed(() => {
   const w = appLocation.weather
@@ -375,6 +374,19 @@ onBeforeUnmount(() => {
   document.documentElement.style.overflow = prevHtmlOverflow
 })
 
+async function fetchTip() {
+  try {
+    const w = appLocation.weather
+    tip.value = await getDailyTip({
+      region: appLocation.placeLabel || undefined,
+      temp_c: w?.tempC ?? undefined,
+      weather_code: w?.wmoCode ?? undefined,
+    })
+  } catch {
+    // silent — tip is optional
+  }
+}
+
 onMounted(async () => {
   // If route has ?ids=<id1,id2>, show only those products (recommendations)
   const idsStr = typeof route.query.ids === 'string' ? route.query.ids : ''
@@ -386,6 +398,7 @@ onMounted(async () => {
   }
   await loadSubcategories()
   await reload(false)
+  fetchTip()
 
   // Auto fetchMore when sentinel enters viewport
   io = new IntersectionObserver(
@@ -576,6 +589,58 @@ onUnmounted(() => {
 
 .filter:active {
   transform: translateY(1px);
+}
+
+.calcTrigger {
+  color: var(--color-primary);
+  border-color: var(--color-primary-50);
+  background: var(--color-primary-50);
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--color-primary-50);
+  border: 1px solid rgba(47, 115, 80, 0.14);
+  border-radius: 12px;
+  padding: 10px 10px 10px 12px;
+  margin-top: 2px;
+}
+
+.tipContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tipIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  margin-top: 1px;
+}
+
+.tipText {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-primary-600);
+  font-weight: 500;
+}
+
+.tipClose {
+  border: none;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
 }
 
 .chips {

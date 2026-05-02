@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { Capacitor } from '@capacitor/core'
 import { devWarn } from '../utils/devLog'
 import {
@@ -54,11 +54,16 @@ import {
   CameraSource,
 } from '@capacitor/camera'
 
-defineProps<{
+const props = defineProps<{
   disabled?: boolean
   uploading?: boolean
   progress?: number
+  initialText?: string
 }>()
+
+onMounted(() => {
+  if (props.initialText) text.value = props.initialText
+})
 
 const emit = defineEmits<{
   'send-text': [text: string]
@@ -66,7 +71,7 @@ const emit = defineEmits<{
 }>()
 
 const text = ref('')
-const fileInput = ref<HTMLInputElement>()
+const fileInput = ref<HTMLInputElement | null>(null)
 const imageError = ref('')
 
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024
