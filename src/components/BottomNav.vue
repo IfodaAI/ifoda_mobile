@@ -106,36 +106,51 @@ function isActive(path: string) {
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow:
+    0 -4px 20px rgba(0, 0, 0, 0.05),
+    0 8px 28px rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(14px);
   z-index: 9000;
 }
 
 .item {
-  display: grid;
-  place-items: center;
-  padding: 6px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 8px 6px;
   text-decoration: none;
   color: var(--color-muted);
   border-radius: 14px;
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.15s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    color 0.18s ease,
+    transform 0.15s ease;
+  position: relative;
 }
 
 .item:active {
   transform: translateY(1px);
 }
 
-.item.active {
-  background: rgba(22, 163, 74, 0.10);
+/* Rang o'zgaradi, fon yo'q — minimalist uslub */
+.item:not(.item--ai).active {
+  background: transparent;
   color: var(--color-primary);
+}
+
+/* Faol holat uchun kichik dot-indicator */
+.item:not(.item--ai).active::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-primary);
 }
 
 .icon {
