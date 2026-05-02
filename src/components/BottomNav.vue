@@ -97,54 +97,53 @@ function isActive(path: string) {
 <style scoped>
 .nav {
   position: fixed;
-  left: 10px;
-  right: 10px;
-  bottom: calc(4px + var(--safe-area-inset-bottom, 0px));
-  min-height: 64px;
+  left: 12px;
+  right: 12px;
+  bottom: calc(8px + var(--safe-area-inset-bottom, 0px));
+  height: 60px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 70px 1fr;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 0 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(15, 23, 42, 0.05);
   box-shadow:
-    0 -4px 20px rgba(0, 0, 0, 0.05),
-    0 8px 28px rgba(15, 23, 42, 0.10);
-  backdrop-filter: blur(14px);
+    0 -4px 20px rgba(0, 0, 0, 0.04),
+    0 8px 28px rgba(15, 23, 42, 0.09);
+  backdrop-filter: blur(16px);
   z-index: 9000;
+  /* overflow default visible — FAB tepaga chiqadi */
 }
 
 .item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 6px 8px 6px;
+  justify-content: center;
+  padding: 4px 8px;
   text-decoration: none;
   color: var(--color-muted);
-  border-radius: 14px;
+  border-radius: 12px;
   transition:
     color 0.18s ease,
     transform 0.15s ease;
   position: relative;
 }
 
-.item:active {
+.item:active:not(.item--ai) {
   transform: translateY(1px);
 }
 
-/* Rang o'zgaradi, fon yo'q — minimalist uslub */
 .item:not(.item--ai).active {
   background: transparent;
   color: var(--color-primary);
 }
 
-/* Faol holat uchun kichik dot-indicator */
 .item:not(.item--ai).active::after {
   content: '';
   position: absolute;
-  bottom: 0px;
+  bottom: 1px;
   left: 50%;
   transform: translateX(-50%);
   width: 4px;
@@ -160,26 +159,46 @@ function isActive(path: string) {
 
 .label {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.15px;
 }
 
-/* --- markaziy AI: doim solid yashil, oq icon --- */
+/* === FAB: Ko'tarilgan AI tugmasi === */
 .item--ai {
-  padding: 10px 20px 8px;
-  min-width: 84px;
-  border-radius: 999px;
-  border: none;
-  background: var(--color-primary);
+  /* nav balandligi 60px → markaz 30px; -22px transform → 22px tepaga chiqadi */
+  transform: translateY(-22px);
+  justify-self: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  padding: 0;
+
+  /* "Premium Eco": to'q yashildan yalpiz-yashilga */
+  background: linear-gradient(145deg, #00843D 0%, #10b981 100%);
+  border: 3px solid rgba(255, 255, 255, 0.95);
   color: #fff;
-  box-shadow: 0 4px 18px rgba(5, 150, 105, 0.35);
+
+  box-shadow:
+    0 10px 32px rgba(0, 132, 61, 0.42),
+    0 4px 10px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
-.item--ai:not(.active) {
-  background: var(--color-primary-600);
-  box-shadow: 0 3px 12px rgba(4, 120, 87, 0.28);
-  color: #fff;
+.item--ai:active {
+  transform: translateY(-20px);
+  box-shadow:
+    0 5px 16px rgba(5, 150, 105, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.10);
+}
+
+.item--ai.active {
+  box-shadow:
+    0 12px 36px rgba(0, 132, 61, 0.52),
+    0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
 .item--ai .icon--ai {
@@ -188,17 +207,9 @@ function isActive(path: string) {
 }
 
 .item--ai .label--ai {
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 0.35px;
-}
-
-.item--ai.active {
-  background: linear-gradient(145deg, var(--color-primary) 0%, var(--color-primary-600) 100%);
-  color: #fff;
-  box-shadow:
-    0 8px 24px rgba(5, 150, 105, 0.40),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  letter-spacing: 0.4px;
 }
 </style>

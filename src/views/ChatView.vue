@@ -27,7 +27,31 @@
       </div>
       <div v-else-if="chat.messages.length === 0" class="empty">
         <div class="empty-card">
-          <p class="empty-title">Agro kimyo bo‘yicha tezkor maslahat</p>
+          <!-- "Tabiat energiyasi": yashildan olovrang/sariqqa — Ifoda AI logotipi -->
+          <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="agroGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00843D" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12 3v3M12 18v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M3 12h3M18 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"
+              fill="none"
+              stroke="url(#agroGrad)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
+              fill="none"
+              stroke="url(#agroGrad)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <p class="empty-title">Agro kimyo bo’yicha tezkor maslahat</p>
           <p class="empty-sub">
             Savolingizni yozing yoki rasm yuboring — mutaxassis javob beradi.
           </p>
@@ -517,10 +541,8 @@ async function handleLogout() {
   position: fixed;
   left: 0;
   right: 0;
-  /* Sits above BottomNav (which itself is `4px + safe-area-bottom` above
-     the viewport edge, 64px tall). `78px + safe-area-bottom` keeps a ~10px
-     gap between the dock and the nav pill on every device. */
-  bottom: calc(78px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+  /* BottomNav: 8px bottom + 60px height = 68px top edge. 80px gives ~12px gap. */
+  bottom: calc(80px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
   z-index: 8500;
 }
 
@@ -562,11 +584,17 @@ async function handleLogout() {
 .empty-card {
   width: min(520px, 100%);
   background: var(--color-surface);
-  border: 1px solid rgba(22, 163, 74, 0.28);
   border-radius: var(--radius-lg);
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
+  padding: 20px 16px 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
   text-align: left;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin-bottom: 14px;
 }
 
 .empty-title {
@@ -595,7 +623,7 @@ async function handleLogout() {
   padding: 6px 10px;
   border-radius: 999px;
   background: var(--color-primary-50);
-  border: 1px solid rgba(22, 163, 74, 0.14);
+  border: 1px solid rgba(5, 150, 105, 0.16);
   color: var(--color-text);
 }
 

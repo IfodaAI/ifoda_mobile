@@ -149,9 +149,8 @@ body {
 }
 
 .app-shell.with-nav {
-  /* BottomNav sits 4px above the home-indicator safe area (see BottomNav.vue):
-     64px (nav) + 4px (gap) + 18px (breathing) + safe-area-bottom ≈ 86px. */
-  padding-bottom: calc(86px + var(--safe-bottom, 0px));
+  /* BottomNav: 60px (nav) + 8px (gap) + 22px (FAB raise) + breathing ≈ 96px */
+  padding-bottom: calc(96px + var(--safe-bottom, 0px));
 }
 
 /* TopBar balandligi shellStyle orqali (paddingTop) */
