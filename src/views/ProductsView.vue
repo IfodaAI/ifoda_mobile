@@ -659,6 +659,8 @@ onUnmounted(() => {
   gap: 12px;
   width: 100%;
   text-align: left;
+  border: none;
+  outline: none;
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
