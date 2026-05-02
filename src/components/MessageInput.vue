@@ -65,6 +65,8 @@ onMounted(() => {
   if (props.initialText) text.value = props.initialText
 })
 
+defineExpose({ triggerImagePick: () => handlePickImage() })
+
 const emit = defineEmits<{
   'send-text': [text: string]
   'send-image': [file: File]

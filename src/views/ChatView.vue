@@ -73,7 +73,22 @@
       <div v-if="aiStatusMessage" class="ai-status-dock">
         {{ aiStatusMessage }}
       </div>
+      <div class="quick-chips" aria-label="Tez savollar">
+        <button
+          v-for="chip in quickChips"
+          :key="chip.label"
+          class="qchip"
+          :class="{ 'qchip--cam': chip.camera }"
+          type="button"
+          :disabled="chat.awaitingAi || !chat.room?.id"
+          @click="chip.camera ? triggerCamera() : handleSendText(chip.message)"
+        >
+          <span class="qchip-icon" aria-hidden="true">{{ chip.icon }}</span>
+          {{ chip.label }}
+        </button>
+      </div>
       <MessageInput
+        ref="msgInputRef"
         :disabled="!chat.room?.id || chat.isLoadingMessages || chat.awaitingAi"
         :uploading="chat.isUploadingImage"
         :progress="chat.imageUploadProgress ?? undefined"
@@ -151,6 +166,21 @@ const ws = useWebSocket({
 
 const listEl = ref<HTMLElement | null>(null)
 const dockEl = ref<HTMLElement | null>(null)
+const msgInputRef = ref<{ triggerImagePick: () => void } | null>(null)
+
+const quickChips = [
+  { icon: '📷', label: 'Rasm', camera: true, message: '' },
+  { icon: '🔍', label: 'Kasallik aniqlash', camera: false, message: "Ekinimda kasallik belgilari bor. Aniqlashga yordam ber — rasm yuboray." },
+  { icon: '🐛', label: 'Hasharot', camera: false, message: "Ekinimda hasharot/zararkunanda paydo bo'ldi. Qanday dori qo'llashim kerak?" },
+  { icon: '🌱', label: "O'g'it maslahat", camera: false, message: "Ekinlarimga qaysi o'g'it va qancha miqdorda berish kerak? Ekin turini va bosqichini ayting deb so'rang." },
+  { icon: '💧', label: "Sug'orish", camera: false, message: "Bugungi ob-havo va ekin turiga qarab sug'orish vaqti va miqdori haqida maslahat ber." },
+  { icon: '🌿', label: 'Profilaktika', camera: false, message: "Kasallik va zararkunandalardan oldindan himoya qilish uchun qanday choralar ko'rish kerak?" },
+  { icon: '⏱️', label: 'Ekish vaqti', camera: false, message: "Hozirgi mavsum va hududim uchun qaysi ekinlarni ekish vaqti keldi?" },
+]
+
+function triggerCamera() {
+  msgInputRef.value?.triggerImagePick()
+}
 const isPreservingScroll = ref(false)
 const visibleCount = ref(RENDER_WINDOW)
 const userScrolledUp = ref(false)
@@ -582,6 +612,57 @@ async function handleLogout() {
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
+}
+
+.quick-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 0 12px 10px;
+  scrollbar-width: none;
+}
+
+.quick-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.qchip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.qchip:active:not(:disabled) {
+  background: var(--color-primary-50);
+  border-color: rgba(47, 115, 80, 0.25);
+}
+
+.qchip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qchip--cam {
+  background: var(--color-primary-50);
+  border-color: rgba(47, 115, 80, 0.2);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.qchip-icon {
+  font-size: 14px;
+  line-height: 1;
 }
 
 .ai-status-dock {
