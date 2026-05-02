@@ -51,14 +51,14 @@ function go() {
   height: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: var(--color-primary);
+  background: var(--color-accent);
   color: #fff;
   font-size: 11px;
   font-weight: 900;
   display: grid;
   place-items: center;
   border: 2px solid #fff;
-  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
 }
 </style>
 

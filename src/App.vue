@@ -91,18 +91,21 @@ onMounted(async () => {
 <style>
 :root {
   /* Brand: IFODA AGRO KIMYO HIMOYA (green/white) */
-  --color-primary: #16a34a;
-  --color-primary-600: #15803d;
-  --color-primary-50: #f0fdf4;
+  --color-primary: #059669;
+  --color-primary-600: #047857;
+  --color-primary-50: #ecfdf5;
 
-  --color-bg: #f6f7f8;
+  --color-accent: #F97316;
+  --color-accent-light: #FFF7ED;
+
+  --color-bg: #F4F7F6;
   --color-surface: #ffffff;
   --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-border: rgba(15, 23, 42, 0.10);
+  --color-muted: #6B7280;
+  --color-border: rgba(15, 23, 42, 0.08);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.10);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.11);
   --radius-lg: 16px;
 
   /* iOS safe-area (notch/Dynamic Island/home indicator) — default to env(). */
@@ -146,9 +149,8 @@ body {
 }
 
 .app-shell.with-nav {
-  /* BottomNav sits 4px above the home-indicator safe area (see BottomNav.vue),
-     so the shell must reserve: 64px (nav) + 4px (gap) + 18px (breathing) +
-     safe-area-bottom = 86px + safe-area-bottom. */
+  /* BottomNav sits 4px above the home-indicator safe area (see BottomNav.vue):
+     64px (nav) + 4px (gap) + 18px (breathing) + safe-area-bottom ≈ 86px. */
   padding-bottom: calc(86px + var(--safe-bottom, 0px));
 }
 

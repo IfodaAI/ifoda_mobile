@@ -481,9 +481,8 @@ onUnmounted(() => {
 
 .header {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   padding: 14px;
 }
 
@@ -609,20 +608,21 @@ onUnmounted(() => {
 }
 
 .chip {
-  border: 1px solid rgba(22, 163, 74, 0.14);
-  background: var(--color-primary-50);
-  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
   border-radius: 999px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .chip.active {
-  border-color: rgba(22, 163, 74, 0.28);
-  background: rgba(22, 163, 74, 0.12);
-  color: var(--color-primary-600);
+  border-color: transparent;
+  background: var(--color-primary);
+  color: #fff;
 }
 
 .grid {
@@ -659,10 +659,9 @@ onUnmounted(() => {
   gap: 12px;
   width: 100%;
   text-align: left;
-  border: 1px solid var(--color-border);
   background: var(--color-surface);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   padding: 12px;
   cursor: pointer;
 }
@@ -675,10 +674,9 @@ onUnmounted(() => {
   height: 88px;
   border-radius: 16px;
   background:
-    radial-gradient(120px 80px at 20% 20%, rgba(22, 163, 74, 0.26), transparent 55%),
-    radial-gradient(120px 80px at 80% 60%, rgba(22, 163, 74, 0.16), transparent 55%),
+    radial-gradient(120px 80px at 20% 20%, rgba(5, 150, 105, 0.22), transparent 55%),
+    radial-gradient(120px 80px at 80% 60%, rgba(5, 150, 105, 0.12), transparent 55%),
     #fff;
-  border: 1px solid rgba(22, 163, 74, 0.14);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -697,8 +695,8 @@ onUnmounted(() => {
   color: var(--color-primary-600);
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(22, 163, 74, 0.10);
-  border: 1px solid rgba(22, 163, 74, 0.18);
+  background: rgba(5, 150, 105, 0.10);
+  border: 1px solid rgba(5, 150, 105, 0.18);
 }
 
 .body {
@@ -728,9 +726,9 @@ onUnmounted(() => {
 }
 
 .price {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
-  color: var(--color-text);
+  color: var(--color-accent);
 }
 
 .tag {
@@ -739,8 +737,8 @@ onUnmounted(() => {
   color: var(--color-primary-600);
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(22, 163, 74, 0.10);
-  border: 1px solid rgba(22, 163, 74, 0.18);
+  background: rgba(5, 150, 105, 0.09);
+  border: 1px solid rgba(5, 150, 105, 0.18);
 }
 
 .empty {
@@ -752,9 +750,8 @@ onUnmounted(() => {
 .emptyCard {
   width: min(720px, 100%);
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(22, 163, 74, 0.18);
   background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   padding: 14px;
 }
 
