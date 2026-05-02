@@ -27,19 +27,14 @@
       </div>
       <div v-else-if="chat.messages.length === 0" class="empty">
         <div class="empty-card">
-          <!-- "Tabiat energiyasi": yashildan olovrang/sariqqa — Ifoda AI logotipi -->
-          <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <defs>
-              <linearGradient id="agroGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#00843D" />
-                <stop offset="100%" stop-color="#F59E0B" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z"
-              fill="url(#agroGrad)"
-            />
-          </svg>
+          <div class="empty-icon-wrap">
+            <svg viewBox="0 0 24 24" class="empty-icon" aria-hidden="true">
+              <path
+                d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
           <p class="empty-title">Agro kimyo bo’yicha tezkor maslahat</p>
           <p class="empty-sub">
             Savolingizni yozing yoki rasm yuboring — mutaxassis javob beradi.
@@ -579,11 +574,21 @@ async function handleLogout() {
   text-align: left;
 }
 
-.empty-icon {
+.empty-icon-wrap {
   width: 64px;
   height: 64px;
-  display: block;
-  margin-bottom: 14px;
+  border-radius: 18px;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+}
+
+.empty-icon {
+  width: 30px;
+  height: 30px;
+  color: #fff;
 }
 
 .empty-title {
