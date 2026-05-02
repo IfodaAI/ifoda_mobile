@@ -35,21 +35,14 @@
 
     <RouterLink
       class="item item--ai"
-      :class="['item--ai--' + aiVariant, { active: isActive('/chat') }]"
+      :class="{ active: isActive('/chat') }"
       to="/chat"
       aria-label="Ifoda AI maslahat"
     >
       <svg viewBox="0 0 24 24" class="icon icon--ai" aria-hidden="true">
-        <defs>
-          <linearGradient id="navAiGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#00843D" />
-            <stop offset="100%" stop-color="#F59E0B" />
-          </linearGradient>
-        </defs>
-        <!-- 4-qirrali yulduz (sparkle) — AI ramzi -->
         <path
           d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z"
-          :fill="aiVariant === 'a' ? 'currentColor' : 'url(#navAiGrad)'"
+          fill="currentColor"
         />
       </svg>
       <span class="label label--ai">AI</span>
@@ -83,9 +76,6 @@
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-
-// 🔧 PREVIEW: 'a', 'b' yoki 'c' ga o'zgartirib brauzerda ko'ring
-const aiVariant = 'c' as 'a' | 'b' | 'c'
 
 function isActive(path: string) {
   return route.path === path || route.path.startsWith(`${path}/`)
@@ -126,8 +116,8 @@ function isActive(path: string) {
   position: relative;
 }
 
-.item:active:not(.item--ai) {
-  transform: translateY(1px);
+.item:active {
+  transform: scale(0.92);
 }
 
 .item:not(.item--ai).active {
@@ -158,13 +148,10 @@ function isActive(path: string) {
   letter-spacing: 0.15px;
 }
 
-/* ================================================================
-   AI TUGMA — uch variant. aiVariant o'zgaruvchisini o'zgartiring.
-   ================================================================ */
-
+/* === AI tugmasi — sparkle yulduz, yashil === */
 .item--ai {
   justify-self: center;
-  transition: transform 0.15s ease, box-shadow 0.18s ease;
+  color: var(--color-primary);
 }
 
 .item--ai .icon--ai {
@@ -179,74 +166,7 @@ function isActive(path: string) {
   letter-spacing: 0.4px;
 }
 
-/* ---- A: Slim Pill — ko'tarilmagan, gradient fon, oq icon ---- */
-.item--ai--a {
-  min-width: 88px;
-  height: 40px;
-  border-radius: 999px;
-  padding: 0 16px;
-  background: linear-gradient(135deg, #00843D 0%, #10b981 100%);
-  border: none;
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(0, 132, 61, 0.32);
-}
-
-.item--ai--a:active {
-  transform: scale(0.96);
-}
-
-/* ---- B: Gradient Icon — transparent fon, gradient ikonka ---- */
-.item--ai--b {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: var(--color-primary);
-  padding: 4px 8px;
-  min-width: 70px;
-}
-
-.item--ai--b .label--ai {
-  background: linear-gradient(135deg, #00843D 0%, #F59E0B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.item--ai--b:active {
-  transform: scale(0.93);
-}
-
-/* ---- C: Glow Tab — tepa chiziq + gradient icon, Apple uslubi ---- */
-.item--ai--c {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: var(--color-primary);
-  padding: 4px 8px;
-  min-width: 70px;
-}
-
-.item--ai--c::before {
-  content: '';
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 3px;
-  border-radius: 0 0 4px 4px;
-  background: linear-gradient(90deg, #00843D, #F59E0B);
-  box-shadow: 0 2px 8px rgba(0, 132, 61, 0.55);
-}
-
-.item--ai--c .label--ai {
-  background: linear-gradient(135deg, #00843D 0%, #F59E0B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.item--ai--c:active {
-  transform: scale(0.93);
+.item--ai.active {
+  color: var(--color-primary-600);
 }
 </style>
