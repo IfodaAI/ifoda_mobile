@@ -2,17 +2,12 @@
   <div class="wrap">
     <div class="sticky">
       <div class="header">
-        <div class="headerRow">
-          <div class="weatherMain">
-            <WeatherIcon :wmo-code="weatherWmo" />
-            <div class="weatherCol">
-              <p class="weatherTitle">{{ weatherLine1 }}</p>
-              <p v-if="weatherLine2" class="weatherPlace">{{ weatherLine2 }}</p>
-            </div>
-          </div>
-          <BasketTopButton />
+        <WeatherIcon :wmo-code="weatherWmo" class="weatherIcon" />
+        <div class="weatherCol">
+          <p class="weatherTitle">{{ weatherLine1 }}</p>
+          <p v-if="weatherLine2" class="weatherPlace">{{ weatherLine2 }}</p>
         </div>
-        <p class="sub">Kerakli mahsulotni tez toping va buyurtma qiling.</p>
+        <BasketTopButton />
       </div>
 
       <div class="toolbar">
@@ -480,25 +475,16 @@ onUnmounted(() => {
 }
 
 .header {
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  padding: 14px;
-}
-
-.headerRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.weatherMain {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1;
+  gap: 8px;
+  padding: 4px 2px;
+}
+
+.weatherIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
 }
 
 .weatherCol {
@@ -508,28 +494,23 @@ onUnmounted(() => {
 
 .weatherTitle {
   margin: 0;
-  font-size: 17px;
-  font-weight: 900;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--color-text);
-  line-height: 1.25;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .weatherPlace {
-  margin: 4px 0 0 0;
-  font-size: 13px;
-  font-weight: 600;
+  margin: 1px 0 0 0;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--color-muted);
-  line-height: 1.35;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sub {
-  margin: 10px 0 0 0;
-  color: var(--color-muted);
-  font-size: 13px;
-  line-height: 1.45;
 }
 
 .toolbar {
