@@ -2,10 +2,11 @@
   <div class="wrap">
     <div class="sticky">
       <div class="header">
-        <WeatherIcon :wmo-code="weatherWmo" class="weatherIcon" />
-        <div class="weatherCol">
-          <p class="weatherTitle">{{ weatherLine1 }}</p>
-          <p v-if="weatherLine2" class="weatherPlace">{{ weatherLine2 }}</p>
+        <div class="weatherPill">
+          <WeatherIcon :wmo-code="weatherWmo" class="weatherPillIcon" />
+          <span class="weatherPillTemp">{{ weatherTemp }}</span>
+          <span class="weatherPillDivider"></span>
+          <span class="weatherPillCity">{{ weatherCity }}</span>
         </div>
         <BasketTopButton />
       </div>
@@ -164,15 +165,13 @@ const appLocation = useAppLocationStore()
 
 const weatherWmo = computed(() => appLocation.weather?.wmoCode ?? -1)
 
-const weatherLine1 = computed(() => {
+const weatherTemp = computed(() => {
   const w = appLocation.weather
-  if (!w) {
-    return appLocation.profileInitDone ? 'Ob-havo · —' : 'Ob-havo yuklanmoqda...'
-  }
-  return `${w.tempC}° · ${w.labelUz}`
+  if (!w) return appLocation.profileInitDone ? '—' : '...'
+  return `${w.tempC}°`
 })
 
-const weatherLine2 = computed(() => appLocation.placeLabel || '')
+const weatherCity = computed(() => appLocation.placeLabel || '...')
 const route = useRoute()
 const router = useRouter()
 const productsStore = useProductsStore()
@@ -477,40 +476,47 @@ onUnmounted(() => {
 .header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   padding: 4px 2px;
 }
 
-.weatherIcon {
+.weatherPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 7px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.weatherPillIcon {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 16px;
+  height: 16px;
 }
 
-.weatherCol {
-  min-width: 0;
-  flex: 1;
-}
-
-.weatherTitle {
-  margin: 0;
-  font-size: 14px;
+.weatherPillTemp {
+  font-size: 13px;
   font-weight: 700;
   color: var(--color-text);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.weatherPlace {
-  margin: 1px 0 0 0;
-  font-size: 11px;
+.weatherPillDivider {
+  width: 1px;
+  height: 12px;
+  background: var(--color-border);
+}
+
+.weatherPillCity {
+  font-size: 12px;
   font-weight: 500;
   color: var(--color-muted);
-  white-space: nowrap;
+  max-width: 90px;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .toolbar {
@@ -657,8 +663,8 @@ onUnmounted(() => {
   height: 88px;
   border-radius: 16px;
   background:
-    radial-gradient(120px 80px at 20% 20%, rgba(5, 150, 105, 0.22), transparent 55%),
-    radial-gradient(120px 80px at 80% 60%, rgba(5, 150, 105, 0.12), transparent 55%),
+    radial-gradient(120px 80px at 20% 20%, rgba(47, 115, 80, 0.22), transparent 55%),
+    radial-gradient(120px 80px at 80% 60%, rgba(47, 115, 80, 0.12), transparent 55%),
     #fff;
   display: grid;
   place-items: center;
@@ -678,8 +684,8 @@ onUnmounted(() => {
   color: var(--color-primary-600);
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(5, 150, 105, 0.10);
-  border: 1px solid rgba(5, 150, 105, 0.18);
+  background: rgba(47, 115, 80, 0.10);
+  border: 1px solid rgba(47, 115, 80, 0.18);
 }
 
 .body {
@@ -709,9 +715,11 @@ onUnmounted(() => {
 }
 
 .price {
-  font-size: 15px;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
   color: var(--color-accent);
+  letter-spacing: -0.2px;
 }
 
 .tag {
@@ -720,8 +728,8 @@ onUnmounted(() => {
   color: var(--color-primary-600);
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(5, 150, 105, 0.09);
-  border: 1px solid rgba(5, 150, 105, 0.18);
+  background: rgba(47, 115, 80, 0.09);
+  border: 1px solid rgba(47, 115, 80, 0.18);
 }
 
 .empty {

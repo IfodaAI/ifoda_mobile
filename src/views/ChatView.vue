@@ -2,21 +2,23 @@
   <div class="chat-container">
     <!-- Header -->
     <div class="chat-header">
-      <h1 class="brand-title" :class="wsStatus">
-        <span v-if="wsStatus === 'connected'">IfodaAI</span>
-        <span v-else-if="wsStatus === 'connecting' || wsStatus === 'idle'" class="ws-loading">
-          Ulanmoqda<span class="dots" aria-hidden="true">
-            <span class="d d1">.</span><span class="d d2">.</span><span class="d d3">.</span>
-          </span>
-        </span>
-        <span v-else-if="wsStatus === 'disconnected'">Ulanish uzildi</span>
-        <span v-else-if="wsStatus === 'error'">Ulanish xatosi</span>
-        <span v-else class="ws-loading">
-          Ulanmoqda<span class="dots" aria-hidden="true">
-            <span class="d d1">.</span><span class="d d2">.</span><span class="d d3">.</span>
-          </span>
-        </span>
-      </h1>
+      <div class="ai-avatar" :class="wsStatus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+          <rect x="4" y="8" width="16" height="11" rx="3"/>
+          <circle cx="9" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="15" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+          <path d="M12 8V5"/>
+          <circle cx="12" cy="4" r="1" fill="currentColor" stroke="none"/>
+          <path d="M4 12H2M22 12h-2"/>
+        </svg>
+      </div>
+      <div class="ai-info">
+        <div class="ai-name">AI Agronom</div>
+        <div class="ai-status-line">
+          <span class="status-dot" :class="wsStatus"></span>
+          <span class="status-text">{{ connectionLabel }}</span>
+        </div>
+      </div>
       <button class="back-button" @click="handleLogout">Chiqish</button>
     </div>
 
@@ -112,6 +114,17 @@ const ui = useUiStore()
 const productsStore = useProductsStore()
 const cart = useCartStore()
 const wsStatus = ref<WsStatus>('idle')
+
+const connectionLabel = computed(() => {
+  switch (wsStatus.value) {
+    case 'connected': return 'Onlayn · 24/7 maslahat'
+    case 'connecting':
+    case 'idle': return 'Ulanmoqda...'
+    case 'disconnected': return 'Ulanish uzildi'
+    case 'error': return 'Ulanish xatosi'
+    default: return 'Ulanmoqda...'
+  }
+})
 const initError = ref('')
 const aiStatusMessage = computed(() => (aiStatus.value?.message ? String(aiStatus.value.message) : ''))
 const ws = useWebSocket({
@@ -432,6 +445,79 @@ async function handleLogout() {
   border-bottom: 1px solid var(--color-border);
 }
 
+.ai-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-primary-50);
+}
+
+.ai-avatar.disconnected,
+.ai-avatar.error {
+  color: #991b1b;
+  border-color: #991b1b;
+  background: #fef2f2;
+}
+
+.ai-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.1px;
+}
+
+.ai-status-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.status-dot.connected {
+  background: #22c55e;
+}
+
+.status-dot.disconnected,
+.status-dot.error {
+  background: #ef4444;
+}
+
+.status-dot.connecting,
+.status-dot.idle {
+  background: var(--color-accent);
+  animation: statusPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.status-text {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
 .back-button {
   background: #fff;
   border: none;
@@ -440,65 +526,13 @@ async function handleLogout() {
   border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
-  transition: background 0.2s ease, color 0.2s ease, opacity 0.3s ease;
-  margin-left: auto;
+  transition: background 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
 }
 
 .back-button:hover {
-  opacity: 1;
   background: #fef2f2;
   color: #991b1b;
-}
-
-.brand-title {
-  flex: 1;
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  color: var(--color-primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-title.disconnected,
-.brand-title.error {
-  color: #991b1b;
-}
-
-.ws-loading {
-  color: var(--color-primary);
-}
-
-.brand-title.disconnected .ws-loading,
-.brand-title.error .ws-loading {
-  color: #991b1b;
-}
-
-.dots {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.d {
-  display: inline-block;
-  opacity: 0.2;
-  animation: dotPulse 1.1s infinite;
-}
-
-.d2 {
-  animation-delay: 0.15s;
-}
-
-.d3 {
-  animation-delay: 0.30s;
-}
-
-@keyframes dotPulse {
-  0%, 20% { opacity: 0.2; }
-  50% { opacity: 1; }
-  100% { opacity: 0.2; }
 }
 
 .messages-list {

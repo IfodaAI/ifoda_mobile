@@ -278,8 +278,8 @@ onMounted(() => load(false))
   color: var(--color-primary-600);
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(22, 163, 74, 0.10);
-  border: 1px solid rgba(22, 163, 74, 0.18);
+  background: rgba(47, 115, 80, 0.10);
+  border: 1px solid rgba(47, 115, 80, 0.18);
 }
 
 .pill.ghost {
@@ -320,8 +320,8 @@ onMounted(() => load(false))
 }
 
 .skuBtn.active {
-  border-color: rgba(22, 163, 74, 0.30);
-  background: rgba(22, 163, 74, 0.08);
+  border-color: rgba(47, 115, 80, 0.30);
+  background: rgba(47, 115, 80, 0.08);
 }
 
 .skuMain {
@@ -353,9 +353,11 @@ onMounted(() => load(false))
 
 .priceValue {
   margin: 0;
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-accent);
+  letter-spacing: -0.3px;
 }
 
 .add {

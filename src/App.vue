@@ -90,22 +90,24 @@ onMounted(async () => {
 
 <style>
 :root {
-  /* Brand: IFODA AGRO KIMYO HIMOYA (green/white) */
-  --color-primary: #059669;
-  --color-primary-600: #047857;
-  --color-primary-50: #ecfdf5;
+  /* Brand: IFODA AGRO KIMYO HIMOYA (deep forest green) */
+  --color-primary: #2f7350;
+  --color-primary-600: #1f5a3d;
+  --color-primary-50: #f1f7f3;
 
   --color-accent: #F97316;
   --color-accent-light: #FFF7ED;
 
-  --color-bg: #F4F7F6;
+  --color-bg: #f6f4ee;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-muted: #6B7280;
-  --color-border: rgba(15, 23, 42, 0.08);
+  --color-text: #0c1410;
+  --color-muted: #5a6a62;
+  --color-border: #e7ece8;
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
-  --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.11);
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --shadow-sm: 0 1px 2px rgba(15, 51, 34, 0.04), 0 2px 6px rgba(15, 51, 34, 0.06);
+  --shadow-md: 0 4px 16px rgba(15, 51, 34, 0.08), 0 2px 4px rgba(15, 51, 34, 0.04);
   --radius-lg: 16px;
 
   /* iOS safe-area (notch/Dynamic Island/home indicator) — default to env(). */
