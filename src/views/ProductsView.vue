@@ -34,7 +34,7 @@
 
       <!-- Daily AI tip -->
       <div v-if="tip && !tipDismissed" class="tip">
-        <div class="tipContent">
+        <div class="tipTop">
           <svg class="tipIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path v-if="tip.icon === 'sun'" d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M3 12h1M20 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>
             <path v-else-if="tip.icon === 'rain'" d="M7 15a4 4 0 0 1 .6-7.96A6 6 0 0 1 19 9.5 3.5 3.5 0 0 1 18.5 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/>
@@ -42,9 +42,13 @@
             <path v-else d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M3 12h1M20 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>
           </svg>
           <p class="tipText">{{ tip.tip }}</p>
+          <button class="tipClose" type="button" @click="tipDismissed = true" aria-label="Yopish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="12" height="12"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
-        <button class="tipClose" type="button" @click="tipDismissed = true" aria-label="Yopish">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="12" height="12"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <button class="tipMore" type="button" @click="askAiAboutTip">
+          AI dan batafsil so'rash
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
 
@@ -154,6 +158,7 @@ import WeatherIcon from '../components/WeatherIcon.vue'
 import BasketTopButton from '../components/BasketTopButton.vue'
 import DosageCalculator from '../components/DosageCalculator.vue'
 import { getDailyTip, type DailyTipResponse } from '../api/aiFeatures'
+import { useChatStore } from '../stores/chat'
 
 const ui = useUiStore()
 const appLocation = useAppLocationStore()
@@ -163,6 +168,13 @@ const weatherWmo = computed(() => appLocation.weather?.wmoCode ?? -1)
 const showDosage = ref(false)
 const tip = ref<DailyTipResponse | null>(null)
 const tipDismissed = ref(false)
+const chatStore = useChatStore()
+
+function askAiAboutTip() {
+  if (!tip.value) return
+  chatStore.setDraftMessage(`Bugungi maslahat: "${tip.value.tip}" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?`)
+  router.push('/chat')
+}
 
 const weatherTemp = computed(() => {
   const w = appLocation.weather
@@ -598,22 +610,20 @@ onUnmounted(() => {
 }
 
 .tip {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
   background: var(--color-primary-50);
   border: 1px solid rgba(47, 115, 80, 0.14);
   border-radius: 12px;
-  padding: 10px 10px 10px 12px;
+  padding: 10px 10px 8px 12px;
   margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.tipContent {
+.tipTop {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  flex: 1;
-  min-width: 0;
 }
 
 .tipIcon {
@@ -630,6 +640,8 @@ onUnmounted(() => {
   line-height: 1.45;
   color: var(--color-primary-600);
   font-weight: 500;
+  flex: 1;
+  min-width: 0;
 }
 
 .tipClose {
@@ -641,6 +653,21 @@ onUnmounted(() => {
   flex-shrink: 0;
   display: grid;
   place-items: center;
+}
+
+.tipMore {
+  align-self: flex-start;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 24px;
 }
 
 .chips {
