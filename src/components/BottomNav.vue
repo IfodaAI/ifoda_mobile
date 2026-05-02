@@ -33,25 +33,30 @@
       <span class="label">Mahsulotlar</span>
     </RouterLink>
 
-    <!-- AI: o‘rta “oltin hudud” — FAB o‘rniga pill ichida, panel bilan bir xil qavat -->
     <RouterLink
       class="item item--ai"
-      :class="{ active: isActive('/chat') }"
+      :class="['item--ai--' + aiVariant, { active: isActive('/chat') }]"
       to="/chat"
       aria-label="Ifoda AI maslahat"
     >
       <svg viewBox="0 0 24 24" class="icon icon--ai" aria-hidden="true">
+        <defs>
+          <linearGradient id="navAiGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00843D" />
+            <stop offset="100%" stop-color="#F59E0B" />
+          </linearGradient>
+        </defs>
         <path
           d="M12 3v3M12 18v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M3 12h3M18 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"
           fill="none"
-          stroke="currentColor"
+          :stroke="aiVariant === 'a' ? 'currentColor' : 'url(#navAiGrad)'"
           stroke-width="1.65"
           stroke-linecap="round"
         />
         <path
           d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
           fill="none"
-          stroke="currentColor"
+          :stroke="aiVariant === 'a' ? 'currentColor' : 'url(#navAiGrad)'"
           stroke-width="1.65"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -89,6 +94,9 @@ import { useRoute } from 'vue-router'
 
 const route = useRoute()
 
+// 🔧 PREVIEW: 'a', 'b' yoki 'c' ga o'zgartirib brauzerda ko'ring
+const aiVariant = 'b' as 'a' | 'b' | 'c'
+
 function isActive(path: string) {
   return route.path === path || route.path.startsWith(`${path}/`)
 }
@@ -113,7 +121,6 @@ function isActive(path: string) {
     0 8px 28px rgba(15, 23, 42, 0.09);
   backdrop-filter: blur(16px);
   z-index: 9000;
-  /* overflow default visible — FAB tepaga chiqadi */
 }
 
 .item {
@@ -125,9 +132,7 @@ function isActive(path: string) {
   text-decoration: none;
   color: var(--color-muted);
   border-radius: 12px;
-  transition:
-    color 0.18s ease,
-    transform 0.15s ease;
+  transition: color 0.18s ease, transform 0.15s ease;
   position: relative;
 }
 
@@ -136,7 +141,6 @@ function isActive(path: string) {
 }
 
 .item:not(.item--ai).active {
-  background: transparent;
   color: var(--color-primary);
 }
 
@@ -164,41 +168,13 @@ function isActive(path: string) {
   letter-spacing: 0.15px;
 }
 
-/* === FAB: Ko'tarilgan AI tugmasi === */
+/* ================================================================
+   AI TUGMA — uch variant. aiVariant o'zgaruvchisini o'zgartiring.
+   ================================================================ */
+
 .item--ai {
-  /* nav balandligi 60px → markaz 30px; -22px transform → 22px tepaga chiqadi */
-  transform: translateY(-22px);
   justify-self: center;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  padding: 0;
-
-  /* "Premium Eco": to'q yashildan yalpiz-yashilga */
-  background: linear-gradient(145deg, #00843D 0%, #10b981 100%);
-  border: 3px solid rgba(255, 255, 255, 0.95);
-  color: #fff;
-
-  box-shadow:
-    0 10px 32px rgba(0, 132, 61, 0.42),
-    0 4px 10px rgba(0, 0, 0, 0.12);
-
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.item--ai:active {
-  transform: translateY(-20px);
-  box-shadow:
-    0 5px 16px rgba(5, 150, 105, 0.32),
-    0 2px 6px rgba(0, 0, 0, 0.10);
-}
-
-.item--ai.active {
-  box-shadow:
-    0 12px 36px rgba(0, 132, 61, 0.52),
-    0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s ease, box-shadow 0.18s ease;
 }
 
 .item--ai .icon--ai {
@@ -211,5 +187,76 @@ function isActive(path: string) {
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.4px;
+}
+
+/* ---- A: Slim Pill — ko'tarilmagan, gradient fon, oq icon ---- */
+.item--ai--a {
+  min-width: 88px;
+  height: 40px;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #00843D 0%, #10b981 100%);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(0, 132, 61, 0.32);
+}
+
+.item--ai--a:active {
+  transform: scale(0.96);
+}
+
+/* ---- B: Gradient Icon — transparent fon, gradient ikonka ---- */
+.item--ai--b {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-primary);
+  padding: 4px 8px;
+  min-width: 70px;
+}
+
+.item--ai--b .label--ai {
+  background: linear-gradient(135deg, #00843D 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.item--ai--b:active {
+  transform: scale(0.93);
+}
+
+/* ---- C: Glow Tab — tepa chiziq + gradient icon, Apple uslubi ---- */
+.item--ai--c {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-primary);
+  padding: 4px 8px;
+  min-width: 70px;
+}
+
+.item--ai--c::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #00843D, #F59E0B);
+  box-shadow: 0 2px 8px rgba(0, 132, 61, 0.55);
+}
+
+.item--ai--c .label--ai {
+  background: linear-gradient(135deg, #00843D 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.item--ai--c:active {
+  transform: scale(0.93);
 }
 </style>
