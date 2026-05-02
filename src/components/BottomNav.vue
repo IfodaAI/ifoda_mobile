@@ -151,7 +151,6 @@ function isActive(path: string) {
 /* === AI tugmasi — sparkle yulduz, yashil === */
 .item--ai {
   justify-self: center;
-  color: var(--color-primary);
 }
 
 .item--ai .icon--ai {
@@ -167,6 +166,6 @@ function isActive(path: string) {
 }
 
 .item--ai.active {
-  color: var(--color-primary-600);
+  color: var(--color-primary);
 }
 </style>
