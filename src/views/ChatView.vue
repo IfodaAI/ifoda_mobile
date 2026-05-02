@@ -36,19 +36,8 @@
               </linearGradient>
             </defs>
             <path
-              d="M12 3v3M12 18v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M3 12h3M18 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"
-              fill="none"
-              stroke="url(#agroGrad)"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-            <path
-              d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
-              fill="none"
-              stroke="url(#agroGrad)"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z"
+              fill="url(#agroGrad)"
             />
           </svg>
           <p class="empty-title">Agro kimyo bo’yicha tezkor maslahat</p>
