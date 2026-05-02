@@ -169,8 +169,7 @@ const dockEl = ref<HTMLElement | null>(null)
 const msgInputRef = ref<{ triggerImagePick: () => void } | null>(null)
 
 const quickChips = [
-  { icon: '📷', label: 'Rasm', camera: true, message: '' },
-  { icon: '🔍', label: 'Kasallik aniqlash', camera: false, message: "Ekinimda kasallik belgilari bor. Aniqlashga yordam ber — rasm yuboray." },
+  { icon: '📷', label: 'Rasmdan kasallik aniqlash', camera: true, message: '' },
   { icon: '🐛', label: 'Hasharot', camera: false, message: "Ekinimda hasharot/zararkunanda paydo bo'ldi. Qanday dori qo'llashim kerak?" },
   { icon: '🌱', label: "O'g'it maslahat", camera: false, message: "Ekinlarimga qaysi o'g'it va qancha miqdorda berish kerak? Ekin turini va bosqichini ayting deb so'rang." },
   { icon: '💧', label: "Sug'orish", camera: false, message: "Bugungi ob-havo va ekin turiga qarab sug'orish vaqti va miqdori haqida maslahat ber." },
