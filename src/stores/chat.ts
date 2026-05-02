@@ -437,6 +437,7 @@ export const useChatStore = defineStore('chat', () => {
    * Chatni reset qilish
    */
   const draftMessage = ref('')
+  const pendingAutoSend = ref('')
 
   function setDraftMessage(text: string) {
     draftMessage.value = text
@@ -445,6 +446,16 @@ export const useChatStore = defineStore('chat', () => {
   function consumeDraftMessage(): string {
     const text = draftMessage.value
     draftMessage.value = ''
+    return text
+  }
+
+  function setAutoSend(text: string) {
+    pendingAutoSend.value = text
+  }
+
+  function consumeAutoSend(): string {
+    const text = pendingAutoSend.value
+    pendingAutoSend.value = ''
     return text
   }
 
@@ -496,6 +507,9 @@ export const useChatStore = defineStore('chat', () => {
     draftMessage,
     setDraftMessage,
     consumeDraftMessage,
+    pendingAutoSend,
+    setAutoSend,
+    consumeAutoSend,
     reset,
   }
 })

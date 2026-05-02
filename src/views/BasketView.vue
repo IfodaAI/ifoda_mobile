@@ -272,7 +272,7 @@ const chatStore = useChatStore()
 
 function analyzeBasket() {
   const names = cart.items.map((i) => i.productName).join(', ')
-  chatStore.setDraftMessage(`Mening savatimda: ${names}. Bular bir-biriga mos keladimi? Birga qo'llash mumkinmi, va to'g'ri tartib qanday?`)
+  chatStore.setAutoSend(`Mening savatimda: ${names}. Bular bir-biriga mos keladimi? Birga qo'llash mumkinmi, va to'g'ri tartib qanday?`)
   router.push('/chat')
 }
 const ui = useUiStore()

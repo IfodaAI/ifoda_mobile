@@ -193,7 +193,7 @@ function askAi() {
   const name = product.value.name
   const sku = selectedSku.value
   const skuInfo = sku ? ` (${sku.quantity} ${sku.unit})` : ''
-  chatStore.setDraftMessage(`"${name}"${skuInfo} haqida batafsil ma'lumot bering: qanday ishlatiladi, dozasi, qaysi ekinlarga mos keladi?`)
+  chatStore.setAutoSend(`"${name}"${skuInfo} haqida batafsil ma'lumot bering: qanday ishlatiladi, dozasi, qaysi ekinlarga mos keladi?`)
   router.push('/chat')
 }
 

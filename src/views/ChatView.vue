@@ -117,6 +117,7 @@ const cart = useCartStore()
 const wsStatus = ref<WsStatus>('idle')
 
 const initialDraft = chat.consumeDraftMessage()
+const pendingAutoSendText = chat.consumeAutoSend()
 
 const connectionLabel = computed(() => {
   switch (wsStatus.value) {
@@ -283,6 +284,11 @@ async function initChat() {
     // 4. Mark as read
     await chat.markAsRead(room.id)
     await scrollToBottom()
+
+    // 5. Auto-send pending message (from pre-fill shortcuts)
+    if (pendingAutoSendText && token) {
+      await handleSendText(pendingAutoSendText)
+    }
   } catch (error) {
     console.error('Chat initialization error:', error)
     initError.value =

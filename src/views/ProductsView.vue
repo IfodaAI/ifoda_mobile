@@ -172,7 +172,7 @@ const chatStore = useChatStore()
 
 function askAiAboutTip() {
   if (!tip.value) return
-  chatStore.setDraftMessage(`Bugungi maslahat: "${tip.value.tip}" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?`)
+  chatStore.setAutoSend(`Bugungi maslahat: "${tip.value.tip}" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?`)
   router.push('/chat')
 }
 
