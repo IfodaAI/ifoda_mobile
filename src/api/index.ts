@@ -43,6 +43,8 @@ export function setAuthToken(token: string | null) {
 
 type RetriableRequestConfig = InternalAxiosRequestConfig & {
   _retry?: boolean
+  /** Suppress global error toast for this request (useful for polling). */
+  _silent?: boolean
 }
 
 let isRefreshing = false
@@ -82,53 +84,38 @@ api.interceptors.response.use(
 
     if (!originalRequest) return Promise.reject(error)
 
-    // Global UX: network/server errors (deduped)
-    try {
-      const ui = useUiStore()
+    // Global UX: network/server errors (deduped).
+    // Requests marked `_silent: true` (e.g. polling) skip the toast — they
+    // handle their own backoff/UI and we don't want repeated noise.
+    if (!originalRequest._silent) {
+      try {
+        const ui = useUiStore()
 
-      // Network/server errors (deduped)
-      if (!axiosError.response) {
-        // TEMP DEBUG (remove once iOS simulator network issue is resolved):
-        // surface the *underlying* failure (DNS, TLS, ATS block, wrong
-        // baseURL, CORS preflight, …) which Axios otherwise hides behind a
-        // generic "Network Error" string. The console is unreachable inside
-        // the iOS simulator without Safari Web Inspector, so we render the
-        // raw details as a long-lived on-screen toast AND a blocking
-        // `window.alert` — impossible to miss, easy to screenshot.
-        // NOTE: intentionally not gated by `import.meta.env.DEV` so Capacitor
-        // release builds also show it. Gate it back once fixed.
-        {
-          const url = `${originalRequest?.baseURL ?? ''}${originalRequest?.url ?? ''}`
-          const cause = (axiosError as unknown as { cause?: unknown }).cause
-          const details =
-            `URL: ${url || '(empty)'}\n` +
-            `code: ${axiosError.code ?? '(none)'}\n` +
-            `message: ${axiosError.message ?? '(none)'}\n` +
-            `name: ${axiosError.name ?? '(none)'}\n` +
-            `cause: ${typeof cause === 'object' ? JSON.stringify(cause) : String(cause ?? '(none)')}`
-          console.error('[API] raw network error\n' + details)
-          // 15s window gives enough time to read on-device without tapping.
-          ui.toastOnce('dev-net-raw', `DEBUG NET\n${details}`, 'error', 15000, 1500)
-          try {
-            if (typeof window !== 'undefined' && typeof window.alert === 'function') {
-              window.alert(`DEBUG NET ERROR\n\n${details}`)
-            }
-          } catch {
-            // Some WebViews throttle alerts after rapid fires — ignore.
+        if (!axiosError.response) {
+          if (import.meta.env.DEV) {
+            const url = `${originalRequest?.baseURL ?? ''}${originalRequest?.url ?? ''}`
+            const cause = (axiosError as unknown as { cause?: unknown }).cause
+            console.error(
+              '[API] network error\n' +
+                `URL: ${url || '(empty)'}\n` +
+                `code: ${axiosError.code ?? '(none)'}\n` +
+                `message: ${axiosError.message ?? '(none)'}\n` +
+                `cause: ${typeof cause === 'object' ? JSON.stringify(cause) : String(cause ?? '(none)')}`,
+            )
           }
+          const msg =
+            humanizeApiError(axiosError) ??
+            'Internet bilan muammo. Tarmoqni tekshiring.'
+          const key = String(axiosError.message || '').toLowerCase().includes('timeout')
+            ? 'net-timeout'
+            : 'net-offline'
+          ui.toastOnce(key, msg, 'error', 4200)
+        } else if (status && status >= 500) {
+          ui.toastOnce('srv-5xx', 'Serverda xatolik. Keyinroq qayta urinib ko‘ring.', 'error', 4200)
         }
-        const msg =
-          humanizeApiError(axiosError) ??
-          'Internet bilan muammo. Tarmoqni tekshiring.'
-        const key = String(axiosError.message || '').toLowerCase().includes('timeout')
-          ? 'net-timeout'
-          : 'net-offline'
-        ui.toastOnce(key, msg, 'error', 4200)
-      } else if (status && status >= 500) {
-        ui.toastOnce('srv-5xx', 'Serverda xatolik. Keyinroq qayta urinib ko‘ring.', 'error', 4200)
+      } catch {
+        // UI store not ready (very early init) — ignore
       }
-    } catch {
-      // UI store not ready (very early init) — ignore
     }
 
     if (status !== 401) return Promise.reject(error)

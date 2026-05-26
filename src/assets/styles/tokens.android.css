@@ -1,0 +1,204 @@
+/* =====================================================================
+ * Android 16 — Material 3 Expressive tokens (restrained / trust variant)
+ * Bold typography + spring motion + refined shape system.
+ * Brand: deep forest mapped to M3 tonal palette.
+ * ===================================================================== */
+
+:root {
+  /* ---------- Color: Light (M3 tonal roles) ---------- */
+  --bg: #F6FAF5;
+  --bg-elevated: #FFFFFF;
+  --surface: #F6FAF5;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #EEF6EE;
+  --surface-container: #E5F1E6;
+  --surface-container-high: #DCEBDD;
+  --surface-container-highest: #D2E5D4;
+  --tint-bg: #DCFCE7;                               /* green-100 */
+
+  --brand: #16A34A;                                 /* green-600 oklch(62.7% .194 149.214) */
+  --brand-hover: #15803D;                           /* green-700 */
+  --brand-soft: #22C55E;                            /* green-500 */
+  --brand-tint: #DCFCE7;                            /* green-100 — container */
+  --brand-tint-strong: #BBF7D0;                     /* green-200 */
+  --brand-contrast: #FFFFFF;
+  --on-brand-tint: #002111;
+  --accent: #F59E0B;
+  --accent-soft: #FBBF24;
+
+  --text: #181D17;                                  /* on-surface */
+  --text-secondary: #404941;                        /* on-surface-variant */
+  --text-tertiary: #71796F;                         /* outline */
+  --text-quaternary: #C1C9BD;                       /* outline-variant */
+  --text-on-brand: #FFFFFF;
+
+  --separator: #D7E0D5;
+  --border: #71796F;
+  --border-subtle: #C1C9BD;
+
+  --success: #386A20;
+  --warning: #885200;
+  --danger: #BA1A1A;
+  --info: #1B6FAF;
+
+  /* ---------- Elevation (M3 level 0-5) ---------- */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --elev-3: 0 1px 3px rgba(0, 0, 0, 0.30), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+  --elev-4: 0 2px 3px rgba(0, 0, 0, 0.30), 0 6px 10px 4px rgba(0, 0, 0, 0.15);
+  --elev-5: 0 4px 4px rgba(0, 0, 0, 0.30), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+  --shadow-xs: var(--elev-1);
+  --shadow-sm: var(--elev-2);
+  --shadow-md: var(--elev-3);
+  --shadow-lg: var(--elev-4);
+  --shadow-float: var(--elev-3);
+
+  /* ---------- Radius (M3 Expressive shape scale) ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;                                /* M3 large container */
+  --radius-2xl: 36px;                               /* expressive */
+  --radius-pill: 999px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ---------- Typography (Roboto Flex + M3 Expressive scale) ---------- */
+  --font-sans: 'Roboto Flex', 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-display: 'Roboto Flex', 'Roboto', system-ui;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+
+  /* M3 Expressive bumps weight slightly for "emphasized" feel */
+  --text-display-lg: 400 57px/64px var(--font-display);
+  --text-display-md: 400 45px/52px var(--font-display);
+  --text-display-sm: 500 36px/44px var(--font-display);
+  --text-headline-lg: 500 32px/40px var(--font-display);
+  --text-headline-md: 500 28px/36px var(--font-display);
+  --text-headline-sm: 500 24px/32px var(--font-display);
+  --text-title-lg: 500 22px/28px var(--font-sans);
+  --text-title-md: 500 16px/24px var(--font-sans);
+  --text-title-sm: 500 14px/20px var(--font-sans);
+  --text-body-lg: 400 16px/24px var(--font-sans);
+  --text-body-md: 400 14px/20px var(--font-sans);
+  --text-body-sm: 400 12px/16px var(--font-sans);
+  --text-label-lg: 500 14px/20px var(--font-sans);
+  --text-label-md: 500 12px/16px var(--font-sans);
+  --text-label-sm: 500 11px/16px var(--font-sans);
+
+  /* ---------- Motion (M3 Expressive spring-based) ---------- */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);              /* M3 standard */
+  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring-spatial: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-spring-effects: cubic-bezier(0.2, 0, 0, 1);
+
+  --dur-instant: 100ms;
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-slow: 500ms;
+  --dur-modal: 600ms;
+
+  /* ---------- Safe area ---------- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-area-inset-top: var(--safe-top);
+  --safe-area-inset-bottom: var(--safe-bottom);
+  --safe-top-padded: calc(var(--safe-top) + 2px);
+
+  /* ---------- Legacy aliases (back-compat with existing components) ---------- */
+  --color-primary: var(--brand);
+  --color-primary-600: var(--brand-hover);
+  --color-primary-50: var(--brand-tint);
+  --color-accent: #F97316;
+  --color-accent-light: #FFF7ED;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface-container-lowest);
+  --color-text: var(--text);
+  --color-muted: var(--text-tertiary);
+  --color-border: var(--border-subtle);
+}
+
+/* ---------- Color: Dark (M3 dark tonal palette) — applied via data-theme="dark" ---------- */
+:root[data-theme='dark'] {
+  --bg: #0C140E;
+    --bg-elevated: #14201A;
+    --surface: #0C140E;
+    --surface-container-lowest: #070D08;
+    --surface-container-low: #141C16;
+    --surface-container: #1A241D;
+    --surface-container-high: #233028;
+    --surface-container-highest: #2E3E33;
+    --tint-bg: #14532D;                            /* green-900 */
+
+    --brand: #4ADE80;                              /* green-400 */
+    --brand-hover: #22C55E;                        /* green-500 */
+    --brand-soft: #86EFAC;                         /* green-300 */
+    --brand-tint: #14532D;                         /* green-900 */
+    --brand-tint-strong: #166534;                  /* green-800 */
+    --brand-contrast: #062216;
+    --on-brand-tint: #B7F1CA;
+    --accent: #FBBF24;
+    --accent-soft: #FCD34D;
+
+    --text: #E0E4DE;
+    --text-secondary: #C0C9BC;
+    --text-tertiary: #8B9389;
+    --text-quaternary: #404941;
+    --text-on-brand: #0F2A1C;
+
+    --separator: #2C3128;
+    --border: #8B9389;
+    --border-subtle: #404941;
+
+    --success: #99D77E;
+    --warning: #FFB873;
+    --danger: #FFB4AB;
+    --info: #9BCAFF;
+
+    --elev-1: 0 1px 2px rgba(0, 0, 0, 0.50), 0 1px 3px 1px rgba(0, 0, 0, 0.40);
+    --elev-2: 0 1px 2px rgba(0, 0, 0, 0.50), 0 2px 6px 2px rgba(0, 0, 0, 0.40);
+    --elev-3: 0 1px 3px rgba(0, 0, 0, 0.50), 0 4px 8px 3px rgba(0, 0, 0, 0.40);
+    --elev-4: 0 2px 3px rgba(0, 0, 0, 0.50), 0 6px 10px 4px rgba(0, 0, 0, 0.40);
+    --elev-5: 0 4px 4px rgba(0, 0, 0, 0.50), 0 8px 12px 6px rgba(0, 0, 0, 0.40);
+}
+
+@supports (padding-top: constant(safe-area-inset-top)) {
+  :root {
+    --safe-top: constant(safe-area-inset-top);
+    --safe-bottom: constant(safe-area-inset-bottom);
+  }
+}
+
+/* ---------- Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-body-md);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--brand-tint);
+  color: var(--on-brand-tint);
+}

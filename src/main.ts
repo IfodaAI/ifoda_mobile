@@ -2,7 +2,21 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import * as Sentry from '@sentry/vue'
 
+import './assets/styles/tokens.platform.css'
 import App from './App.vue'
+
+// Apply stored theme BEFORE Vue mounts to avoid a light-mode flash on first paint.
+;(() => {
+  try {
+    const stored = localStorage.getItem('ifoda-theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+  } catch {
+    // ignore (SSR / private mode)
+  }
+})()
 import router from './router'
 import { humanizeApiError, isGloballyHandled } from './utils/errors'
 import { devWarn } from './utils/devLog'

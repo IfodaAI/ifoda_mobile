@@ -1,0 +1,191 @@
+/* =====================================================================
+ * iOS 26 — Liquid Glass tokens (restrained / trust variant)
+ * Premium without shouting. Brand: deep forest, glass surfaces, soft motion.
+ * ===================================================================== */
+
+:root {
+  /* ---------- Color: Light ---------- */
+  --bg: #F4F7F2;                                    /* soft warm green-tinted gray */
+  --bg-elevated: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.74);             /* glass tint */
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --surface-overlay: rgba(255, 255, 255, 0.55);     /* deep glass */
+  --surface-strong: #FFFFFF;
+  --tint-bg: rgba(22, 163, 74, 0.10);               /* brand glass */
+
+  --brand: #16A34A;                                 /* green-600 oklch(62.7% .194 149.214) */
+  --brand-hover: #15803D;                           /* green-700 */
+  --brand-soft: #22C55E;                            /* green-500 — gradient top */
+  --brand-tint: rgba(22, 163, 74, 0.12);
+  --brand-tint-strong: rgba(22, 163, 74, 0.20);
+  --brand-contrast: #FFFFFF;
+  --accent: #F59E0B;                                /* warm amber, energy */
+  --accent-soft: #FCD34D;
+
+  --text: #1C1C1E;
+  --text-secondary: #3C3C43;
+  --text-tertiary: #6E6E73;
+  --text-quaternary: #AEAEB2;
+  --text-on-brand: #FFFFFF;
+
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-opaque: #C6C6C8;
+  --border: rgba(60, 60, 67, 0.18);
+
+  --success: #34C759;
+  --warning: #FF9F0A;
+  --danger: #FF3B30;
+  --info: #007AFF;
+
+  /* Glass blur strength */
+  --glass-blur: blur(30px) saturate(180%);
+  --glass-blur-thin: blur(20px) saturate(160%);
+  --glass-blur-thick: blur(50px) saturate(200%);
+
+  /* ---------- Shadows (extremely subtle for trust feel) ---------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 10px 40px rgba(15, 51, 34, 0.14);
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ---------- Typography ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* iOS HIG type scale */
+  --text-largetitle: 700 34px/41px var(--font-display);
+  --text-title1: 700 28px/34px var(--font-display);
+  --text-title2: 600 22px/28px var(--font-display);
+  --text-title3: 600 20px/25px var(--font-display);
+  --text-headline: 600 17px/22px var(--font-sans);
+  --text-body: 400 17px/22px var(--font-sans);
+  --text-callout: 400 16px/21px var(--font-sans);
+  --text-subhead: 400 15px/20px var(--font-sans);
+  --text-footnote: 400 13px/18px var(--font-sans);
+  --text-caption: 400 12px/16px var(--font-sans);
+
+  /* ---------- Motion ---------- */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);            /* signature iOS spring */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-instant: 80ms;
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 420ms;
+  --dur-modal: 520ms;
+
+  /* ---------- Safe area ---------- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-area-inset-top: var(--safe-top);
+  --safe-area-inset-bottom: var(--safe-bottom);
+  --safe-top-padded: calc(var(--safe-top) + 2px);
+
+  /* ---------- Legacy aliases (back-compat with existing components) ---------- */
+  --color-primary: var(--brand);
+  --color-primary-600: var(--brand-hover);
+  --color-primary-50: var(--brand-tint);
+  --color-accent: #F97316;
+  --color-accent-light: #FFF7ED;
+  --color-bg: var(--bg);
+  --color-surface: var(--bg-elevated);
+  --color-text: var(--text);
+  --color-muted: var(--text-tertiary);
+  --color-border: var(--separator-opaque);
+  --font-display: var(--font-display);
+}
+
+/* ---------- Color: Dark — applied via data-theme="dark" (set by main.ts) ---------- */
+:root[data-theme='dark'] {
+  --bg: #000000;
+    --bg-elevated: #1C1C1E;
+    --surface: rgba(28, 28, 30, 0.72);
+    --surface-elevated: rgba(44, 44, 46, 0.92);
+    --surface-overlay: rgba(28, 28, 30, 0.55);
+    --surface-strong: #1C1C1E;
+    --tint-bg: rgba(74, 222, 128, 0.16);
+
+    --brand: #4ADE80;                              /* green-400 — bright on dark */
+    --brand-hover: #22C55E;                        /* green-500 */
+    --brand-soft: #86EFAC;                         /* green-300 */
+    --brand-tint: rgba(74, 222, 128, 0.18);
+    --brand-tint-strong: rgba(74, 222, 128, 0.28);
+    --brand-contrast: #062216;
+    --accent: #FBBF24;
+    --accent-soft: #FCD34D;
+
+    --text: #F2F2F7;
+    --text-secondary: #EBEBF5;
+    --text-tertiary: #98989D;
+    --text-quaternary: #545458;
+    --text-on-brand: #0B1A12;
+
+    --separator: rgba(84, 84, 88, 0.40);
+    --separator-opaque: #38383A;
+    --border: rgba(84, 84, 88, 0.55);
+
+    --success: #30D158;
+    --warning: #FFD60A;
+    --danger: #FF453A;
+    --info: #0A84FF;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.40), 0 1px 2px rgba(0, 0, 0, 0.30);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.60), 0 4px 12px rgba(0, 0, 0, 0.40);
+    --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Older iOS safe-area fallback */
+@supports (padding-top: constant(safe-area-inset-top)) {
+  :root {
+    --safe-top: constant(safe-area-inset-top);
+    --safe-bottom: constant(safe-area-inset-bottom);
+  }
+}
+
+/* ---------- Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--brand-tint);
+  color: var(--text);
+}

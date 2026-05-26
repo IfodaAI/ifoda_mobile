@@ -8,6 +8,7 @@ import AccountView from '../views/AccountView.vue'
 import BasketView from '../views/BasketView.vue'
 import ProductDetailView from '../views/ProductDetailView.vue'
 import OrderDetailView from '../views/OrderDetailView.vue'
+import DesignSystemView from '../views/DesignSystemView.vue'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -20,10 +21,15 @@ const routes: RouteRecordRaw[] = [
     name: 'login',
   },
   {
+    path: '/design-system',
+    component: DesignSystemView,
+    name: 'design_system',
+  },
+  {
     path: '/chat',
     component: ChatView,
     name: 'chat',
-    meta: { requiresAuth: true, showNav: true },
+    meta: { requiresAuth: true, showNav: false },
   },
   {
     path: '/products',
@@ -37,7 +43,7 @@ const routes: RouteRecordRaw[] = [
     name: 'product_detail',
     meta: {
       requiresAuth: true,
-      showNav: true,
+      showNav: false,
       showTopBar: true,
       topBarTitle: 'Mahsulot',
       showTopBarBasket: true,

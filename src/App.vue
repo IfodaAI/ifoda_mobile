@@ -10,9 +10,9 @@ import ToastHost from './components/ToastHost.vue'
 import OfflineBanner from './components/OfflineBanner.vue'
 import { useOnlineStatus } from './composables/useOnlineStatus'
 import ConfirmDialogHost from './components/ConfirmDialogHost.vue'
-import LoadingIndicator from './components/LoadingIndicator.vue'
-import BottomNav from './components/BottomNav.vue'
-import TopBar from './components/TopBar.vue'
+import { BottomNav, type BottomNavItem } from './components/ui/BottomNav'
+import { Package, ShoppingCart, PackageOpen, User } from '@lucide/vue'
+import { TopBar } from './components/ui/TopBar'
 import BasketTopButton from './components/BasketTopButton.vue'
 import RegionDistrictModal from './components/RegionDistrictModal.vue'
 
@@ -27,6 +27,44 @@ const route = useRoute()
 const router = useRouter()
 
 const showNav = computed(() => Boolean(route.meta.showNav))
+
+const navItems = computed<BottomNavItem[]>(() => [
+  {
+    key: 'products',
+    label: 'Mahsulotlar',
+    to: '/products',
+    icon: Package,
+    active: route.path === '/products',
+  },
+  {
+    key: 'basket',
+    label: 'Savat',
+    to: '/basket',
+    icon: ShoppingCart,
+    active: route.path === '/basket' || route.path.startsWith('/basket/'),
+  },
+  {
+    key: 'chat',
+    label: 'Chat',
+    to: '/chat',
+    fab: true,
+    active: route.path === '/chat',
+  },
+  {
+    key: 'orders',
+    label: 'Buyurtmalar',
+    to: '/orders',
+    icon: PackageOpen,
+    active: route.path === '/orders' || route.path.startsWith('/orders/'),
+  },
+  {
+    key: 'account',
+    label: 'Hisob',
+    to: '/account',
+    icon: User,
+    active: route.path === '/account' || route.path.startsWith('/account/'),
+  },
+])
 const showTopBar = computed(() => Boolean(route.meta.showTopBar))
 const topBarTitle = computed(() => String(route.meta.topBarTitle || ''))
 const showTopBarBasket = computed(() => Boolean(route.meta.showTopBarBasket))
@@ -43,11 +81,20 @@ const showTopBarBasket = computed(() => Boolean(route.meta.showTopBarBasket))
  * Use CSS vars so we can support both iOS safe-area syntaxes:
  * `env()` (modern) and `constant()` (older WebViews).
  */
+// Yangi sticky TopBar o'zi safe-top + 44/64px joy egallaydi.
+// Shell faqat TopBar yo'q paytda safe-top reservation qiladi.
 const shellStyle = computed(() => ({
   paddingTop: showTopBar.value
-    ? 'calc(var(--safe-top-padded, var(--safe-area-inset-top, 0px)) + 56px)'
+    ? '0'
     : 'var(--safe-top-padded, var(--safe-area-inset-top, 0px))',
 }))
+
+function handleBack() {
+  const state = router.options.history.state
+  const canGoBack = Boolean(state?.back)
+  if (canGoBack) router.back()
+  else router.replace('/products')
+}
 
 onMounted(async () => {
   // 1. App startup da storage dan tokens o'qish
@@ -67,8 +114,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <TopBar v-if="showTopBar" :title="topBarTitle">
-    <template v-if="showTopBarBasket" #right>
+  <TopBar v-if="showTopBar" :title="topBarTitle" show-back @back="handleBack">
+    <template v-if="showTopBarBasket" #trailing>
       <BasketTopButton />
     </template>
   </TopBar>
@@ -81,69 +128,19 @@ onMounted(async () => {
   >
     <RouterView />
   </div>
-  <BottomNav v-if="showNav" />
+  <BottomNav v-if="showNav" :items="navItems" class="app-nav">
+    <template #icon-chat>
+      <img src="/logo.png" alt="" class="app-nav__logo" />
+    </template>
+  </BottomNav>
   <OfflineBanner :is-online="isOnline" />
-  <LoadingIndicator />
   <ToastHost />
   <ConfirmDialogHost />
 </template>
 
 <style>
-:root {
-  /* Brand: IFODA AGRO KIMYO HIMOYA (deep forest green) */
-  --color-primary: #2f7350;
-  --color-primary-600: #1f5a3d;
-  --color-primary-50: #f1f7f3;
-
-  --color-accent: #F97316;
-  --color-accent-light: #FFF7ED;
-
-  --color-bg: #f6f4ee;
-  --color-surface: #ffffff;
-  --color-text: #0c1410;
-  --color-muted: #5a6a62;
-  --color-border: #e7ece8;
-
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-
-  --shadow-sm: 0 1px 2px rgba(15, 51, 34, 0.04), 0 2px 6px rgba(15, 51, 34, 0.06);
-  --shadow-md: 0 4px 16px rgba(15, 51, 34, 0.08), 0 2px 4px rgba(15, 51, 34, 0.04);
-  --radius-lg: 16px;
-
-  /* iOS safe-area (notch/Dynamic Island/home indicator) — default to env(). */
-  --safe-area-inset-top: env(safe-area-inset-top, 0px);
-  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-
-  /* Legacy variables for backward compatibility if needed */
-  --safe-top: var(--safe-area-inset-top);
-  --safe-bottom: var(--safe-area-inset-bottom);
-
-  /* Extra UI buffer for visual comfort on Dynamic Island devices.
-     Standard safe-area is often too tight (44-59px); we add a bit more. */
-  --safe-top-padded: calc(var(--safe-area-inset-top) + 2px);
-}
-
-/* Older iOS WebViews only support `constant()` for safe-area insets. */
-@supports (padding-top: constant(safe-area-inset-top)) {
-  :root {
-    --safe-area-inset-top: constant(safe-area-inset-top);
-    --safe-area-inset-bottom: constant(safe-area-inset-bottom);
-    --safe-top-padded: calc(var(--safe-area-inset-top) + 2px);
-  }
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, sans-serif;
-  background: var(--color-bg);
-  color: var(--color-text);
-}
+/* Design tokens live in src/assets/styles/tokens.platform.css
+   (resolved to tokens.ios.css or tokens.android.css at build time). */
 
 #app {
   width: 100%;
@@ -155,5 +152,17 @@ body {
   padding-bottom: calc(96px + var(--safe-bottom, 0px));
 }
 
-/* TopBar balandligi shellStyle orqali (paddingTop) */
+/* Chat FAB — logo PNG ko'rinishi uchun surface fonli + brand ring */
+.app-nav .bn__item--fab {
+  background: var(--bg-elevated) !important;
+  box-shadow:
+    0 0 0 2px var(--brand) inset,
+    0 8px 24px -6px var(--brand-tint-strong) !important;
+}
+.app-nav__logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
 </style>

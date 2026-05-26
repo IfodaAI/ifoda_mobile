@@ -1,96 +1,155 @@
 <template>
-  <div class="login-container">
-    <div class="login-card">
-      <div class="account-icon" aria-hidden="true">
-        <!-- user/account outline icon -->
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Z"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M4.5 20.25c1.7-3.1 4.3-4.75 7.5-4.75s5.8 1.65 7.5 4.75"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </div>
-
-      <div class="brand">
-        <div class="logo" aria-hidden="true">IF</div>
-        <div class="brand-text">
-          <h1>Ifoda</h1>
-          <p class="subtitle">AGRO KIMYO HIMOYA</p>
-        </div>
-      </div>
-
-      <p class="hint">
-        Telegram orqali tez va xavfsiz kirish.
-      </p>
-
-      <button
-        class="login-button"
-        :disabled="isLoading"
-        @click="handleLogin"
-      >
-        <span v-if="!isLoading">Telegram orqali kirish</span>
-        <span v-else>Kutilmoqda...</span>
-      </button>
-
-      <p class="helper">
-        Parol kerak emas. Odatda 10 soniyada kirib olasiz.
-      </p>
-
-      <p v-if="error" class="error-message">
-        {{ error }}
-      </p>
-
-      <div v-if="isPolling" class="polling-status">
-        <p>Telegram’da tasdiqlang... <span class="mono">{{ pollingSeconds }}s</span></p>
-        <div class="spinner"></div>
-      </div>
+  <div class="login">
+    <!-- Decorative top glow -->
+    <div class="login__bg" aria-hidden="true">
+      <div class="login__glow login__glow--1" />
+      <div class="login__glow login__glow--2" />
     </div>
 
-    <button class="privacy-button" type="button" @click="isPrivacyOpen = true">
-      Maxfiylik siyosati
-    </button>
-
-    <teleport to="body">
-      <div v-if="isPrivacyOpen" class="modal-overlay" @click.self="isPrivacyOpen = false">
-        <div class="modal">
-          <div class="modal-header">
-            <h2>Maxfiylik siyosati</h2>
-            <button class="modal-close" type="button" @click="isPrivacyOpen = false" aria-label="Yopish">
-              ✕
-            </button>
-          </div>
-
-          <div class="modal-body">
-            <p>
-              Ushbu ilova Telegram orqali avtorizatsiya qiladi va chat xizmatini ko'rsatadi.
-              Biz sizning login jarayonini yakunlash uchun vaqtinchalik tokenni qurilmangizda saqlashimiz mumkin.
-            </p>
-            <ul>
-              <li>Saqlanadigan ma'lumotlar: access/refresh tokenlar (avtorizatsiya uchun).</li>
-              <li>Chat xabarlari: server orqali uzatiladi.</li>
-              <li>Kamera/galereya: rasm yuborish uchun ruxsat so'raladi (ixtiyoriy).</li>
-            </ul>
-            <p class="muted">
-              To'liq siyosat matnini keyinroq backend yoki web sahifadan olib kelib shu dialogda ko'rsatish mumkin.
-            </p>
-          </div>
-
-          <div class="modal-footer">
-            <button class="modal-ok" type="button" @click="isPrivacyOpen = false">Tushunarli</button>
-          </div>
+    <main class="login__inner">
+      <!-- Hero -->
+      <section class="login__hero">
+        <div class="login__mark" aria-hidden="true">
+          <img src="/logo.png" alt="Ifoda" class="login__logo" />
         </div>
-      </div>
-    </teleport>
+
+        <h1 class="login__title">Ifoda</h1>
+        <p class="login__tagline">Agro&nbsp;Kimyo Himoya · maslahat va xarid</p>
+      </section>
+
+      <!-- Action zone -->
+      <section class="login__action">
+        <Transition name="swap" mode="out-in">
+          <!-- Polling state -->
+          <Card
+            v-if="isPolling"
+            key="polling"
+            variant="glass"
+            class="login__polling"
+          >
+            <div class="login__polling-inner">
+              <Spinner size="md" />
+              <div class="login__polling-text">
+                <div class="login__polling-title">Telegram'da tasdiqlang</div>
+                <div class="login__polling-sub">
+                  Bot bilan suhbatni davom ettiring · <span class="login__mono">{{ pollingSeconds }}s</span>
+                </div>
+              </div>
+            </div>
+            <Progress indeterminate />
+            <div class="login__polling-actions">
+              <Button variant="ghost" size="sm" @click="cancelPolling">Bekor qilish</Button>
+            </div>
+          </Card>
+
+          <!-- Default CTA -->
+          <div v-else key="cta" class="login__cta">
+            <Alert
+              v-if="error"
+              tone="danger"
+              :message="error"
+              dismissible
+              @dismiss="error = ''"
+            />
+
+            <Button
+              size="lg"
+              block
+              :loading="isLoading"
+              @click="handleLogin"
+            >
+              <template #leading>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.83 6.84-1.62 7.67c-.12.55-.45.68-.91.42l-2.52-1.86-1.21 1.17c-.13.13-.25.25-.5.25l.18-2.56 4.67-4.22c.2-.18-.04-.28-.32-.1l-5.77 3.63-2.49-.78c-.54-.17-.55-.54.11-.8l9.74-3.76c.45-.17.84.1.69.93Z"/>
+                </svg>
+              </template>
+              Telegram orqali kirish
+            </Button>
+
+            <div class="login__trust">
+              <div class="login__trust-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span>Parolsiz · xavfsiz</span>
+              </div>
+              <div class="login__trust-divider" />
+              <div class="login__trust-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>~10 soniyada</span>
+              </div>
+            </div>
+          </div>
+        </Transition>
+      </section>
+
+      <!-- Footer -->
+      <footer class="login__footer">
+        <button class="login__privacy" type="button" @click="isPrivacyOpen = true">
+          Maxfiylik siyosati
+        </button>
+      </footer>
+    </main>
+
+    <!-- Privacy policy sheet -->
+    <Sheet
+      v-model="isPrivacyOpen"
+      title="Maxfiylik siyosati"
+      subtitle="Qaysi ma'lumotlar qanday saqlanadi"
+    >
+      <p class="login__policy-text">
+        Ushbu ilova Telegram orqali avtorizatsiya qiladi va sizga AI maslahat hamda
+        mahsulot xarid xizmatini taqdim etadi.
+      </p>
+
+      <h3 class="login__policy-h">Saqlanadigan ma'lumotlar</h3>
+      <ListItem
+        title="Telegram identifikatori"
+        subtitle="Faqat sizni tanish uchun. Telefon va parol talab qilinmaydi."
+        no-border
+        chevron
+      >
+        <template #leading>
+          <div class="login__policy-icon" style="background: var(--brand-tint); color: var(--brand);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.7-3.1 4.3-4.75 7.5-4.75s5.8 1.65 7.5 4.75"/></svg>
+          </div>
+        </template>
+      </ListItem>
+      <ListItem
+        title="Avtorizatsiya tokenlari"
+        subtitle="Qurilmangizda xavfsiz saqlanadi. Tarmoqqa yuborilmaydi."
+        no-border
+        chevron
+      >
+        <template #leading>
+          <div class="login__policy-icon" style="background: rgba(0,122,255,0.14); color: var(--info);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </template>
+      </ListItem>
+      <ListItem
+        title="Kamera va galereya"
+        subtitle="Faqat rasm yuborganingizda — ixtiyoriy."
+        no-border
+        chevron
+      >
+        <template #leading>
+          <div class="login__policy-icon" style="background: rgba(245,158,11,0.14); color: var(--accent);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </template>
+      </ListItem>
+
+      <Alert tone="info" style="margin-top: 12px;">
+        Yangilangan to'liq versiyaga keyinroq ulanasiz. Hozirda asosiy bandlar shu yerda.
+      </Alert>
+
+      <template #footer>
+        <Button block @click="isPrivacyOpen = false">Tushunarli</Button>
+      </template>
+    </Sheet>
   </div>
 </template>
 
@@ -101,6 +160,14 @@ import { Preferences } from '@capacitor/preferences'
 import { useAuthStore } from '../stores/auth'
 import { openExternalUrl } from '../utils/openExternalUrl'
 import { devLog } from '../utils/devLog'
+import { humanizeApiError } from '../utils/errors'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { Sheet } from '@/components/ui/Sheet'
+import { Alert } from '@/components/ui/Alert'
+import { Spinner } from '@/components/ui/Spinner'
+import { Progress } from '@/components/ui/Progress'
+import { ListItem } from '@/components/ui/ListItem'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -111,7 +178,7 @@ const error = ref('')
 const pollingToken = ref('')
 const isPrivacyOpen = ref(false)
 const pollingSeconds = ref(0)
-let isCheckingAuth = false // ← Mutex: bir vaqtda 1 ta so'rov
+let isCheckingAuth = false
 let pollingInterval: ReturnType<typeof setTimeout> | null = null
 
 async function handleLogin() {
@@ -119,28 +186,20 @@ async function handleLogin() {
     isLoading.value = true
     error.value = ''
 
-    // 1. Backend dan bot deep link init
     const { token, tg_url } = await auth.initTelegramLogin()
     pollingToken.value = token
 
-    // Token + timestamp ni storage-ga saqlash (app restart-da resume qilish uchun)
     await Preferences.set({
       key: 'polling_token',
-      value: JSON.stringify({
-        token,
-        timestamp: Date.now(),
-      }),
+      value: JSON.stringify({ token, timestamp: Date.now() }),
     })
     devLog('[Login] Polling token saved:', token)
 
-    // 2. Telegram ochish (native: in-app browser)
     await openExternalUrl(tg_url)
-
-    // 3. Polling boshla
     await startPolling(token)
   } catch (err) {
     error.value =
-      err instanceof Error ? err.message : 'Login boshlanmadi, qayta urinib ko\'ring'
+      humanizeApiError(err) ?? 'Internet bilan muammo. Tarmoqni tekshiring.'
     if (import.meta.env.DEV) console.error('Login error:', err)
   } finally {
     isLoading.value = false
@@ -154,9 +213,12 @@ function clearPollingInterval() {
   }
 }
 
-// Polling schedule: stays at 3s while healthy, then backs off exponentially
-// (3 → 6 → 12 → 24s, capped) after consecutive failures, so an outage doesn't
-// hammer the backend. Total polling window stays ~5 minutes.
+function cancelPolling() {
+  clearPollingInterval()
+  isPolling.value = false
+  Preferences.remove({ key: 'polling_token' }).catch(() => { /* noop */ })
+}
+
 const POLL_BASE_MS = 3_000
 const POLL_MAX_INTERVAL_MS = 24_000
 const POLL_MAX_WINDOW_MS = 5 * 60 * 1000
@@ -173,9 +235,7 @@ async function startPolling(token: string) {
     clearPollingInterval()
     isPolling.value = false
     if (msg) error.value = msg
-    Preferences.remove({ key: 'polling_token' }).catch(() => {
-      // ignore
-    })
+    Preferences.remove({ key: 'polling_token' }).catch(() => { /* noop */ })
   }
 
   const tick = async () => {
@@ -183,10 +243,6 @@ async function startPolling(token: string) {
       schedule(currentInterval())
       return
     }
-
-    // Pause (but don't give up) while the device is offline. We'll resume
-    // on the next tick; window.online event isn't strictly required here
-    // because the schedule itself keeps polling on a slow cadence.
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       consecutiveFailures = Math.min(consecutiveFailures + 1, 5)
       schedule(currentInterval())
@@ -228,8 +284,6 @@ async function startPolling(token: string) {
   }
 
   const currentInterval = () => {
-    // Exponential backoff on failures with full jitter so parallel clients
-    // (after a backend outage) don't all retry at the same instant.
     if (consecutiveFailures === 0) return POLL_BASE_MS
     const upper = Math.min(POLL_MAX_INTERVAL_MS, POLL_BASE_MS * Math.pow(2, consecutiveFailures))
     return Math.max(POLL_BASE_MS, Math.floor(upper / 2 + Math.random() * (upper / 2)))
@@ -239,15 +293,11 @@ async function startPolling(token: string) {
     pollingInterval = setTimeout(tick, ms)
   }
 
-  // First check runs immediately so the user sees fast feedback when Telegram
-  // auth was already completed before this app regained foreground.
   void tick()
 }
 
 onMounted(async () => {
   try {
-    // App restart bo'lganda (Android low-memory kill) polling_token saqlanib qoladi.
-    // LoginView ochilishi bilan polling'ni avtomatik davom ettiramiz.
     const { value: storedData } = await Preferences.get({ key: 'polling_token' })
     if (!storedData) return
 
@@ -257,7 +307,7 @@ onMounted(async () => {
     }
 
     const elapsed = Date.now() - timestamp
-    const maxAge = 5 * 60 * 1000 // 5 minutes
+    const maxAge = 5 * 60 * 1000
     if (elapsed > maxAge) {
       await Preferences.remove({ key: 'polling_token' })
       return
@@ -277,250 +327,229 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.login-container {
+.login {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  padding: calc(var(--safe-top) + 16px) 24px calc(var(--safe-bottom) + 24px);
+}
+
+/* ---------- Decorative background glows ---------- */
+.login__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.login__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+.login__glow--1 {
+  top: -80px;
+  left: -60px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, var(--brand-soft), transparent 70%);
+}
+.login__glow--2 {
+  bottom: 80px;
+  right: -100px;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, var(--brand), transparent 70%);
+  opacity: 0.22;
+}
+
+.login__inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- Hero ---------- */
+.login__hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background:
-    radial-gradient(1200px 600px at 10% 10%, rgba(22, 163, 74, 0.18), transparent 60%),
-    radial-gradient(900px 500px at 90% 30%, rgba(22, 163, 74, 0.12), transparent 55%),
-    var(--color-bg);
-  padding: 20px;
+  text-align: center;
+  padding-top: 8vh;
 }
 
-.login-card {
-  width: 100%;
-  max-width: 420px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-md);
-  position: relative;
-}
-
-.account-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
+.login__mark {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 20px;
   display: grid;
   place-items: center;
-  margin: -58px auto 12px auto;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  color: var(--color-primary);
-  box-shadow: var(--shadow-sm);
+  filter: drop-shadow(0 12px 28px var(--brand-tint-strong));
+  animation: login-mark-in 600ms var(--ease-apple, cubic-bezier(0.32,0.72,0,1)) both;
+}
+.login__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.brand {
+@keyframes login-mark-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login__mark { animation: none; }
+}
+
+.login__title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+  background: linear-gradient(180deg, var(--text), var(--text-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login__tagline {
+  font: var(--text-callout, var(--text-body-lg));
+  color: var(--text-secondary);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Action zone ---------- */
+.login__action {
   display: flex;
+  flex-direction: column;
   gap: 14px;
+  margin-top: auto;
+  padding: 0 0 24px;
+}
+
+.login__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Polling card */
+.login__polling { padding: 16px 18px; }
+.login__polling-inner {
+  display: flex;
   align-items: center;
+  gap: 14px;
   margin-bottom: 14px;
 }
-
-.logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: #fff;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-600) 100%);
-  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.30);
+.login__polling-text { flex: 1; }
+.login__polling-title {
+  font: var(--text-headline, var(--text-title-md));
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
 }
-
-.brand-text h1 {
-  font-size: 22px;
-  margin: 0;
-  font-weight: 800;
-  letter-spacing: 0.2px;
+.login__polling-sub {
+  font: var(--text-footnote, var(--text-body-sm));
+  color: var(--text-tertiary);
 }
-
-.subtitle {
-  color: var(--color-muted);
-  margin: 2px 0 0 0;
-  font-size: 12px;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-}
-
-.hint {
-  margin: 8px 0 18px 0;
-  color: var(--color-muted);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.login-button {
-  width: 100%;
-  padding: 12px 14px;
-  font-size: 16px;
+.login__mono {
+  font-family: var(--font-mono);
+  color: var(--brand);
   font-weight: 600;
-  color: white;
-  background: var(--color-primary);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.05s ease, opacity 0.2s ease, filter 0.2s ease;
 }
-
-.login-button:hover:not(:disabled) {
-  filter: brightness(0.98);
-}
-
-.login-button:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.login-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.helper {
-  margin: 10px 0 0 0;
-  font-size: 12px;
-  color: var(--color-muted);
-  text-align: center;
-}
-
-.error-message {
-  color: #991b1b;
-  margin-top: 14px;
-  padding: 12px 12px;
-  background: #fef2f2;
-  border: 1px solid rgba(153, 27, 27, 0.12);
-  border-radius: 12px;
-  font-size: 14px;
-}
-
-.polling-status {
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  color: var(--color-muted);
-}
-
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
-    monospace;
-}
-
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid #f0f0f0;
-  border-top: 4px solid var(--color-primary);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-.privacy-button {
-  margin-top: 14px;
-  background: transparent;
-  border: none;
-  color: var(--color-muted);
-  font-size: 13px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.privacy-button:hover {
-  background: rgba(22, 163, 74, 0.08);
-  color: var(--color-text);
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.48);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  z-index: 9999;
-}
-
-.modal {
-  width: min(560px, 100%);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.modal-header h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.modal-close {
-  border: 1px solid var(--color-border);
-  background: #fff;
-  border-radius: 10px;
-  width: 34px;
-  height: 34px;
-  cursor: pointer;
-}
-
-.modal-body {
-  padding: 14px 16px;
-  color: var(--color-text);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.modal-body ul {
-  margin: 10px 0 0 18px;
-  color: var(--color-text);
-}
-
-.muted {
-  color: var(--color-muted);
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-.modal-footer {
-  padding: 12px 16px;
-  border-top: 1px solid var(--color-border);
+.login__polling-actions {
   display: flex;
   justify-content: flex-end;
+  margin-top: 10px;
 }
 
-.modal-ok {
-  background: var(--color-primary);
-  color: #fff;
+/* Trust row */
+.login__trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+.login__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+.login__trust-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--separator);
+}
+
+/* ---------- Footer ---------- */
+.login__footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+.login__privacy {
+  background: transparent;
   border: none;
-  border-radius: 12px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  font-weight: 500;
   padding: 10px 14px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.login__privacy:hover { color: var(--text); background: var(--surface-container-high, rgba(120,120,128,0.10)); }
+.login__privacy:active { background: var(--brand-tint); color: var(--brand); }
+
+/* ---------- Privacy sheet content ---------- */
+.login__policy-text {
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+.login__policy-h {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  margin: 8px 0 6px;
+}
+.login__policy-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  flex-shrink: 0;
 }
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+/* ---------- Transition ---------- */
+.swap-enter-active, .swap-leave-active {
+  transition: opacity 220ms var(--ease-apple, ease), transform 280ms var(--ease-apple, ease);
+}
+.swap-enter-from, .swap-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
 }
 </style>
