@@ -13,8 +13,18 @@
   >
     <span v-if="$slots.leading || selected" class="chip__leading">
       <slot name="leading">
-        <svg v-if="selected" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"/>
+        <svg
+          v-if="selected"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
         </svg>
       </slot>
     </span>
@@ -28,7 +38,11 @@
       aria-label="O'chirish"
       @click.stop="$emit('remove')"
     >
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"
+        />
+      </svg>
     </button>
   </component>
 </template>
@@ -83,7 +97,7 @@ function onClick(e: MouseEvent) {
   padding: 0 16px;
   border: none;
   background: var(--surface);
-  border-radius: var(--radius-sm);                /* 8px M3 spec */
+  border-radius: var(--radius-sm); /* 8px M3 spec */
   font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: 0.1px;
@@ -95,11 +109,22 @@ function onClick(e: MouseEvent) {
     box-shadow 200ms var(--ease-emphasized),
     color 200ms var(--ease-emphasized);
 }
-.chip--clickable { cursor: pointer; }
+.chip--clickable {
+  cursor: pointer;
+}
 
 /* ---------- Sizes ---------- */
-.chip--sm { height: 28px; font-size: 12px; padding: 0 12px; gap: 6px; }
-.chip--md { height: 32px; font-size: 14px; padding: 0 16px; }
+.chip--sm {
+  height: 28px;
+  font-size: 12px;
+  padding: 0 12px;
+  gap: 6px;
+}
+.chip--md {
+  height: 32px;
+  font-size: 14px;
+  padding: 0 16px;
+}
 
 /* ---------- Variants ---------- */
 .chip--filled {
@@ -152,9 +177,13 @@ function onClick(e: MouseEvent) {
   flex-shrink: 0;
   margin-left: -4px;
 }
-.chip--sm .chip__leading { margin-left: -2px; }
+.chip--sm .chip__leading {
+  margin-left: -2px;
+}
 
-.chip__label { white-space: nowrap; }
+.chip__label {
+  white-space: nowrap;
+}
 
 .chip__remove {
   width: 20px;
@@ -171,10 +200,17 @@ function onClick(e: MouseEvent) {
   -webkit-tap-highlight-color: transparent;
   transition: background-color 150ms ease;
 }
-.chip__remove:hover { background: rgba(0,0,0,0.08); opacity: 1; }
-.chip__remove:active { background: rgba(0,0,0,0.14); }
+.chip__remove:hover {
+  background: rgba(0, 0, 0, 0.08);
+  opacity: 1;
+}
+.chip__remove:active {
+  background: rgba(0, 0, 0, 0.14);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .chip { transition: none; }
+  .chip {
+    transition: none;
+  }
 }
 </style>

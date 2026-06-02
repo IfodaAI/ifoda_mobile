@@ -27,7 +27,7 @@ api.interceptors.request.use(
       // ignore
     }
     return Promise.reject(error)
-  }
+  },
 )
 
 /**
@@ -103,10 +103,10 @@ api.interceptors.response.use(
                 `cause: ${typeof cause === 'object' ? JSON.stringify(cause) : String(cause ?? '(none)')}`,
             )
           }
-          const msg =
-            humanizeApiError(axiosError) ??
-            'Internet bilan muammo. Tarmoqni tekshiring.'
-          const key = String(axiosError.message || '').toLowerCase().includes('timeout')
+          const msg = humanizeApiError(axiosError) ?? 'Internet bilan muammo. Tarmoqni tekshiring.'
+          const key = String(axiosError.message || '')
+            .toLowerCase()
+            .includes('timeout')
             ? 'net-timeout'
             : 'net-offline'
           ui.toastOnce(key, msg, 'error', 4200)
@@ -165,7 +165,7 @@ api.interceptors.response.use(
     } finally {
       isRefreshing = false
     }
-  }
+  },
 )
 
 export default api

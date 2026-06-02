@@ -23,8 +23,11 @@ export async function fetchDistricts(regionId: string) {
 /** Telegram user yozuvi ID (check_user javobidagi `id`) */
 export async function patchTelegramUserProfile(
   telegramUserRowId: string,
-  body: { region: string; district: string }
+  body: { region: string; district: string },
 ) {
-  const { data } = await api.patch<TelegramUserCheck>(`/api/telegram-users/${telegramUserRowId}/`, body)
+  const { data } = await api.patch<TelegramUserCheck>(
+    `/api/telegram-users/${telegramUserRowId}/`,
+    body,
+  )
   return data
 }

@@ -1,7 +1,17 @@
 <template>
-  <button class="btn" type="button" @click="go" aria-label="Savat">
-    <ShoppingCartIcon class="icon" :size="22" />
-    <span v-if="count > 0" class="badge" aria-label="Savatdagi son">{{ count }}</span>
+  <button
+    class="btb"
+    :class="{ 'btb--has-items': count > 0 }"
+    type="button"
+    @click="go"
+    aria-label="Savat"
+  >
+    <ShoppingCartIcon class="btb__icon" :size="24" />
+    <Transition name="btb-badge">
+      <span v-if="count > 0" :key="count" class="btb__badge" aria-label="Savatdagi son">
+        {{ count > 99 ? '99+' : count }}
+      </span>
+    </Transition>
   </button>
 </template>
 
@@ -26,39 +36,83 @@ function go() {
 </script>
 
 <style scoped>
-.btn {
+.btb {
   position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  border: 1px solid var(--color-border);
-  background: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
   cursor: pointer;
   display: grid;
   place-items: center;
-  color: var(--color-text);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  /* Reserve space for the badge so it doesn't get clipped by TopBar */
+  overflow: visible;
+  transition:
+    background 180ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1)),
+    transform 120ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.btb:active {
+  transform: scale(0.92);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
-.icon {
+/* Subtle tint hint when items present */
+.btb--has-items {
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.btb--has-items:active {
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.btb__icon {
   display: flex;
+  color: var(--text);
+}
+.btb--has-items .btb__icon {
+  color: var(--brand);
 }
 
-.badge {
+.btb__badge {
   position: absolute;
   top: -6px;
   right: -6px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
   border-radius: 999px;
-  background: var(--color-accent);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 900;
-  display: grid;
-  place-items: center;
-  border: 2px solid #fff;
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+  background: var(--brand);
+  color: var(--text-on-brand, #fff);
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 3px 10px color-mix(in srgb, var(--brand) 45%, transparent),
+    0 0 0 2.5px var(--surface, var(--bg));
+  pointer-events: none;
+}
+
+/* Badge appear/update animation — bigger pop for more presence */
+.btb-badge-enter-active,
+.btb-badge-leave-active {
+  transition:
+    opacity 220ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1)),
+    transform 280ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.btb-badge-enter-from {
+  opacity: 0;
+  transform: scale(0.3) rotate(-8deg);
+}
+.btb-badge-leave-to {
+  opacity: 0;
+  transform: scale(0.6);
 }
 </style>
-

@@ -73,14 +73,44 @@ const show = computed(() => {
 }
 
 /* ---------- Standalone (inline) ---------- */
-.badge--standalone.badge--sm { height: 16px; min-width: 16px; padding: 0 5px; font-size: 10px; }
-.badge--standalone.badge--md { height: 20px; min-width: 20px; padding: 0 6px; font-size: 11px; }
-.badge--standalone.badge--lg { height: 24px; min-width: 24px; padding: 0 8px; font-size: 12px; }
+.badge--standalone.badge--sm {
+  height: 16px;
+  min-width: 16px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+.badge--standalone.badge--md {
+  height: 20px;
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.badge--standalone.badge--lg {
+  height: 24px;
+  min-width: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
 
 /* ---------- Dot ---------- */
-.badge--dot.badge--sm { width: 6px; height: 6px; padding: 0; min-width: 0; }
-.badge--dot.badge--md { width: 8px; height: 8px; padding: 0; min-width: 0; }
-.badge--dot.badge--lg { width: 10px; height: 10px; padding: 0; min-width: 0; }
+.badge--dot.badge--sm {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  min-width: 0;
+}
+.badge--dot.badge--md {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  min-width: 0;
+}
+.badge--dot.badge--lg {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  min-width: 0;
+}
 
 /* ---------- Floating (positioned over parent) ---------- */
 .badge--floating {
@@ -90,13 +120,34 @@ const show = computed(() => {
   z-index: 1;
   box-shadow: 0 0 0 2px var(--bg-elevated);
 }
-.badge--floating.badge--dot { top: 0; right: 0; }
+.badge--floating.badge--dot {
+  top: 0;
+  right: 0;
+}
 
 /* ---------- Variants ---------- */
-.badge--brand { background: var(--brand); color: var(--text-on-brand); }
-.badge--danger { background: var(--danger); color: #FFFFFF; }
-.badge--warning { background: var(--warning); color: #2A1A00; }
-.badge--success { background: var(--success); color: #FFFFFF; }
-.badge--info { background: var(--info); color: #FFFFFF; }
-.badge--neutral { background: var(--surface-container-high, rgba(120,120,128,0.16)); color: var(--text-secondary); }
+.badge--brand {
+  background: var(--brand);
+  color: var(--text-on-brand);
+}
+.badge--danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+.badge--warning {
+  background: var(--warning);
+  color: #2a1a00;
+}
+.badge--success {
+  background: var(--success);
+  color: #ffffff;
+}
+.badge--info {
+  background: var(--info);
+  color: #ffffff;
+}
+.badge--neutral {
+  background: var(--surface-container-high, rgba(120, 120, 128, 0.16));
+  color: var(--text-secondary);
+}
 </style>

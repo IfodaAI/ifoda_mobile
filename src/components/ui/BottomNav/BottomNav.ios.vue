@@ -110,7 +110,7 @@ function onClick(item: T, idx: number) {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 200ms var(--ease-apple, cubic-bezier(0.32,0.72,0,1)),
+    color 200ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1)),
     transform 150ms var(--ease-apple);
 }
 
@@ -155,22 +155,39 @@ function onClick(item: T, idx: number) {
   height: 56px;
   margin-top: -18px;
   border-radius: 50%;
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--brand) 60%, var(--brand-hover) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--brand-soft) 0%,
+    var(--brand) 60%,
+    var(--brand-hover) 100%
+  );
   color: var(--text-on-brand) !important;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.22) inset,
     0 8px 24px -6px var(--brand-tint-strong),
     var(--shadow-md);
 }
-.bn__item--fab::after { content: none !important; }
-.bn__item--fab .bn__icon { width: 26px; height: 26px; }
-.bn__item--fab .bn__label { display: none; }
+.bn__item--fab::after {
+  content: none !important;
+}
+.bn__item--fab .bn__icon {
+  width: 26px;
+  height: 26px;
+}
+.bn__item--fab .bn__label {
+  display: none;
+}
 .bn__item--fab:active {
   transform: scale(0.94);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bn__item, .bn__item--fab { transition: none; }
-  .bn__item:active { transform: none; }
+  .bn__item,
+  .bn__item--fab {
+    transition: none;
+  }
+  .bn__item:active {
+    transform: none;
+  }
 }
 </style>

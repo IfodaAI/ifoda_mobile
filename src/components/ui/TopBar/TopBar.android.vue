@@ -1,5 +1,8 @@
 <template>
-  <header class="tb" :class="{ 'tb--large': large, 'tb--transparent': transparent, 'tb--scrolled': scrolled }">
+  <header
+    class="tb"
+    :class="{ 'tb--large': large, 'tb--transparent': transparent, 'tb--scrolled': scrolled }"
+  >
     <div class="tb__bar">
       <div class="tb__leading">
         <slot name="leading">
@@ -10,8 +13,18 @@
             aria-label="Orqaga"
             @click="$emit('back')"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="20" y1="12" x2="4" y2="12"/><polyline points="10 18 4 12 10 6"/>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="20" y1="12" x2="4" y2="12" />
+              <polyline points="10 18 4 12 10 6" />
             </svg>
           </button>
         </slot>
@@ -136,8 +149,13 @@ defineEmits<{ back: [] }>()
   -webkit-tap-highlight-color: transparent;
   transition: background-color 200ms var(--ease-emphasized);
 }
-.tb__back:hover { background: var(--surface-container-high); }
-.tb__back:active { background: var(--brand-tint); color: var(--brand); }
+.tb__back:hover {
+  background: var(--surface-container-high);
+}
+.tb__back:active {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
 
 /* ---------- M3 large title (top app bar — large) ---------- */
 .tb--large {

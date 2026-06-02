@@ -47,16 +47,19 @@ function toggle() {
   font: inherit;
   color: inherit;
 }
-.sw:disabled { opacity: 0.4; cursor: not-allowed; }
+.sw:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 
 .sw__track {
   position: relative;
   flex-shrink: 0;
   width: 51px;
   height: 31px;
-  background: var(--separator-opaque, #C6C6C8);
+  background: var(--separator-opaque, #c6c6c8);
   border-radius: var(--radius-pill);
-  transition: background-color 280ms var(--ease-apple, cubic-bezier(0.32,0.72,0,1));
+  transition: background-color 280ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1));
 }
 .sw--on .sw__track {
   background: var(--brand);
@@ -69,11 +72,11 @@ function toggle() {
   width: 27px;
   height: 27px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow:
     0 3px 8px rgba(0, 0, 0, 0.15),
     0 1px 2px rgba(0, 0, 0, 0.12);
-  transition: transform 320ms var(--ease-apple, cubic-bezier(0.32,0.72,0,1));
+  transition: transform 320ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1));
 }
 .sw--on .sw__thumb {
   transform: translateX(20px);

@@ -15,7 +15,9 @@
       :disabled="disabled"
       @change="onChange"
     />
-    <span v-if="$slots.default || label" class="rd__label"><slot>{{ label }}</slot></span>
+    <span v-if="$slots.default || label" class="rd__label"
+      ><slot>{{ label }}</slot></span
+    >
   </label>
 </template>
 
@@ -34,7 +36,9 @@ const props = withDefaults(
 )
 const emit = defineEmits<{ 'update:modelValue': [v: string | number | boolean] }>()
 const checked = computed(() => props.modelValue === props.value)
-function onChange() { emit('update:modelValue', props.value) }
+function onChange() {
+  emit('update:modelValue', props.value)
+}
 </script>
 
 <style scoped>
@@ -48,8 +52,17 @@ function onChange() { emit('update:modelValue', props.value) }
   font: var(--text-body-lg);
   color: var(--text);
 }
-.rd--disabled { opacity: 0.38; cursor: not-allowed; }
-.rd__native { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+.rd--disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.rd__native {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
 
 .rd__hit {
   position: relative;
@@ -67,8 +80,12 @@ function onChange() { emit('update:modelValue', props.value) }
   opacity: 0;
   transition: opacity 200ms var(--ease-emphasized);
 }
-.rd:hover:not(.rd--disabled) .rd__state-layer { opacity: 0.08; }
-.rd:active:not(.rd--disabled) .rd__state-layer { opacity: 0.16; }
+.rd:hover:not(.rd--disabled) .rd__state-layer {
+  opacity: 0.08;
+}
+.rd:active:not(.rd--disabled) .rd__state-layer {
+  opacity: 0.16;
+}
 
 .rd__outer {
   position: relative;
@@ -92,7 +109,11 @@ function onChange() { emit('update:modelValue', props.value) }
   transform: scale(0);
   transition: transform 220ms var(--ease-emphasized);
 }
-.rd--checked .rd__inner { transform: scale(1); }
+.rd--checked .rd__inner {
+  transform: scale(1);
+}
 
-.rd__label { line-height: 1.4; }
+.rd__label {
+  line-height: 1.4;
+}
 </style>

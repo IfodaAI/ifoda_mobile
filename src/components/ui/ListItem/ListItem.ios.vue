@@ -29,8 +29,17 @@
       </div>
 
       <span v-if="chevron && isClickable" class="li__chevron" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"/>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="9 18 15 12 9 6" />
         </svg>
       </span>
     </div>
@@ -90,8 +99,12 @@ function onClick(e: MouseEvent) {
   -webkit-tap-highlight-color: transparent;
   transition: background-color 120ms ease;
 }
-.li--clickable { cursor: pointer; }
-.li--clickable:active { background: var(--surface-container-high, rgba(120,120,128,0.10)); }
+.li--clickable {
+  cursor: pointer;
+}
+.li--clickable:active {
+  background: var(--surface-container-high, rgba(120, 120, 128, 0.1));
+}
 
 .li__leading {
   flex-shrink: 0;
@@ -174,5 +187,7 @@ function onClick(e: MouseEvent) {
   margin-bottom: 8px;
   padding: 14px 16px;
 }
-.li--card .li__core::after { content: none; }
+.li--card .li__core::after {
+  content: none;
+}
 </style>

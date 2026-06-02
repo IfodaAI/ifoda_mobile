@@ -37,8 +37,16 @@
               aria-label="Yopish"
               @click="close"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M18 6 6 18M6 6l12 12"/>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             </button>
           </header>
@@ -130,7 +138,11 @@ function onDragEnd(e: PointerEvent) {
   dragging.value = false
   dragY.value = 0
   activePointerId = null
-  try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId) } catch { /* noop */ }
+  try {
+    ;(e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId)
+  } catch {
+    /* noop */
+  }
 }
 
 function onKey(e: KeyboardEvent) {
@@ -197,7 +209,9 @@ watch(
   justify-content: center;
   cursor: grab;
 }
-.sheet__handle-area:active { cursor: grabbing; }
+.sheet__handle-area:active {
+  cursor: grabbing;
+}
 
 .sheet__handle {
   width: 32px;
@@ -252,8 +266,13 @@ watch(
   -webkit-tap-highlight-color: transparent;
   transition: background-color 200ms var(--ease-emphasized);
 }
-.sheet__close:hover { background: var(--surface-container-high); }
-.sheet__close:active { background: var(--brand-tint); color: var(--brand); }
+.sheet__close:hover {
+  background: var(--surface-container-high);
+}
+.sheet__close:active {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
 
 .sheet__body {
   flex: 1;
@@ -293,6 +312,8 @@ watch(
 @media (prefers-reduced-motion: reduce) {
   .sheet-enter-active .sheet,
   .sheet-leave-active .sheet,
-  .sheet { transition: none; }
+  .sheet {
+    transition: none;
+  }
 }
 </style>

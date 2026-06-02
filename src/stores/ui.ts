@@ -28,6 +28,7 @@ export const useUiStore = defineStore('ui', () => {
   const toasts = ref<ToastItem[]>([])
   const toastKeys = ref<Record<string, number>>({})
   const pendingRequests = ref(0)
+  const topBarTitleOverride = ref<string>('')
   const confirmState = ref<ConfirmState>({
     open: false,
     title: '',
@@ -41,7 +42,7 @@ export const useUiStore = defineStore('ui', () => {
     message: string,
     kind: ToastKind = 'info',
     durationMs: number = 2600,
-    action?: { label: string; to: string }
+    action?: { label: string; to: string },
   ) {
     const id = uid()
     const item: ToastItem = {
@@ -68,7 +69,7 @@ export const useUiStore = defineStore('ui', () => {
     message: string,
     kind: ToastKind = 'info',
     durationMs: number = 2600,
-    cooldownMs: number = 6000
+    cooldownMs: number = 6000,
   ) {
     const now = Date.now()
     const last = toastKeys.value[key] ?? 0
@@ -113,6 +114,14 @@ export const useUiStore = defineStore('ui', () => {
     pendingRequests.value = Math.max(0, pendingRequests.value - 1)
   }
 
+  function setTopBarTitleOverride(title: string) {
+    topBarTitleOverride.value = title
+  }
+
+  function clearTopBarTitleOverride() {
+    topBarTitleOverride.value = ''
+  }
+
   return {
     toasts,
     toast,
@@ -124,6 +133,8 @@ export const useUiStore = defineStore('ui', () => {
     pendingRequests,
     startLoading,
     stopLoading,
+    topBarTitleOverride,
+    setTopBarTitleOverride,
+    clearTopBarTitleOverride,
   }
 })
-

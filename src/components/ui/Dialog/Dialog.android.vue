@@ -1,26 +1,59 @@
 <template>
   <Teleport to="body">
     <Transition name="dlg">
-      <div
-        v-if="modelValue"
-        class="dlg-root"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="title"
-      >
+      <div v-if="modelValue" class="dlg-root" role="dialog" aria-modal="true" :aria-label="title">
         <div class="dlg-scrim" @click="onBackdrop" />
 
         <div class="dlg" :class="[`dlg--${variant}`]">
-          <div v-if="icon || variant !== 'default'" class="dlg__icon" :class="`dlg__icon--${variant}`" aria-hidden="true">
+          <div
+            v-if="icon || variant !== 'default'"
+            class="dlg__icon"
+            :class="`dlg__icon--${variant}`"
+            aria-hidden="true"
+          >
             <slot name="icon">
-              <svg v-if="variant === 'danger'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <svg
+                v-if="variant === 'danger'"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 9v4M12 17h.01" />
+                <path
+                  d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                />
               </svg>
-              <svg v-else-if="variant === 'success'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
+              <svg
+                v-else-if="variant === 'success'"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
               </svg>
-              <svg v-else-if="variant === 'info'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+              <svg
+                v-else-if="variant === 'info'"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
               </svg>
             </slot>
           </div>
@@ -152,11 +185,11 @@ watch(
 .dlg {
   position: relative;
   background: var(--surface-container-high, var(--bg-elevated));
-  border-radius: 28px;                              /* M3 large container shape */
+  border-radius: 28px; /* M3 large container shape */
   padding: 24px;
   width: 100%;
   max-width: 360px;
-  box-shadow: var(--elev-3, 0 8px 24px rgba(0, 0, 0, 0.30));
+  box-shadow: var(--elev-3, 0 8px 24px rgba(0, 0, 0, 0.3));
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -172,9 +205,15 @@ watch(
   margin-bottom: 16px;
   color: var(--brand);
 }
-.dlg__icon--danger  { color: var(--danger); }
-.dlg__icon--success { color: var(--success); }
-.dlg__icon--info    { color: var(--info); }
+.dlg__icon--danger {
+  color: var(--danger);
+}
+.dlg__icon--success {
+  color: var(--success);
+}
+.dlg__icon--info {
+  color: var(--info);
+}
 
 .dlg__title {
   /* M3 headline-small */
@@ -237,8 +276,12 @@ watch(
   min-width: 64px;
   border-radius: var(--radius-pill);
 }
-.dlg__btn--text:hover { background: var(--brand-tint); }
-.dlg__btn--text:active { background: var(--brand-tint-strong); }
+.dlg__btn--text:hover {
+  background: var(--brand-tint);
+}
+.dlg__btn--text:active {
+  background: var(--brand-tint-strong);
+}
 
 /* M3 Filled button */
 .dlg__btn--filled {
@@ -256,7 +299,7 @@ watch(
 
 .dlg__btn--danger {
   background: var(--danger);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 .dlg__btn--danger:hover {
   filter: brightness(0.92);
@@ -274,7 +317,9 @@ watch(
     opacity 200ms var(--ease-emphasized);
 }
 .dlg-enter-from,
-.dlg-leave-to { opacity: 0; }
+.dlg-leave-to {
+  opacity: 0;
+}
 .dlg-enter-from .dlg,
 .dlg-leave-to .dlg {
   opacity: 0;
@@ -283,6 +328,8 @@ watch(
 
 @media (prefers-reduced-motion: reduce) {
   .dlg-enter-active .dlg,
-  .dlg-leave-active .dlg { transition: none; }
+  .dlg-leave-active .dlg {
+    transition: none;
+  }
 }
 </style>

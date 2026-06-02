@@ -6,6 +6,7 @@ import ProductsView from '../views/ProductsView.vue'
 import OrdersView from '../views/OrdersView.vue'
 import AccountView from '../views/AccountView.vue'
 import BasketView from '../views/BasketView.vue'
+import CheckoutView from '../views/CheckoutView.vue'
 import ProductDetailView from '../views/ProductDetailView.vue'
 import OrderDetailView from '../views/OrderDetailView.vue'
 import DesignSystemView from '../views/DesignSystemView.vue'
@@ -46,7 +47,7 @@ const routes: RouteRecordRaw[] = [
       showNav: false,
       showTopBar: true,
       topBarTitle: 'Mahsulot',
-      showTopBarBasket: true,
+      showTopBarBasket: false,
     },
   },
   {
@@ -72,6 +73,17 @@ const routes: RouteRecordRaw[] = [
     component: BasketView,
     name: 'basket',
     meta: { requiresAuth: true, showNav: true, showTopBar: true, topBarTitle: 'Savat' },
+  },
+  {
+    path: '/checkout',
+    component: CheckoutView,
+    name: 'checkout',
+    meta: {
+      requiresAuth: true,
+      showNav: false,
+      showTopBar: true,
+      topBarTitle: 'Buyurtma rasmiylashtirish',
+    },
   },
 ]
 

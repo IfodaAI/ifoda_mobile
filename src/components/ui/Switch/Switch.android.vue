@@ -10,7 +10,16 @@
   >
     <span class="sw__track" aria-hidden="true">
       <span class="sw__thumb">
-        <svg v-if="modelValue" class="sw__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          v-if="modelValue"
+          class="sw__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </span>
@@ -51,7 +60,10 @@ function toggle() {
   font: inherit;
   color: inherit;
 }
-.sw:disabled { opacity: 0.38; cursor: not-allowed; }
+.sw:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
 
 /* M3 switch — taller track, larger thumb when on, outline when off */
 .sw__track {
@@ -59,12 +71,12 @@ function toggle() {
   flex-shrink: 0;
   width: 52px;
   height: 32px;
-  background: var(--surface-container-highest, #E3E8E2);
-  border: 2px solid var(--border, #71796F);
+  background: var(--surface-container-highest, #e3e8e2);
+  border: 2px solid var(--border, #71796f);
   border-radius: var(--radius-pill);
   transition:
-    background-color 220ms var(--ease-emphasized, cubic-bezier(0.2,0,0,1)),
-    border-color 220ms var(--ease-emphasized, cubic-bezier(0.2,0,0,1));
+    background-color 220ms var(--ease-emphasized, cubic-bezier(0.2, 0, 0, 1)),
+    border-color 220ms var(--ease-emphasized, cubic-bezier(0.2, 0, 0, 1));
   box-sizing: border-box;
 }
 .sw--on .sw__track {
@@ -80,22 +92,22 @@ function toggle() {
   height: 16px;
   display: grid;
   place-items: center;
-  background: var(--text-tertiary, #71796F);
+  background: var(--text-tertiary, #71796f);
   border-radius: 50%;
   transform: translateY(-50%);
   transition:
     transform 280ms cubic-bezier(0.42, 0, 0.58, 1),
-    width 220ms cubic-bezier(0.2,0,0,1),
-    height 220ms cubic-bezier(0.2,0,0,1),
+    width 220ms cubic-bezier(0.2, 0, 0, 1),
+    height 220ms cubic-bezier(0.2, 0, 0, 1),
     left 280ms cubic-bezier(0.42, 0, 0.58, 1),
     background-color 220ms ease;
-  color: var(--brand-contrast, #FFFFFF);
+  color: var(--brand-contrast, #ffffff);
 }
 .sw--on .sw__thumb {
   width: 24px;
   height: 24px;
   left: 24px;
-  background: var(--brand-contrast, #FFFFFF);
+  background: var(--brand-contrast, #ffffff);
 }
 
 .sw:active:not(:disabled) .sw__thumb {

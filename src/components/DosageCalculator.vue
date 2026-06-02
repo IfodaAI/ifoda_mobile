@@ -7,13 +7,35 @@
 
           <div class="head">
             <div class="headTitle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
-                <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"
+                />
               </svg>
               <span>Doza kalkulyatori</span>
             </div>
             <button class="closeBtn" type="button" @click="close" aria-label="Yopish">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                width="18"
+                height="18"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
             </button>
           </div>
 
@@ -71,7 +93,21 @@
             >
               <span v-if="loading" class="spinner"></span>
               <span v-else>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="margin-right:6px;vertical-align:-2px"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="16"
+                  height="16"
+                  style="margin-right: 6px; vertical-align: -2px"
+                >
+                  <path
+                    d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"
+                  />
+                </svg>
                 Hisoblash
               </span>
             </button>
@@ -82,7 +118,21 @@
             <div class="summary">
               <p class="summaryText">{{ result.summary }}</p>
               <button class="resetBtn" type="button" @click="result = null">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="14"
+                  height="14"
+                >
+                  <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8" />
+                  <path d="M21 3v5h-5" />
+                  <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16" />
+                  <path d="M3 21v-5h5" />
+                </svg>
                 Qayta hisoblash
               </button>
             </div>
@@ -136,21 +186,31 @@ const emit = defineEmits<{ 'update:modelValue': [val: boolean] }>()
 const cart = useCartStore()
 const ui = useUiStore()
 
-const form = ref({ crop: '', area_value: '' as number | '', area_unit: 'sotka' as const, problem: '' })
+const form = ref({
+  crop: '',
+  area_value: '' as number | '',
+  area_unit: 'sotka' as const,
+  problem: '',
+})
 const loading = ref(false)
 const error = ref('')
 const result = ref<DosageResponse | null>(null)
 const addedIds = ref(new Set<string>())
 
-const canSubmit = computed(() => form.value.crop.trim() && form.value.area_value !== '' && Number(form.value.area_value) > 0)
+const canSubmit = computed(
+  () => form.value.crop.trim() && form.value.area_value !== '' && Number(form.value.area_value) > 0,
+)
 
-watch(() => props.modelValue, (v) => {
-  if (!v) {
-    result.value = null
-    error.value = ''
-    addedIds.value = new Set()
-  }
-})
+watch(
+  () => props.modelValue,
+  (v) => {
+    if (!v) {
+      result.value = null
+      error.value = ''
+      addedIds.value = new Set()
+    }
+  },
+)
 
 function close() {
   emit('update:modelValue', false)
@@ -176,21 +236,28 @@ async function calculate() {
 }
 
 async function addToCart(item: DosageItem) {
-  await cart.add({
-    skuId: item.sku_id,
-    productId: item.product_id,
-    productName: item.product_name,
-    image: null,
-    quantity: item.qty_needed,
-    unit: (item.unit || 'kg') as CartUnit,
-    price: item.price_per_unit,
-  }, item.qty_needed)
+  await cart.add(
+    {
+      skuId: item.sku_id,
+      productId: item.product_id,
+      productName: item.product_name,
+      image: null,
+      quantity: item.qty_needed,
+      unit: (item.unit || 'kg') as CartUnit,
+      price: item.price_per_unit,
+    },
+    item.qty_needed,
+  )
   addedIds.value = new Set([...addedIds.value, item.sku_id])
   ui.toast(`${item.product_name} savatga qo'shildi`, 'success', 2000)
 }
 
 function formatPrice(v: number) {
-  try { return new Intl.NumberFormat('uz-UZ').format(v) + " so'm" } catch { return `${v} so'm` }
+  try {
+    return new Intl.NumberFormat('uz-UZ').format(v) + " so'm"
+  } catch {
+    return `${v} so'm`
+  }
 }
 </script>
 
@@ -334,21 +401,25 @@ function formatPrice(v: number) {
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   vertical-align: middle;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 .errMsg {
   margin: 0;
   font-size: 13px;
   color: #991b1b;
   background: #fef2f2;
-  border: 1px solid rgba(153,27,27,0.12);
+  border: 1px solid rgba(153, 27, 27, 0.12);
   border-radius: 10px;
   padding: 10px 12px;
 }

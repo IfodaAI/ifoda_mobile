@@ -18,14 +18,14 @@ function required(name: string, value: unknown, devFallback: string): string {
     // Hard fail in production: don't silently ship with a dev endpoint.
     throw new Error(
       `[env] ${name} is required in production builds. ` +
-        `Set it in .env.production or your CI secrets before building.`
+        `Set it in .env.production or your CI secrets before building.`,
     )
   }
 
   if (import.meta.env.DEV) {
     console.warn(
       `[env] ${name} is not set — falling back to "${devFallback}" for DEV only. ` +
-        `Release builds will FAIL on missing ${name}.`
+        `Release builds will FAIL on missing ${name}.`,
     )
   }
 

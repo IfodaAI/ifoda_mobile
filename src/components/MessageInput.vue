@@ -1,45 +1,91 @@
 <template>
-  <div class="input-wrap">
-    <p v-if="uploading" class="uploading">
-      Rasm yuborilmoqda<span v-if="progress != null"> ({{ progress }}%)</span>...
-    </p>
-    <p v-if="imageError" class="image-error">{{ imageError }}</p>
+  <div class="input-wrap" :class="`p-${platform}`">
+    <div v-if="uploading" class="upload-progress" aria-hidden="true">
+      <div
+        class="upload-progress-fill"
+        :style="{ width: progress != null ? `${progress}%` : '40%' }"
+        :class="{ 'is-indeterminate': progress == null }"
+      />
+    </div>
+
+    <transition name="hint">
+      <p v-if="uploading" class="hint hint-upload">
+        <span class="hint-dot" />
+        Rasm yuborilmoqda<span v-if="progress != null"> · {{ progress }}%</span>
+      </p>
+    </transition>
+
+    <transition name="hint">
+      <p v-if="imageError" class="hint hint-error">{{ imageError }}</p>
+    </transition>
 
     <div class="input-area">
-    <input
-      v-model="text"
-      type="text"
-      placeholder="Xabar yozing..."
-      :disabled="disabled"
-      @keyup.enter="handleSendText"
-      class="text-input"
-    />
+      <button
+        class="attach-button"
+        :disabled="disabled"
+        @click="handlePickImage"
+        aria-label="Kamera yoki galereyadan rasm tanlash"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49L12.95 2.56a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 1 1-2.83-2.83l8.49-8.48"
+          />
+        </svg>
+      </button>
 
-    <button
-      class="icon-button"
-      :disabled="disabled"
-      @click="handlePickImage"
-      aria-label="Kamera yoki galereyadan rasm tanlash"
-    >
-      <span aria-hidden="true">📷</span>
-    </button>
+      <div class="text-shell">
+        <input
+          v-model="text"
+          type="text"
+          placeholder="Xabar yozing..."
+          :disabled="disabled"
+          @keyup.enter="handleSendText"
+          class="text-input"
+        />
+      </div>
 
-    <button
-      class="icon-button"
-      :disabled="disabled || !text.trim()"
-      @click="handleSendText"
-      aria-label="Yuborish"
-    >
-      <span aria-hidden="true">➤</span>
-    </button>
+      <button
+        class="send-button"
+        :class="{ 'is-active': !!text.trim() && !disabled }"
+        :disabled="disabled || !text.trim()"
+        @click="handleSendText"
+        aria-label="Yuborish"
+      >
+        <svg
+          v-if="!uploading"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M22 2 11 13" />
+          <path d="M22 2 15 22l-4-9-9-4 20-7Z" />
+        </svg>
+        <span v-else class="send-spinner" aria-hidden="true" />
+      </button>
 
-    <input
-      ref="fileInput"
-      type="file"
-      accept="image/*"
-      style="display: none"
-      @change="handleFileSelected"
-    />
+      <input
+        ref="fileInput"
+        type="file"
+        accept="image/*"
+        style="display: none"
+        @change="handleFileSelected"
+      />
     </div>
   </div>
 </template>
@@ -48,11 +94,9 @@
 import { ref, onMounted } from 'vue'
 import { Capacitor } from '@capacitor/core'
 import { devWarn } from '../utils/devLog'
-import {
-  Camera,
-  CameraResultType,
-  CameraSource,
-} from '@capacitor/camera'
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera'
+
+const platform = __IFODA_PLATFORM__
 
 const props = defineProps<{
   disabled?: boolean
@@ -150,76 +194,262 @@ async function handlePickImage() {
 
 <style scoped>
 .input-wrap {
-  padding: 8px 12px 12px 12px;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
+  position: relative;
+  padding: 8px 12px calc(10px + var(--safe-bottom, 0px)) 12px;
+  background: var(--surface-elevated, var(--color-surface));
+  border-top: 1px solid var(--separator, var(--color-border));
+  backdrop-filter: var(--glass-blur, blur(20px));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px));
 }
 
-.uploading {
-  margin: 0 0 8px 0;
-  padding: 10px 12px;
+.p-ios {
+  background: color-mix(in srgb, var(--surface-elevated) 78%, transparent);
+}
+
+.p-android {
+  background: var(--surface-container-high, var(--surface-elevated));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Upload progress thin line at very top */
+.upload-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand-tint, color-mix(in srgb, var(--brand) 14%, transparent));
+  overflow: hidden;
+}
+
+.upload-progress-fill {
+  height: 100%;
+  background: var(--brand);
+  transition: width 220ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1));
+  border-radius: 0 2px 2px 0;
+}
+
+.upload-progress-fill.is-indeterminate {
+  animation: indet 1.2s ease-in-out infinite;
+}
+
+@keyframes indet {
+  0% {
+    transform: translateX(-100%);
+    width: 40%;
+  }
+  50% {
+    transform: translateX(60%);
+    width: 40%;
+  }
+  100% {
+    transform: translateX(260%);
+    width: 40%;
+  }
+}
+
+/* Hints */
+.hint {
+  margin: 0 4px 8px 4px;
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: -0.005em;
+}
+
+.hint-upload {
+  color: var(--text-secondary);
+}
+
+.hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.hint-error {
+  padding: 8px 12px;
   border-radius: 12px;
-  background: rgba(22, 163, 74, 0.08);
-  border: 1px solid rgba(22, 163, 74, 0.18);
-  color: var(--color-text);
-  font-size: 13px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 22%, transparent);
+  color: var(--danger);
 }
 
-.image-error {
-  margin: 0 0 8px 0;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: #fef2f2;
-  border: 1px solid rgba(153, 27, 27, 0.12);
-  color: #991b1b;
-  font-size: 13px;
+.hint-enter-active,
+.hint-leave-active {
+  transition:
+    opacity 180ms var(--ease-apple),
+    transform 180ms var(--ease-apple);
+}
+.hint-enter-from,
+.hint-leave-to {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
+/* Pill input area */
 .input-area {
   display: flex;
+  align-items: center;
   gap: 8px;
+  padding: 6px;
+  background: var(--surface-container, color-mix(in srgb, var(--brand) 5%, var(--surface)));
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-pill, 999px);
+  transition:
+    border-color 180ms var(--ease-apple),
+    background 180ms var(--ease-apple);
+}
+
+.p-android .input-area {
+  border-radius: 14px;
+  background: var(--surface-container-low, var(--surface-container));
+}
+
+.input-area:focus-within {
+  border-color: color-mix(in srgb, var(--brand) 40%, var(--separator));
+  background: color-mix(in srgb, var(--brand) 6%, var(--surface));
+}
+
+/* Attach button */
+.attach-button {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand);
+  cursor: pointer;
+  transition:
+    background 160ms var(--ease-apple),
+    transform 120ms var(--ease-apple),
+    color 160ms var(--ease-apple);
+}
+
+.attach-button:hover:not(:disabled) {
+  background: var(--brand-tint, color-mix(in srgb, var(--brand) 12%, transparent));
+}
+
+.attach-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.attach-button:disabled {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Text shell + input */
+.text-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
 }
 
 .text-input {
-  flex: 1;
-  padding: 10px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  font-size: 14px;
+  width: 100%;
+  padding: 8px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.35;
   outline: none;
-  transition: border-color 0.3s;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.text-input:focus {
-  border-color: var(--color-primary);
+.text-input::placeholder {
+  color: var(--text-tertiary);
 }
 
 .text-input:disabled {
-  background: #f5f5f5;
-  color: #999;
-}
-
-.icon-button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--color-border);
-  background: #fff;
-  border-radius: 14px;
-  cursor: pointer;
-  font-size: 18px;
-  transition: transform 0.05s ease, background 0.2s ease, filter 0.2s ease;
-}
-
-.icon-button:hover:not(:disabled) {
-  background: var(--color-primary-50);
-}
-
-.icon-button:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.icon-button:disabled {
-  opacity: 0.5;
+  color: var(--text-tertiary);
   cursor: not-allowed;
+}
+
+/* Send button */
+.send-button {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--text-on-brand, #fff);
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-apple),
+    background 180ms var(--ease-apple),
+    opacity 180ms var(--ease-apple),
+    box-shadow 180ms var(--ease-apple);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.p-android .send-button {
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.send-button.is-active:hover {
+  background: var(--brand-hover, var(--brand));
+}
+
+.send-button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.send-button:disabled {
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
+  color: color-mix(in srgb, var(--text-on-brand, #fff) 80%, transparent);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.send-button svg {
+  transform: translateX(-1px);
+}
+
+.send-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--text-on-brand, #fff) 35%, transparent);
+  border-top-color: var(--text-on-brand, #fff);
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>

@@ -20,4 +20,3 @@ export async function clearTokens() {
   await secureRemove(ACCESS)
   await secureRemove(REFRESH)
 }
-

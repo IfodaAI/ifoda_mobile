@@ -45,7 +45,7 @@ function bestAgainstHints<T extends { name: string }>(items: T[], hints: string[
 export function guessRegion(
   regions: RegionDto[],
   address: Record<string, string>,
-  displayName: string | null
+  displayName: string | null,
 ): string | null {
   if (!regions.length) return null
   const hints = [
@@ -63,7 +63,7 @@ export function guessRegion(
 export function guessDistrict(
   districts: DistrictDto[],
   address: Record<string, string>,
-  displayName: string | null
+  displayName: string | null,
 ): string | null {
   if (!districts.length) return null
   const hints = [

@@ -76,7 +76,7 @@ export interface Message {
    */
   stream?: boolean
   chunk?: string
-  /** Client-only helper: message is still streaming */ 
+  /** Client-only helper: message is still streaming */
   is_streaming?: boolean
 
   /**

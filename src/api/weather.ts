@@ -25,25 +25,28 @@ const WMO_LABELS: Record<number, string> = {
   65: "Kuchli yomg'ir",
   66: "Muzli yomg'ir",
   67: "Kuchli muzli yomg'ir",
-  71: "Qor",
-  73: "Qor",
-  75: "Kuchli qor",
-  77: "Qor donalari",
+  71: 'Qor',
+  73: 'Qor',
+  75: 'Kuchli qor',
+  77: 'Qor donalari',
   80: "Yomg'ir",
   81: "Yomg'ir",
   82: "Kuchli yomg'ir",
-  85: "Qor",
-  86: "Qor",
-  95: "Momaqaldiroq",
-  96: "Momaqaldiroq",
-  99: "Kuchli momaqaldiroq",
+  85: 'Qor',
+  86: 'Qor',
+  95: 'Momaqaldiroq',
+  96: 'Momaqaldiroq',
+  99: 'Kuchli momaqaldiroq',
 }
 
 function labelForCode(code: number): string {
   return WMO_LABELS[code] ?? 'Ob-havo'
 }
 
-export async function fetchOpenMeteoCurrent(lat: number, lng: number): Promise<CurrentWeather | null> {
+export async function fetchOpenMeteoCurrent(
+  lat: number,
+  lng: number,
+): Promise<CurrentWeather | null> {
   try {
     const u = new URL('https://api.open-meteo.com/v1/forecast')
     u.searchParams.set('latitude', String(lat))
@@ -56,7 +59,8 @@ export async function fetchOpenMeteoCurrent(lat: number, lng: number): Promise<C
       current?: { temperature_2m?: number; weather_code?: number }
     }
     const c = data.current
-    if (!c || typeof c.temperature_2m !== 'number' || typeof c.weather_code !== 'number') return null
+    if (!c || typeof c.temperature_2m !== 'number' || typeof c.weather_code !== 'number')
+      return null
     return {
       tempC: Math.round(c.temperature_2m * 10) / 10,
       wmoCode: c.weather_code,

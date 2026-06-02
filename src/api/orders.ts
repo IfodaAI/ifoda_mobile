@@ -109,7 +109,9 @@ export async function createOrder(payload: {
   }
   items: Array<{ product: string; quantity: number }>
 }) {
-  const res = await api.post<{ order: Order; payment_link?: string | null }>('/api/orders/', payload)
+  const res = await api.post<{ order: Order; payment_link?: string | null }>(
+    '/api/orders/',
+    payload,
+  )
   return res.data
 }
-

@@ -1,38 +1,107 @@
 <template>
-  <div class="wrap">
-    <div v-if="isLoading" class="card">
-      <h1 class="title">Buyurtma</h1>
-      <p class="sub">Yuklanmoqda...</p>
+  <div class="wrap" :class="`is-${platform}`">
+    <!-- Loading skeleton -->
+    <div v-if="isLoading" class="content" aria-busy="true" aria-live="polite">
+      <div class="card skeleton-card">
+        <div class="sk sk-row">
+          <span class="sk sk-pill"></span>
+          <span class="sk sk-badge"></span>
+        </div>
+        <div class="sk sk-row sk-row-2">
+          <span class="sk sk-line sk-line-sm"></span>
+          <span class="sk sk-line sk-line-md"></span>
+        </div>
+        <div class="sk-meta">
+          <span class="sk sk-line"></span>
+          <span class="sk sk-line"></span>
+          <span class="sk sk-line sk-line-sm"></span>
+        </div>
+      </div>
+      <div class="card skeleton-card">
+        <span class="sk sk-line sk-line-sm sk-label"></span>
+        <div class="sk-item" v-for="n in 3" :key="n">
+          <span class="sk sk-thumb"></span>
+          <div class="sk-item-info">
+            <span class="sk sk-line"></span>
+            <span class="sk sk-line sk-line-sm"></span>
+          </div>
+          <span class="sk sk-line sk-line-md"></span>
+        </div>
+      </div>
     </div>
 
-    <div v-else-if="error" class="card">
-      <h1 class="title">Buyurtma</h1>
-      <p class="sub">{{ error }}</p>
-      <button class="btn" type="button" @click="load()">Qayta urinish</button>
+    <!-- Error / empty state -->
+    <div v-else-if="error" class="empty">
+      <div class="empty-icon" aria-hidden="true">
+        <svg
+          v-if="platform === 'ios'"
+          width="44"
+          height="44"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v4" />
+          <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+        </svg>
+        <svg v-else width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 5h2v6h-2V7zm0 8h2v2h-2v-2z" />
+        </svg>
+      </div>
+      <h1 class="empty-title">Buyurtma topilmadi</h1>
+      <p class="empty-sub">{{ error }}</p>
+      <button class="cta" type="button" @click="load()">Qayta urinish</button>
     </div>
 
+    <!-- Loaded content -->
     <div v-else-if="order" class="content">
-      <div class="card">
-        <div class="row">
-          <span class="id">#{{ shortId(order.id) }}</span>
-          <span class="status" :style="{ background: statusBg(order.status), borderColor: statusBorder(order.status), color: statusText(order.status) }">
+      <!-- Status / summary header card -->
+      <section class="card header-card">
+        <div class="header-top">
+          <div class="id-block">
+            <span class="section-label">№</span>
+            <span class="order-id">#{{ shortId(order.id) }}</span>
+          </div>
+          <span
+            class="status-pill"
+            :style="{
+              background: statusBg(order.status),
+              borderColor: statusBorder(order.status),
+              color: statusText(order.status),
+            }"
+          >
             {{ statusLabel(order.status) }}
           </span>
         </div>
-        <div class="row2">
-          <span class="muted">{{ formatDate(order.created_date) }}</span>
+
+        <div class="header-amount-row">
+          <span class="date">{{ formatDate(order.created_date) }}</span>
           <span class="amount">{{ formatPrice(order.amount) }}</span>
         </div>
 
         <div class="meta">
-          <p class="m"><span class="k">Yetkazish:</span> {{ order.delivery_method }}</p>
-          <p class="m" v-if="order.shipping_address"><span class="k">Manzil:</span> {{ order.shipping_address }}</p>
-          <p class="m" v-if="order.phone_number"><span class="k">Tel:</span> {{ order.phone_number }}</p>
+          <div class="meta-row">
+            <span class="meta-key">Yetkazish</span>
+            <span class="meta-val">{{ order.delivery_method }}</span>
+          </div>
+          <div v-if="order.shipping_address" class="meta-row">
+            <span class="meta-key">Manzil</span>
+            <span class="meta-val">{{ order.shipping_address }}</span>
+          </div>
+          <div v-if="order.phone_number" class="meta-row">
+            <span class="meta-key">Telefon</span>
+            <span class="meta-val">{{ order.phone_number }}</span>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h2 class="h2">Mahsulotlar</h2>
+      <!-- Items -->
+      <section class="card">
+        <h2 class="section-label as-h2">Mahsulotlar</h2>
         <div class="items">
           <div v-for="it in order.order_items" :key="it.id" class="item">
             <div class="thumbBox" aria-hidden="true">
@@ -44,31 +113,32 @@
                 loading="lazy"
                 decoding="async"
               />
-              <span v-else class="thumbFallback">{{ itemLabel(it).slice(0, 2).toUpperCase() }}</span>
+              <span v-else class="thumbFallback">{{
+                itemLabel(it).slice(0, 2).toUpperCase()
+              }}</span>
             </div>
-            <div class="left">
-              <p class="pid">{{ itemLabel(it) }}</p>
-              <p class="qty">
-                {{ it.quantity }} × {{ itemUnitLabel(it) }}
-              </p>
+            <div class="item-info">
+              <p class="item-name">{{ itemLabel(it) }}</p>
+              <p class="item-qty">{{ it.quantity }} × {{ itemUnitLabel(it) }}</p>
             </div>
-            <p class="price">{{ formatPrice(it.price) }}</p>
+            <p class="item-price">{{ formatPrice(it.price) }}</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h2 class="h2">To‘lov</h2>
+      <!-- Payment -->
+      <section class="card pay-card">
+        <h2 class="section-label as-h2">To‘lov</h2>
         <div class="pay">
-          <button class="btn primary" type="button" :disabled="isPaying" @click="pay('payme')">
-            Payme
+          <button class="pay-btn" type="button" :disabled="isPaying" @click="pay('payme')">
+            <span class="pay-btn-label">Payme</span>
           </button>
-          <button class="btn primary" type="button" :disabled="isPaying" @click="pay('click')">
-            Click
+          <button class="pay-btn" type="button" :disabled="isPaying" @click="pay('click')">
+            <span class="pay-btn-label">Click</span>
           </button>
         </div>
         <p class="hint">To‘lov linki tashqi brauzerda ochiladi.</p>
-      </div>
+      </section>
     </div>
   </div>
 </template>
@@ -79,7 +149,13 @@ import { useRoute } from 'vue-router'
 import { useUiStore } from '../stores/ui'
 import { humanizeApiError, isGloballyHandled } from '../utils/errors'
 import { openExternalUrl } from '../utils/openExternalUrl'
-import { getOrder, getPaymentLink, type Order, type OrderItem, type OrderStatus } from '../api/orders'
+import {
+  getOrder,
+  getPaymentLink,
+  type Order,
+  type OrderItem,
+  type OrderStatus,
+} from '../api/orders'
 
 const route = useRoute()
 const ui = useUiStore()
@@ -95,7 +171,7 @@ function statusLabel(s: OrderStatus) {
   const m: Record<OrderStatus, string> = {
     PENDING: 'Kutilmoqda',
     PROCESSING: 'Jarayonda',
-    IN_TRANSIT: "Yo‘lda",
+    IN_TRANSIT: 'Yo‘lda',
     COMPLETED: 'Yetkazildi',
     REJECTED: 'Bekor qilindi',
   }
@@ -175,7 +251,7 @@ function itemUnitLabel(it: OrderItem): string {
 
 function formatPrice(v: number) {
   try {
-    return new Intl.NumberFormat('uz-UZ').format(v) + " so‘m"
+    return new Intl.NumberFormat('uz-UZ').format(v) + ' so‘m'
   } catch {
     return `${v} so‘m`
   }
@@ -223,13 +299,18 @@ async function pay(method: 'payme' | 'click') {
 }
 
 onMounted(load)
+
+// Visual-only: platform flag for adaptive styling
+const platform = __IFODA_PLATFORM__
 </script>
 
 <style scoped>
 .wrap {
   min-height: 100vh;
-  padding: 16px 16px 96px 16px;
-  background: var(--color-bg);
+  padding: 16px 16px calc(96px + var(--safe-bottom, 0px)) 16px;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  color: var(--text);
 }
 
 .content {
@@ -237,110 +318,111 @@ onMounted(load)
   gap: 12px;
 }
 
+/* ---------- Card base ---------- */
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: 18px;
   padding: 16px;
 }
 
-.title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 900;
-  color: var(--color-primary);
+/* ---------- Section labels & headings ---------- */
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
-.sub {
-  margin: 8px 0 0 0;
-  color: var(--color-muted);
-  font-size: 13px;
-  line-height: 1.5;
+.as-h2 {
+  display: block;
+  margin: 0 0 12px 0;
 }
 
-.btn {
-  margin-top: 12px;
-  border: 1px solid var(--color-border);
-  background: #fff;
-  border-radius: 14px;
-  padding: 12px 14px;
-  cursor: pointer;
-  font-weight: 900;
-  color: var(--color-text);
-}
-
-.btn.primary {
-  background: var(--color-primary);
-  color: #fff;
-  border: none;
-  margin-top: 0;
-}
-
-.row {
+/* ---------- Header card ---------- */
+.header-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
-.row2 {
-  margin-top: 10px;
+.id-block {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.order-id {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.status-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.header-amount-row {
+  margin-top: 14px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
 }
 
-.id {
-  font-weight: 900;
-  color: var(--color-text);
-}
-
-.status {
-  font-size: 12px;
-  font-weight: 900;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
+.date {
+  color: var(--text-tertiary);
+  font-size: 13px;
 }
 
 .amount {
-  font-weight: 900;
-  color: var(--color-text);
-}
-
-.muted {
-  color: var(--color-muted);
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand);
 }
 
 .meta {
-  margin-top: 12px;
-  border-top: 1px solid var(--color-border);
+  margin-top: 14px;
+  border-top: 1px solid var(--separator);
   padding-top: 12px;
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
-.m {
-  margin: 0;
-  font-size: 13px;
-  color: var(--color-text);
-}
-
-.k {
-  color: var(--color-muted);
-  font-weight: 900;
-}
-
-.h2 {
-  margin: 0 0 10px 0;
+.meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   font-size: 14px;
-  font-weight: 900;
-  color: var(--color-text);
 }
 
+.meta-key {
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.meta-val {
+  color: var(--text);
+  text-align: right;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* ---------- Items ---------- */
 .items {
   display: grid;
   gap: 10px;
@@ -348,24 +430,24 @@ onMounted(load)
 
 .item {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 64px 1fr auto;
   align-items: center;
   gap: 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--separator);
   border-radius: 14px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-elevated);
+  transition:
+    transform 180ms var(--ease-apple),
+    background 180ms var(--ease-apple);
 }
 
 .thumbBox {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  background:
-    radial-gradient(80px 60px at 20% 20%, rgba(22, 163, 74, 0.22), transparent 55%),
-    radial-gradient(80px 60px at 80% 60%, rgba(22, 163, 74, 0.14), transparent 55%),
-    #fff;
-  border: 1px solid rgba(22, 163, 74, 0.14);
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -380,51 +462,265 @@ onMounted(load)
 }
 
 .thumbFallback {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--color-primary-600);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+  font-family: var(--font-display);
 }
 
-.left {
+.item-info {
   min-width: 0;
   display: grid;
   gap: 3px;
 }
 
-.pid {
+.item-name {
   margin: 0;
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--color-text);
-  /* Long product names shouldn't blow up the grid width. */
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.qty {
+.item-qty {
   margin: 0;
   font-size: 12px;
-  color: var(--color-muted);
+  color: var(--text-secondary);
 }
 
-.price {
+.item-price {
   margin: 0;
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
 }
 
+/* ---------- Payment ---------- */
 .pay {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
+.pay-btn {
+  height: 48px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--brand);
+  color: var(--text-on-brand);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--brand) 28%, transparent);
+  transition:
+    transform 160ms var(--ease-apple),
+    background 160ms var(--ease-apple);
+}
+
+.pay-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  background: var(--brand-hover);
+}
+
+.pay-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pay-btn-label {
+  display: inline-block;
+}
+
 .hint {
-  margin: 10px 0 0 0;
-  color: var(--color-muted);
+  margin: 12px 0 0 0;
+  color: var(--text-tertiary);
   font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- Empty / error state ---------- */
+.empty {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.empty-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.empty-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.cta {
+  margin-top: 8px;
+  height: 48px;
+  padding: 0 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: var(--text-on-brand);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 30%, transparent);
+  transition:
+    transform 160ms var(--ease-apple),
+    background 160ms var(--ease-apple);
+}
+
+.cta:active {
+  transform: scale(0.97);
+  background: var(--brand-hover);
+}
+
+/* ---------- Skeleton ---------- */
+.skeleton-card {
+  display: grid;
+  gap: 12px;
+}
+
+.sk {
+  display: inline-block;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text) 5%, transparent) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: bs-shimmer 1.4s infinite var(--ease-apple);
+}
+
+@keyframes bs-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.sk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sk-row-2 {
+  margin-top: 4px;
+}
+
+.sk-pill {
+  width: 110px;
+  height: 22px;
+  border-radius: 8px;
+}
+
+.sk-badge {
+  width: 78px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+}
+
+.sk-line {
+  height: 14px;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.sk-line-sm {
+  width: 40%;
+}
+.sk-line-md {
+  width: 60%;
+}
+
+.sk-label {
+  width: 35%;
+  margin-bottom: 4px;
+}
+
+.sk-meta {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--separator);
+}
+
+.sk-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--separator);
+}
+
+.sk-item:first-of-type {
+  border-top: none;
+}
+
+.sk-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+
+.sk-item-info {
+  display: grid;
+  gap: 6px;
+}
+
+/* ---------- Platform tweaks ---------- */
+.is-android .card {
+  border-radius: 16px;
+}
+
+.is-android .pay-btn,
+.is-android .cta {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.28),
+    0 4px 10px rgba(0, 0, 0, 0.14);
 }
 </style>
-

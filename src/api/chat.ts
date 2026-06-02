@@ -52,7 +52,7 @@ export async function sendTextMessage(roomId: string, text: string) {
 export async function sendImageMessage(
   roomId: string,
   image: File,
-  onProgress?: (pct: number) => void
+  onProgress?: (pct: number) => void,
 ) {
   const formData = new FormData()
   formData.append('room', roomId)

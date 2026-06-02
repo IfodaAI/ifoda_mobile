@@ -1,27 +1,55 @@
 <template>
   <Teleport to="body">
     <Transition name="dlg">
-      <div
-        v-if="modelValue"
-        class="dlg-root"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="title"
-      >
+      <div v-if="modelValue" class="dlg-root" role="dialog" aria-modal="true" :aria-label="title">
         <div class="dlg-backdrop" @click="onBackdrop" />
 
         <div class="dlg" :class="[`dlg--${variant}`]">
           <div v-if="icon || variant !== 'default'" class="dlg__icon-wrap">
             <div class="dlg__icon" :class="`dlg__icon--${variant}`" aria-hidden="true">
               <slot name="icon">
-                <svg v-if="variant === 'danger'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <svg
+                  v-if="variant === 'danger'"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 9v4M12 17h.01" />
+                  <path
+                    d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                  />
                 </svg>
-                <svg v-else-if="variant === 'success'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
+                <svg
+                  v-else-if="variant === 'success'"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <svg v-else-if="variant === 'info'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+                <svg
+                  v-else-if="variant === 'info'"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
                 </svg>
               </slot>
             </div>
@@ -157,7 +185,7 @@ watch(
   padding: 24px 22px 18px;
   width: 100%;
   max-width: 340px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
   text-align: center;
 }
 
@@ -263,7 +291,8 @@ watch(
 }
 .dlg-enter-active .dlg,
 .dlg-leave-active .dlg {
-  transition: transform 280ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1)),
+  transition:
+    transform 280ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1)),
     opacity 200ms ease;
 }
 .dlg-enter-from,
@@ -278,6 +307,8 @@ watch(
 
 @media (prefers-reduced-motion: reduce) {
   .dlg-enter-active .dlg,
-  .dlg-leave-active .dlg { transition: none; }
+  .dlg-leave-active .dlg {
+    transition: none;
+  }
 }
 </style>

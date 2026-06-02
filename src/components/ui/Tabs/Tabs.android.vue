@@ -20,13 +20,19 @@
 <script setup lang="ts" generic="T extends string | number">
 import { ref, onMounted, nextTick, watch } from 'vue'
 
-interface Tab { label: string; value: T }
+interface Tab {
+  label: string
+  value: T
+}
 
 const props = defineProps<{ modelValue: T; items: Tab[] }>()
 const emit = defineEmits<{ 'update:modelValue': [v: T] }>()
 
 const btnsRef = ref<HTMLButtonElement[]>([])
-const indicatorStyle = ref<{ width: string; transform: string }>({ width: '0px', transform: 'translateX(0)' })
+const indicatorStyle = ref<{ width: string; transform: string }>({
+  width: '0px',
+  transform: 'translateX(0)',
+})
 
 function updateIndicator() {
   const idx = props.items.findIndex((t) => t.value === props.modelValue)
@@ -41,11 +47,28 @@ function updateIndicator() {
   }
 }
 
-function select(v: T) { emit('update:modelValue', v) }
+function select(v: T) {
+  emit('update:modelValue', v)
+}
 
-onMounted(async () => { await nextTick(); updateIndicator() })
-watch(() => props.modelValue, async () => { await nextTick(); updateIndicator() })
-watch(() => props.items.length, async () => { await nextTick(); updateIndicator() })
+onMounted(async () => {
+  await nextTick()
+  updateIndicator()
+})
+watch(
+  () => props.modelValue,
+  async () => {
+    await nextTick()
+    updateIndicator()
+  },
+)
+watch(
+  () => props.items.length,
+  async () => {
+    await nextTick()
+    updateIndicator()
+  },
+)
 </script>
 
 <style scoped>
@@ -69,13 +92,21 @@ watch(() => props.items.length, async () => { await nextTick(); updateIndicator(
   color: var(--text-secondary);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 200ms var(--ease-emphasized), background-color 180ms var(--ease-emphasized);
+  transition:
+    color 200ms var(--ease-emphasized),
+    background-color 180ms var(--ease-emphasized);
   position: relative;
 }
-.tabs__btn:hover { background: var(--surface-container-low); }
-.tabs__btn--active { color: var(--brand); }
+.tabs__btn:hover {
+  background: var(--surface-container-low);
+}
+.tabs__btn--active {
+  color: var(--brand);
+}
 
-.tabs__label { white-space: nowrap; }
+.tabs__label {
+  white-space: nowrap;
+}
 
 .tabs__indicator {
   position: absolute;
@@ -84,6 +115,8 @@ watch(() => props.items.length, async () => { await nextTick(); updateIndicator(
   height: 3px;
   background: var(--brand);
   border-radius: 3px 3px 0 0;
-  transition: transform 280ms var(--ease-emphasized, cubic-bezier(0.2,0,0,1)), width 280ms var(--ease-emphasized);
+  transition:
+    transform 280ms var(--ease-emphasized, cubic-bezier(0.2, 0, 0, 1)),
+    width 280ms var(--ease-emphasized);
 }
 </style>

@@ -7,8 +7,16 @@
       :aria-label="`-${step}`"
       @click="dec"
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <line x1="5" y1="12" x2="19" y2="12"/>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      >
+        <line x1="5" y1="12" x2="19" y2="12" />
       </svg>
     </button>
     <span class="step__val" aria-live="polite">{{ formatted }}</span>
@@ -19,8 +27,17 @@
       :aria-label="`+${step}`"
       @click="inc"
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      >
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
       </svg>
     </button>
   </div>
@@ -48,8 +65,12 @@ const formatted = computed(() => {
   const v = props.modelValue.toFixed(props.precision)
   return props.unit ? `${v} ${props.unit}` : v
 })
-function inc() { if (!atMax.value) emit('update:modelValue', Math.min(props.max, props.modelValue + props.step)) }
-function dec() { if (!atMin.value) emit('update:modelValue', Math.max(props.min, props.modelValue - props.step)) }
+function inc() {
+  if (!atMax.value) emit('update:modelValue', Math.min(props.max, props.modelValue + props.step))
+}
+function dec() {
+  if (!atMin.value) emit('update:modelValue', Math.max(props.min, props.modelValue - props.step))
+}
 </script>
 
 <style scoped>
@@ -62,7 +83,10 @@ function dec() { if (!atMin.value) emit('update:modelValue', Math.max(props.min,
   padding: 4px;
   gap: 4px;
 }
-.step--disabled { opacity: 0.38; pointer-events: none; }
+.step--disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
 
 .step__btn {
   width: 40px;

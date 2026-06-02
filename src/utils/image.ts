@@ -1,6 +1,6 @@
 export async function resizeImageIfNeeded(
   file: File,
-  options?: { maxDim?: number; quality?: number; outputType?: string }
+  options?: { maxDim?: number; quality?: number; outputType?: string },
 ): Promise<File> {
   const maxDim = options?.maxDim ?? 1600
   const quality = options?.quality ?? 0.82
@@ -31,11 +31,7 @@ export async function resizeImageIfNeeded(
     ctx.drawImage(bitmap, 0, 0, outW, outH)
 
     const blob: Blob | null = await new Promise((resolve) => {
-      canvas.toBlob(
-        (b) => resolve(b),
-        outputType,
-        quality
-      )
+      canvas.toBlob((b) => resolve(b), outputType, quality)
     })
     if (!blob) return file
 
@@ -50,4 +46,3 @@ export async function resizeImageIfNeeded(
     URL.revokeObjectURL(imgUrl)
   }
 }
-

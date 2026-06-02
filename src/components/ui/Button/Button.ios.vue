@@ -85,11 +85,22 @@ withDefaults(
   font-size: 17px;
   line-height: 22px;
 }
-.btn--icon-only.btn--sm { width: 36px; padding: 0; }
-.btn--icon-only.btn--md { width: 50px; padding: 0; }
-.btn--icon-only.btn--lg { width: 56px; padding: 0; }
+.btn--icon-only.btn--sm {
+  width: 36px;
+  padding: 0;
+}
+.btn--icon-only.btn--md {
+  width: 50px;
+  padding: 0;
+}
+.btn--icon-only.btn--lg {
+  width: 56px;
+  padding: 0;
+}
 
-.btn--block { width: 100%; }
+.btn--block {
+  width: 100%;
+}
 
 /* ---------- Press feedback (iOS HIG: opacity dip) ---------- */
 .btn:active:not(:disabled) {
@@ -104,11 +115,16 @@ withDefaults(
 
 /* ---------- Primary: filled brand with vital gradient + inner highlight ---------- */
 .btn--primary {
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--brand) 60%, var(--brand-hover) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--brand-soft) 0%,
+    var(--brand) 60%,
+    var(--brand-hover) 100%
+  );
   color: var(--text-on-brand);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.22) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.10) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.1) inset,
     0 6px 18px -4px var(--brand-tint-strong),
     var(--shadow-sm);
 }
@@ -154,7 +170,7 @@ withDefaults(
 /* ---------- Danger: destructive (iOS red) ---------- */
 .btn--danger {
   background: var(--danger);
-  color: #FFFFFF;
+  color: #ffffff;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.16) inset,
     var(--shadow-sm);
@@ -166,9 +182,13 @@ withDefaults(
   align-items: center;
   gap: var(--space-2);
 }
-.btn__content--hidden { visibility: hidden; }
+.btn__content--hidden {
+  visibility: hidden;
+}
 
-.btn__label { white-space: nowrap; }
+.btn__label {
+  white-space: nowrap;
+}
 
 .btn__spinner {
   position: absolute;
@@ -182,13 +202,21 @@ withDefaults(
 }
 
 @keyframes btn-ios-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Reduce motion */
 @media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
-  .btn:active:not(:disabled) { transform: none; }
-  .btn__spinner { animation-duration: 1.5s; }
+  .btn {
+    transition: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+  .btn__spinner {
+    animation-duration: 1.5s;
+  }
 }
 </style>

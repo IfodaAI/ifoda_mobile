@@ -13,11 +13,7 @@ export function haversineKm(lat1: number, lon1: number, lat2: number, lon2: numb
   return R * c
 }
 
-export function pickNearestBranch(
-  branches: Branch[],
-  lat: number,
-  lng: number
-): Branch | null {
+export function pickNearestBranch(branches: Branch[], lat: number, lng: number): Branch | null {
   if (!branches.length) return null
   let best: Branch = branches[0]!
   let bestKm = Infinity
@@ -35,6 +31,6 @@ export function sortBranchesByDistance(branches: Branch[], lat: number, lng: num
   return [...branches].sort(
     (a, b) =>
       haversineKm(lat, lng, a.latitude, a.longitude) -
-      haversineKm(lat, lng, b.latitude, b.longitude)
+      haversineKm(lat, lng, b.latitude, b.longitude),
   )
 }

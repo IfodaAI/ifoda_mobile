@@ -10,8 +10,17 @@
             :aria-label="backLabel"
             @click="$emit('back')"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"/>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 18 9 12 15 6" />
             </svg>
             <span v-if="backLabel" class="tb__back-label">{{ backLabel }}</span>
           </button>
@@ -129,10 +138,14 @@ defineEmits<{ back: [] }>()
   font: inherit;
   font-size: 17px;
   border-radius: 6px;
-  transition: opacity 150ms var(--ease-apple, cubic-bezier(0.32,0.72,0,1));
+  transition: opacity 150ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1));
 }
-.tb__back:active { opacity: 0.55; }
-.tb__back-label { letter-spacing: -0.01em; }
+.tb__back:active {
+  opacity: 0.55;
+}
+.tb__back-label {
+  letter-spacing: -0.01em;
+}
 
 /* ---------- iOS large title (slides under inline title on scroll) ---------- */
 .tb--large {

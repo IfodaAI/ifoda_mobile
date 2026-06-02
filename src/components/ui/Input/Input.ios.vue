@@ -1,5 +1,8 @@
 <template>
-  <label class="inp" :class="{ 'inp--focused': focused, 'inp--error': !!error, 'inp--disabled': disabled }">
+  <label
+    class="inp"
+    :class="{ 'inp--focused': focused, 'inp--error': !!error, 'inp--disabled': disabled }"
+  >
     <span v-if="label" class="inp__label">{{ label }}</span>
 
     <div class="inp__field">
@@ -27,7 +30,11 @@
         aria-label="Tozalash"
         @click="clear"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.3 13.3a1 1 0 1 1-1.4 1.4L12 13.4l-2.9 2.9a1 1 0 0 1-1.4-1.4l2.9-2.9-2.9-2.9A1 1 0 0 1 9.1 7.7L12 10.6l2.9-2.9a1 1 0 0 1 1.4 1.4L13.4 12l2.9 2.9Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.3 13.3a1 1 0 1 1-1.4 1.4L12 13.4l-2.9 2.9a1 1 0 0 1-1.4-1.4l2.9-2.9-2.9-2.9A1 1 0 0 1 9.1 7.7L12 10.6l2.9-2.9a1 1 0 0 1 1.4 1.4L13.4 12l2.9 2.9Z"
+          />
+        </svg>
       </button>
 
       <button
@@ -37,11 +44,35 @@
         :aria-label="showPwd ? 'Parolni yashirish' : 'Parolni ko\'rsatish'"
         @click="showPwd = !showPwd"
       >
-        <svg v-if="!showPwd" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+        <svg
+          v-if="!showPwd"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
         </svg>
-        <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+        <svg
+          v-else
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+          />
+          <line x1="1" y1="1" x2="23" y2="23" />
         </svg>
       </button>
 
@@ -145,7 +176,7 @@ function clear() {
 .inp--error .inp__field {
   box-shadow:
     0 0 0 1.5px var(--danger) inset,
-    0 4px 14px -4px rgba(255, 59, 48, 0.20);
+    0 4px 14px -4px rgba(255, 59, 48, 0.2);
 }
 
 .inp--disabled .inp__field {
@@ -174,14 +205,16 @@ function clear() {
   color: var(--text-tertiary);
 }
 
-.inp__leading, .inp__trailing {
+.inp__leading,
+.inp__trailing {
   display: inline-flex;
   align-items: center;
   color: var(--text-tertiary);
   flex-shrink: 0;
 }
 
-.inp__clear, .inp__pwd {
+.inp__clear,
+.inp__pwd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -194,7 +227,8 @@ function clear() {
   -webkit-tap-highlight-color: transparent;
   transition: color 150ms var(--ease-apple);
 }
-.inp__clear:active, .inp__pwd:active {
+.inp__clear:active,
+.inp__pwd:active {
   color: var(--text);
 }
 

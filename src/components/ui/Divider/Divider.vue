@@ -31,7 +31,9 @@ withDefaults(
   display: flex;
   align-items: center;
 }
-.div--horizontal.div--inset { margin-left: 16px; }
+.div--horizontal.div--inset {
+  margin-left: 16px;
+}
 
 .div--vertical {
   width: 1px;

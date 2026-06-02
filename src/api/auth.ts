@@ -23,11 +23,9 @@ export interface TokenRefreshResponse {
  * inline (Alert above the CTA), which is the right UX for a mobile app.
  */
 export async function initTelegramAuth() {
-  const response = await api.post<InitAuthResponse>(
-    '/api/auth/telegram/bot/init/',
-    undefined,
-    { _silent: true } as Parameters<typeof api.post>[2],
-  )
+  const response = await api.post<InitAuthResponse>('/api/auth/telegram/bot/init/', undefined, {
+    _silent: true,
+  } as Parameters<typeof api.post>[2])
   return response.data
 }
 
@@ -37,13 +35,10 @@ export async function initTelegramAuth() {
  * polling has its own backoff + on-screen status.
  */
 export async function checkTelegramAuth(token: string) {
-  const response = await api.get<CheckAuthResponse>(
-    '/api/auth/telegram/bot/check/',
-    {
-      params: { token },
-      _silent: true,
-    } as Parameters<typeof api.get>[1],
-  )
+  const response = await api.get<CheckAuthResponse>('/api/auth/telegram/bot/check/', {
+    params: { token },
+    _silent: true,
+  } as Parameters<typeof api.get>[1])
   return response.data
 }
 
@@ -51,12 +46,9 @@ export async function checkTelegramAuth(token: string) {
  * Token yangilash
  */
 export async function refreshToken(refreshToken: string) {
-  const response = await api.post<TokenRefreshResponse>(
-    '/api/token/refresh/',
-    {
-      refresh: refreshToken,
-    }
-  )
+  const response = await api.post<TokenRefreshResponse>('/api/token/refresh/', {
+    refresh: refreshToken,
+  })
   return response.data
 }
 

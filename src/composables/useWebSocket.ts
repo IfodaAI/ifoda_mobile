@@ -250,8 +250,13 @@ export function useWebSocket(options?: {
             } as Message
 
             // Normalize PRODUCT payload: backend may send diseases_info
-            if (!msg.diseases && Array.isArray((msg as unknown as { diseases_info?: unknown }).diseases_info)) {
-              const di = (msg as unknown as { diseases_info?: Array<{ name: string; description: string }> }).diseases_info
+            if (
+              !msg.diseases &&
+              Array.isArray((msg as unknown as { diseases_info?: unknown }).diseases_info)
+            ) {
+              const di = (
+                msg as unknown as { diseases_info?: Array<{ name: string; description: string }> }
+              ).diseases_info
               if (di?.length) (msg as unknown as { diseases?: unknown }).diseases = di
             }
 
@@ -274,9 +279,13 @@ export function useWebSocket(options?: {
               handleAny(JSON.parse(event.data))
               return
             } catch {
-              const lines = event.data.split('\n').map((s) => s.trim()).filter(Boolean)
+              const lines = event.data
+                .split('\n')
+                .map((s) => s.trim())
+                .filter(Boolean)
               for (let line of lines) {
-                if (line === '[' || line === ']' || line === ',' || line === '[,' || line === '],') continue
+                if (line === '[' || line === ']' || line === ',' || line === '[,' || line === '],')
+                  continue
                 if (line.endsWith(',')) line = line.slice(0, -1).trim()
                 try {
                   handleAny(JSON.parse(line))

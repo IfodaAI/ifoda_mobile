@@ -12,34 +12,31 @@ export function useDeepLink() {
   onMounted(async () => {
     try {
       // Deep link listener
-      const handle = await App.addListener(
-        'appUrlOpen',
-        async (event: { url: string }) => {
-          const url = event.url
-          devLog('[Deep Link] Received:', url)
+      const handle = await App.addListener('appUrlOpen', async (event: { url: string }) => {
+        const url = event.url
+        devLog('[Deep Link] Received:', url)
 
-          // ifoda://auth?token=xxx format
-          if (url.includes('ifoda://auth')) {
-            const urlObj = new URL(url)
-            const token = urlObj.searchParams.get('token')
+        // ifoda://auth?token=xxx format
+        if (url.includes('ifoda://auth')) {
+          const urlObj = new URL(url)
+          const token = urlObj.searchParams.get('token')
 
-            if (token) {
-              devLog('[Deep Link] Token found, checking auth...')
-              try {
-                const result = await auth.checkTelegramLogin(token)
-                devLog('[Deep Link] Auth result:', result.status)
+          if (token) {
+            devLog('[Deep Link] Token found, checking auth...')
+            try {
+              const result = await auth.checkTelegramLogin(token)
+              devLog('[Deep Link] Auth result:', result.status)
 
-                if (result.status === 'success') {
-                  devLog('[Deep Link] Success! Navigating to /chat')
-                  await router.push('/chat')
-                }
-              } catch (error) {
-                if (import.meta.env.DEV) console.error('[Deep Link] Auth failed:', error)
+              if (result.status === 'success') {
+                devLog('[Deep Link] Success! Navigating to /chat')
+                await router.push('/chat')
               }
+            } catch (error) {
+              if (import.meta.env.DEV) console.error('[Deep Link] Auth failed:', error)
             }
           }
         }
-      )
+      })
 
       removeListener = () => handle.remove()
     } catch (error) {

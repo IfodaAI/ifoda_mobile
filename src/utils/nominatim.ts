@@ -14,7 +14,10 @@ export async function nominatimReverseGeocode(lat: number, lng: number): Promise
   return s?.display_name ?? null
 }
 
-export async function nominatimReverseStructured(lat: number, lng: number): Promise<NominatimStructured | null> {
+export async function nominatimReverseStructured(
+  lat: number,
+  lng: number,
+): Promise<NominatimStructured | null> {
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat=${encodeURIComponent(String(lat))}&lon=${encodeURIComponent(String(lng))}`
     const res = await fetch(url, {

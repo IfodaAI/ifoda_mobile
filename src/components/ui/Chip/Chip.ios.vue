@@ -13,8 +13,18 @@
   >
     <span v-if="$slots.leading || selected" class="chip__leading">
       <slot name="leading">
-        <svg v-if="selected" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"/>
+        <svg
+          v-if="selected"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
         </svg>
       </slot>
     </span>
@@ -28,7 +38,11 @@
       aria-label="O'chirish"
       @click.stop="$emit('remove')"
     >
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"
+        />
+      </svg>
     </button>
   </component>
 </template>
@@ -91,11 +105,21 @@ function onClick(e: MouseEvent) {
     color 200ms var(--ease-apple),
     box-shadow 200ms var(--ease-apple);
 }
-.chip--clickable { cursor: pointer; }
+.chip--clickable {
+  cursor: pointer;
+}
 
 /* ---------- Sizes ---------- */
-.chip--sm { height: 28px; font-size: 13px; padding: 0 10px; }
-.chip--md { height: 32px; font-size: 14px; padding: 0 12px; }
+.chip--sm {
+  height: 28px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+.chip--md {
+  height: 32px;
+  font-size: 14px;
+  padding: 0 12px;
+}
 
 /* ---------- Variants ---------- */
 .chip--filled {
@@ -141,7 +165,9 @@ function onClick(e: MouseEvent) {
   flex-shrink: 0;
 }
 
-.chip__label { white-space: nowrap; }
+.chip__label {
+  white-space: nowrap;
+}
 
 .chip__remove {
   width: 18px;
@@ -157,10 +183,17 @@ function onClick(e: MouseEvent) {
   margin-right: -4px;
   -webkit-tap-highlight-color: transparent;
 }
-.chip__remove:hover, .chip__remove:active { opacity: 1; }
+.chip__remove:hover,
+.chip__remove:active {
+  opacity: 1;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .chip { transition: none; }
-  .chip--clickable:active { transform: none; }
+  .chip {
+    transition: none;
+  }
+  .chip--clickable:active {
+    transform: none;
+  }
 }
 </style>

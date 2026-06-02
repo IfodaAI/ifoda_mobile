@@ -71,9 +71,7 @@ function messageFromData(data: unknown): string | null {
 export function humanizeApiError(error: unknown): string | null {
   // Network / timeout
   const msg =
-    error instanceof Error
-      ? cleanOneLine(error.message)
-      : cleanOneLine(asString(error) ?? '')
+    error instanceof Error ? cleanOneLine(error.message) : cleanOneLine(asString(error) ?? '')
   if (msg) {
     const lower = msg.toLowerCase()
     if (lower.includes('timeout')) {
@@ -119,5 +117,3 @@ export function isGloballyHandled(error: unknown): boolean {
   if (status >= 500) return true
   return false
 }
-
-

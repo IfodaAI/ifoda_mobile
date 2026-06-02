@@ -2,12 +2,7 @@
   <component
     :is="tag"
     ref="cardRef"
-    :class="[
-      'card',
-      `card--${variant}`,
-      `card--pad-${padding}`,
-      { 'card--clickable': clickable },
-    ]"
+    :class="['card', `card--${variant}`, `card--pad-${padding}`, { 'card--clickable': clickable }]"
     :href="href"
     :type="tag === 'button' ? 'button' : undefined"
     @pointerdown="onPointerDown"
@@ -98,7 +93,7 @@ function onPointerDown(e: PointerEvent) {
   overflow: hidden;
   isolation: isolate;
   transition:
-    background-color 200ms var(--ease-emphasized, cubic-bezier(0.2,0,0,1)),
+    background-color 200ms var(--ease-emphasized, cubic-bezier(0.2, 0, 0, 1)),
     box-shadow 200ms var(--ease-emphasized);
   -webkit-tap-highlight-color: transparent;
 }
@@ -130,20 +125,37 @@ function onPointerDown(e: PointerEvent) {
 }
 
 /* ---------- Padding ---------- */
-.card--pad-none { padding: 0; }
-.card--pad-sm { padding: 12px; }
-.card--pad-md { padding: 16px; }
-.card--pad-lg { padding: 20px; }
+.card--pad-none {
+  padding: 0;
+}
+.card--pad-sm {
+  padding: 12px;
+}
+.card--pad-md {
+  padding: 16px;
+}
+.card--pad-lg {
+  padding: 20px;
+}
 
 /* ---------- Sub-slots ---------- */
 .card__media {
   display: block;
   overflow: hidden;
 }
-.card--pad-none .card__media { margin: 0; margin-bottom: 0; }
-.card--pad-sm .card__media { margin: -12px -12px 12px; }
-.card--pad-md .card__media { margin: -16px -16px 14px; }
-.card--pad-lg .card__media { margin: -20px -20px 16px; }
+.card--pad-none .card__media {
+  margin: 0;
+  margin-bottom: 0;
+}
+.card--pad-sm .card__media {
+  margin: -12px -12px 12px;
+}
+.card--pad-md .card__media {
+  margin: -16px -16px 14px;
+}
+.card--pad-lg .card__media {
+  margin: -20px -20px 16px;
+}
 
 .card__media :deep(img),
 .card__media :deep(picture > img) {
@@ -185,9 +197,15 @@ function onPointerDown(e: PointerEvent) {
 .card--clickable {
   cursor: pointer;
 }
-.card--clickable.card--elevated:hover { box-shadow: var(--elev-2); }
-.card--clickable.card--filled:hover { background: var(--surface-container-high); }
-.card--clickable.card--outlined:hover { background: var(--surface-container-low); }
+.card--clickable.card--elevated:hover {
+  box-shadow: var(--elev-2);
+}
+.card--clickable.card--filled:hover {
+  background: var(--surface-container-high);
+}
+.card--clickable.card--outlined:hover {
+  background: var(--surface-container-low);
+}
 
 /* M3 ripple */
 :deep(.card__ripple) {
@@ -202,13 +220,25 @@ function onPointerDown(e: PointerEvent) {
 }
 
 @keyframes card-md-ripple {
-  0% { transform: scale(0); opacity: 0.14; }
-  60% { opacity: 0.12; }
-  100% { transform: scale(1); opacity: 0; }
+  0% {
+    transform: scale(0);
+    opacity: 0.14;
+  }
+  60% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-  :deep(.card__ripple) { display: none; }
+  .card {
+    transition: none;
+  }
+  :deep(.card__ripple) {
+    display: none;
+  }
 }
 </style>

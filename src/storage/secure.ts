@@ -55,4 +55,3 @@ export async function secureGet(key: string): Promise<string | null> {
 export async function secureRemove(key: string) {
   await secureSet(key, null)
 }
-

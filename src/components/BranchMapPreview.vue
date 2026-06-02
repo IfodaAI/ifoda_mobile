@@ -57,7 +57,7 @@ watch(
     // Only the marker moves when coords change; the map container stays the
     // same size so there's no need to re-run the expensive invalidateSize().
     sync()
-  }
+  },
 )
 
 onUnmounted(() => {
@@ -73,11 +73,17 @@ onUnmounted(() => {
 
 <style scoped>
 .mapBox {
+  position: relative;
   height: 200px;
   width: 100%;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--separator);
+  /* Contain Leaflet's z-index hierarchy (controls can reach z-index 1000)
+     so it never punches through the sticky TopBar on iOS Safari. */
+  isolation: isolate;
+  z-index: 0;
+  transform: translateZ(0);
 }
 
 :deep(.bmp-pin-wrap) {
@@ -89,9 +95,9 @@ onUnmounted(() => {
   width: 22px;
   height: 22px;
   border-radius: 50% 50% 50% 0;
-  background: #2563eb;
-  border: 3px solid #fff;
+  background: var(--brand);
+  border: 3px solid var(--text-on-brand, #fff);
   transform: rotate(-45deg);
-  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--brand) 45%, transparent);
 }
 </style>

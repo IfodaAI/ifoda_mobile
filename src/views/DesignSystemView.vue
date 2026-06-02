@@ -4,25 +4,35 @@
       <div class="ds__header-top">
         <div class="ds__platform">
           <span class="ds__dot" :class="`ds__dot--${platform}`" />
-          <span class="ds__platform-name">{{ platform === 'ios' ? 'iOS · Liquid Glass' : 'Android · Material 3 Expressive' }}</span>
+          <span class="ds__platform-name">{{
+            platform === 'ios' ? 'iOS · Liquid Glass' : 'Android · Material 3 Expressive'
+          }}</span>
         </div>
         <div class="ds__theme-toggle">
-          <svg class="ds__theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            class="ds__theme-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <template v-if="!isDark">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
             </template>
             <template v-else>
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </template>
           </svg>
           <Switch v-model="isDark" />
         </div>
       </div>
       <h1 class="ds__title">Design System</h1>
-      <p class="ds__subtitle">
-        Trust / klassik ohang. Yangi dizayn tili — vazmin qo'llanilgan.
-      </p>
+      <p class="ds__subtitle">Trust / klassik ohang. Yangi dizayn tili — vazmin qo'llanilgan.</p>
     </header>
 
     <!-- ============== BUTTONS ============== -->
@@ -74,13 +84,24 @@
         <div class="ds__row">
           <span class="ds__badge">YANGI</span>
           <span class="ds__badge ds__badge--accent">CHEGIRMA</span>
-          <span class="ds__chip">
-            <span class="ds__chip-dot" /> Faol
-          </span>
+          <span class="ds__chip"> <span class="ds__chip-dot" /> Faol </span>
         </div>
         <div class="ds__accent-card">
           <div class="ds__accent-card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"
+              />
+            </svg>
           </div>
           <div class="ds__accent-card-text">
             <div class="ds__accent-card-title">Bugun quyoshli ob-havo</div>
@@ -94,7 +115,19 @@
         <div class="ds__row">
           <Button>
             <template #leading>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </template>
             Davom etish
           </Button>
@@ -102,12 +135,35 @@
           <Button variant="secondary">
             Yuklab olish
             <template #trailing>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
             </template>
           </Button>
 
           <Button variant="tonal" icon-only aria-label="Yopish">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
           </Button>
         </div>
       </div>
@@ -163,15 +219,31 @@
         <div class="ds__col">
           <Input v-model="search" placeholder="Mahsulot qidirish..." clearable>
             <template #leading>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
               </svg>
             </template>
           </Input>
 
-          <Input v-model="filledOutlined" label="Miqdor" placeholder="0.00" type="number" inputmode="decimal">
+          <Input
+            v-model="filledOutlined"
+            label="Miqdor"
+            placeholder="0.00"
+            type="number"
+            inputmode="decimal"
+          >
             <template #trailing>
-              <span style="color: var(--text-tertiary); font-size: 14px; font-weight: 500;">kg</span>
+              <span style="color: var(--text-tertiary); font-size: 14px; font-weight: 500">kg</span>
             </template>
           </Input>
         </div>
@@ -188,14 +260,9 @@
             error="Noto'g'ri email format"
           />
 
-          <Input
-            v-model="disabledVal"
-            label="O'qish uchun"
-            disabled
-          />
+          <Input v-model="disabledVal" label="O'qish uchun" disabled />
         </div>
       </div>
-
     </section>
 
     <!-- ============== CARDS ============== -->
@@ -239,7 +306,7 @@
 
           <Card variant="tonal">
             <template #header>
-              <h3 class="card-title" style="color: inherit;">Tonal</h3>
+              <h3 class="card-title" style="color: inherit">Tonal</h3>
             </template>
             Brand-tinted fon — diqqatni jalb qiladi.
           </Card>
@@ -252,20 +319,36 @@
           <Card variant="elevated" padding="none" clickable @click="sheetBasic = true">
             <template #media>
               <div class="ds__product-media">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand);">
-                  <path d="M12 2 C 7 7, 7 13, 12 22 C 17 13, 17 7, 12 2 Z"/>
-                  <path d="M12 6 v 14"/>
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  style="color: var(--brand)"
+                >
+                  <path d="M12 2 C 7 7, 7 13, 12 22 C 17 13, 17 7, 12 2 Z" />
+                  <path d="M12 6 v 14" />
                 </svg>
               </div>
             </template>
-            <div style="padding: 14px;">
-              <div style="font-weight: 600; color: var(--text); margin-bottom: 4px;">Tatu Premium</div>
-              <div style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 10px;">
+            <div style="padding: 14px">
+              <div style="font-weight: 600; color: var(--text); margin-bottom: 4px">
+                Tatu Premium
+              </div>
+              <div style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 10px">
                 Sistem fungitsid
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                <span style="font-weight: 700; color: var(--text); font-size: 17px;">120 000 so'm</span>
-                <span class="ds__badge ds__badge--accent" style="padding: 3px 8px; font-size: 10px;">−15%</span>
+              <div style="display: flex; justify-content: space-between; align-items: baseline">
+                <span style="font-weight: 700; color: var(--text); font-size: 17px"
+                  >120 000 so'm</span
+                >
+                <span class="ds__badge ds__badge--accent" style="padding: 3px 8px; font-size: 10px"
+                  >−15%</span
+                >
               </div>
             </div>
           </Card>
@@ -273,17 +356,29 @@
           <Card variant="elevated" padding="none" clickable @click="sheetBasic = true">
             <template #media>
               <div class="ds__product-media ds__product-media--alt">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="color: var(--brand);">
-                  <circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>
+                <svg
+                  width="44"
+                  height="44"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  style="color: var(--brand)"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8 12h8M12 8v8" />
                 </svg>
               </div>
             </template>
-            <div style="padding: 14px;">
-              <div style="font-weight: 600; color: var(--text); margin-bottom: 4px;">Bayer Confidor</div>
-              <div style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 10px;">
+            <div style="padding: 14px">
+              <div style="font-weight: 600; color: var(--text); margin-bottom: 4px">
+                Bayer Confidor
+              </div>
+              <div style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 10px">
                 Insektitsid, 100 ml
               </div>
-              <div style="font-weight: 700; color: var(--text); font-size: 17px;">85 000 so'm</div>
+              <div style="font-weight: 700; color: var(--text); font-size: 17px">85 000 so'm</div>
             </div>
           </Card>
         </div>
@@ -293,21 +388,27 @@
         <p class="ds__label">Stat cards</p>
         <div class="ds__cards-row">
           <Card variant="tonal">
-            <div style="font-size: 12px; opacity: 0.8; margin-bottom: 6px;">Bu oy</div>
-            <div style="font-size: 28px; font-weight: 700; line-height: 1;">24</div>
-            <div style="font-size: 12px; opacity: 0.8; margin-top: 4px;">buyurtma</div>
+            <div style="font-size: 12px; opacity: 0.8; margin-bottom: 6px">Bu oy</div>
+            <div style="font-size: 28px; font-weight: 700; line-height: 1">24</div>
+            <div style="font-size: 12px; opacity: 0.8; margin-top: 4px">buyurtma</div>
           </Card>
 
           <Card variant="filled">
-            <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px;">Faol</div>
-            <div style="font-size: 28px; font-weight: 700; color: var(--text); line-height: 1;">3</div>
-            <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px;">jarayonda</div>
+            <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px">Faol</div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--text); line-height: 1">
+              3
+            </div>
+            <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px">
+              jarayonda
+            </div>
           </Card>
 
           <Card variant="outlined">
-            <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px;">Jami</div>
-            <div style="font-size: 28px; font-weight: 700; color: var(--text); line-height: 1;">156</div>
-            <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px;">tarix</div>
+            <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px">Jami</div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--text); line-height: 1">
+              156
+            </div>
+            <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px">tarix</div>
           </Card>
         </div>
       </div>
@@ -316,9 +417,30 @@
         <p class="ds__label">Info card with action</p>
         <Card variant="filled">
           <template #header>
-            <div style="display: flex; gap: 12px; align-items: center;">
-              <div style="width: 40px; height: 40px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; flex-shrink: 0;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div
+                style="
+                  width: 40px;
+                  height: 40px;
+                  border-radius: 12px;
+                  background: var(--brand-tint);
+                  color: var(--brand);
+                  display: grid;
+                  place-items: center;
+                  flex-shrink: 0;
+                "
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
               </div>
               <div>
                 <h3 class="card-title">Yangilanish mavjud</h3>
@@ -326,7 +448,7 @@
               </div>
             </div>
           </template>
-          <p style="color: var(--text-secondary); line-height: 1.5;">
+          <p style="color: var(--text-secondary); line-height: 1.5">
             Yangi: AI kasallik tashxisi, oflayn ro'yxat, va tezroq surat yuklash.
           </p>
           <template #footer>
@@ -343,29 +465,38 @@
 
       <div class="ds__group">
         <p class="ds__label">Checkbox</p>
-        <div class="ds__col" style="gap: 12px;">
+        <div class="ds__col" style="gap: 12px">
           <Checkbox v-model="acceptTerms" label="Foydalanish shartlariga roziman" />
           <Checkbox v-model="newsletter" label="Yangiliklar uchun obuna bo'lish" />
-          <Checkbox v-model="allChecked" :indeterminate="partialChecked && !allChecked" label="Hammasini tanlash (indeterminate)" />
+          <Checkbox
+            v-model="allChecked"
+            :indeterminate="partialChecked && !allChecked"
+            label="Hammasini tanlash (indeterminate)"
+          />
           <Checkbox label="O'chirilgan" disabled />
         </div>
       </div>
 
       <div class="ds__group">
         <p class="ds__label">Radio — yetkazib berish</p>
-        <div class="ds__col" style="gap: 8px;">
-          <Radio v-model="delivery" value="home" name="delivery" label="Uyga yetkazish — 25 000 so'm" />
+        <div class="ds__col" style="gap: 8px">
+          <Radio
+            v-model="delivery"
+            value="home"
+            name="delivery"
+            label="Uyga yetkazish — 25 000 so'm"
+          />
           <Radio v-model="delivery" value="pickup" name="delivery" label="O'zim olaman — bepul" />
           <Radio v-model="delivery" value="post" name="delivery" label="Pochta orqali" />
         </div>
-        <p style="margin-top: 10px; font-size: 13px; color: var(--text-tertiary);">
+        <p style="margin-top: 10px; font-size: 13px; color: var(--text-tertiary)">
           Tanlangan: {{ delivery }}
         </p>
       </div>
 
       <div class="ds__group">
         <p class="ds__label">Stepper — miqdor</p>
-        <div class="ds__row" style="align-items: center; gap: 16px;">
+        <div class="ds__row" style="align-items: center; gap: 16px">
           <Stepper v-model="qty1" :min="1" :max="99" />
           <Stepper v-model="qty2" :min="0" :max="50" :step="0.5" :precision="1" unit="kg" />
         </div>
@@ -410,9 +541,12 @@
       <div class="ds__group">
         <p class="ds__label">Order status tabs</p>
         <Tabs v-model="tabActive" :items="tabItems" />
-        <Card variant="filled" style="margin-top: 14px;">
-          <div style="color: var(--text-secondary); padding: 12px 0;">
-            Hozir tanlangan: <strong style="color: var(--text);">{{ tabItems.find(t => t.value === tabActive)?.label }}</strong>
+        <Card variant="filled" style="margin-top: 14px">
+          <div style="color: var(--text-secondary); padding: 12px 0">
+            Hozir tanlangan:
+            <strong style="color: var(--text)">{{
+              tabItems.find((t) => t.value === tabActive)?.label
+            }}</strong>
           </div>
         </Card>
       </div>
@@ -425,23 +559,23 @@
       <div class="ds__group">
         <p class="ds__label">Divider</p>
         <Card variant="filled" padding="none">
-          <div style="padding: 14px 16px; color: var(--text);">Birinchi bo'lim</div>
+          <div style="padding: 14px 16px; color: var(--text)">Birinchi bo'lim</div>
           <Divider />
-          <div style="padding: 14px 16px; color: var(--text);">Ikkinchi bo'lim</div>
+          <div style="padding: 14px 16px; color: var(--text)">Ikkinchi bo'lim</div>
           <Divider>Bugun</Divider>
-          <div style="padding: 14px 16px; color: var(--text);">Uchinchi bo'lim</div>
+          <div style="padding: 14px 16px; color: var(--text)">Uchinchi bo'lim</div>
         </Card>
       </div>
 
       <div class="ds__group">
         <p class="ds__label">Spinner</p>
-        <div class="ds__row" style="align-items: center; gap: 18px;">
+        <div class="ds__row" style="align-items: center; gap: 18px">
           <Spinner size="xs" />
           <Spinner size="sm" />
           <Spinner size="md" />
           <Spinner size="lg" />
           <Spinner color="muted" />
-          <div style="background: var(--brand); padding: 12px; border-radius: 12px;">
+          <div style="background: var(--brand); padding: 12px; border-radius: 12px">
             <Spinner color="on-brand" />
           </div>
         </div>
@@ -449,9 +583,17 @@
 
       <div class="ds__group">
         <p class="ds__label">Progress</p>
-        <div class="ds__col" style="gap: 16px;">
+        <div class="ds__col" style="gap: 16px">
           <div>
-            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--text-secondary);">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 13px;
+                margin-bottom: 6px;
+                color: var(--text-secondary);
+              "
+            >
               <span>Yuklanmoqda</span>
               <span>{{ progressVal }}%</span>
             </div>
@@ -461,7 +603,9 @@
           <Progress :value="60" variant="warning" />
           <Progress :value="40" variant="danger" />
           <div>
-            <p style="font-size: 13px; margin-bottom: 6px; color: var(--text-secondary);">Indeterminate</p>
+            <p style="font-size: 13px; margin-bottom: 6px; color: var(--text-secondary)">
+              Indeterminate
+            </p>
             <Progress indeterminate />
           </div>
         </div>
@@ -469,11 +613,24 @@
 
       <div class="ds__group">
         <p class="ds__label">Alert</p>
-        <div class="ds__col" style="gap: 10px;">
-          <Alert tone="info" title="Maslahat" message="Mahsulot tafsilotlarini batafsil o'qib chiqing." />
-          <Alert tone="success" title="Buyurtma yuborildi" message="Operator 30 daqiqada bog'lanadi." />
+        <div class="ds__col" style="gap: 10px">
+          <Alert
+            tone="info"
+            title="Maslahat"
+            message="Mahsulot tafsilotlarini batafsil o'qib chiqing."
+          />
+          <Alert
+            tone="success"
+            title="Buyurtma yuborildi"
+            message="Operator 30 daqiqada bog'lanadi."
+          />
           <Alert tone="warning" title="Diqqat" message="Bu mahsulot omborda kam qoldi (5 ta)." />
-          <Alert tone="danger" title="Xatolik" message="To'lov amalga oshmadi. Qaytadan urinib ko'ring." dismissible />
+          <Alert
+            tone="danger"
+            title="Xatolik"
+            message="To'lov amalga oshmadi. Qaytadan urinib ko'ring."
+            dismissible
+          />
           <Alert tone="brand" message="3 ta yangi mahsulot qo'shildi." dismissible />
         </div>
       </div>
@@ -488,8 +645,18 @@
           <TopBar title="Buyurtmalar" show-back>
             <template #trailing>
               <button class="ds__icon-btn" aria-label="Qidirish">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m21 21-4.3-4.3" />
                 </svg>
               </button>
             </template>
@@ -504,13 +671,26 @@
           <TopBar title="Mahsulotlar" large>
             <template #trailing>
               <button class="ds__icon-btn" aria-label="Filter">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <line x1="7" y1="12" x2="17" y2="12" />
+                  <line x1="10" y1="18" x2="14" y2="18" />
                 </svg>
               </button>
             </template>
           </TopBar>
-          <div class="ds__device-content">Katta sarlavha pastda, scrollda pastki bar'ga qisqaradi.</div>
+          <div class="ds__device-content">
+            Katta sarlavha pastda, scrollda pastki bar'ga qisqaradi.
+          </div>
         </div>
       </div>
     </section>
@@ -521,21 +701,44 @@
       <div class="ds__group">
         <p class="ds__label">3 tab + center FAB (AI)</p>
         <div class="ds__device-frame ds__device-frame--tall">
-          <div class="ds__device-content">Hozir tanlangan: <strong>{{ navItems[navIdx].label }}</strong></div>
-          <BottomNav v-model="navIdx" :items="navItems" style="position: absolute;">
+          <div class="ds__device-content">
+            Hozir tanlangan: <strong>{{ navItems[navIdx].label }}</strong>
+          </div>
+          <BottomNav v-model="navIdx" :items="navItems" style="position: absolute">
             <template #icon-shop="{ active }">
-              <svg width="22" height="22" viewBox="0 0 24 24" :fill="active ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                :fill="active ? 'currentColor' : 'none'"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
               </svg>
             </template>
             <template #icon-ai>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z"/>
+                <path d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z" />
               </svg>
             </template>
             <template #icon-me="{ active }">
-              <svg width="22" height="22" viewBox="0 0 24 24" :fill="active ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.7-3.1 4.3-4.75 7.5-4.75s5.8 1.65 7.5 4.75"/>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                :fill="active ? 'currentColor' : 'none'"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20c1.7-3.1 4.3-4.75 7.5-4.75s5.8 1.65 7.5 4.75" />
               </svg>
             </template>
           </BottomNav>
@@ -552,29 +755,84 @@
         <div class="ds__list-container">
           <ListItem title="Profil sozlamalari" subtitle="Ism, telefon, email" trailing-text="">
             <template #leading>
-              <div class="ds__li-icon" style="background: var(--brand-tint); color: var(--brand);">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.7-3.1 4.3-4.75 7.5-4.75s5.8 1.65 7.5 4.75"/></svg>
+              <div class="ds__li-icon" style="background: var(--brand-tint); color: var(--brand)">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4.5 20c1.7-3.1 4.3-4.75 7.5-4.75s5.8 1.65 7.5 4.75" />
+                </svg>
               </div>
             </template>
           </ListItem>
           <ListItem title="Bildirishnomalar" trailing-text="Yoqilgan">
             <template #leading>
-              <div class="ds__li-icon" style="background: rgba(245,158,11,0.14); color: var(--accent);">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+              <div
+                class="ds__li-icon"
+                style="background: rgba(245, 158, 11, 0.14); color: var(--accent)"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                  <path d="M10 21a2 2 0 0 0 4 0" />
+                </svg>
               </div>
             </template>
           </ListItem>
           <ListItem title="Til" trailing-text="O'zbekcha">
             <template #leading>
-              <div class="ds__li-icon" style="background: rgba(0,122,255,0.12); color: var(--info);">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <div
+                class="ds__li-icon"
+                style="background: rgba(0, 122, 255, 0.12); color: var(--info)"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                  />
+                </svg>
               </div>
             </template>
           </ListItem>
           <ListItem title="Yordam" subtitle="Tez-tez beriladigan savollar" no-border>
             <template #leading>
-              <div class="ds__li-icon" style="background: rgba(120,120,128,0.14); color: var(--text-secondary);">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <div
+                class="ds__li-icon"
+                style="background: rgba(120, 120, 128, 0.14); color: var(--text-secondary)"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
               </div>
             </template>
           </ListItem>
@@ -632,7 +890,7 @@
             {{ f }}
           </Chip>
         </div>
-        <p style="margin-top: 10px; font-size: 13px; color: var(--text-tertiary);">
+        <p style="margin-top: 10px; font-size: 13px; color: var(--text-tertiary)">
           Tanlangan: {{ filters.length ? filters.join(', ') : '— hech narsa' }}
         </p>
       </div>
@@ -653,7 +911,7 @@
 
       <div class="ds__group">
         <p class="ds__label">Avatar sizes &amp; types</p>
-        <div class="ds__row" style="align-items: center;">
+        <div class="ds__row" style="align-items: center">
           <Avatar size="xs" name="I A" />
           <Avatar size="sm" name="Ibrohim Ahmedov" />
           <Avatar size="md" name="Begzod Karimov" />
@@ -666,7 +924,7 @@
 
       <div class="ds__group">
         <p class="ds__label">Status + ring</p>
-        <div class="ds__row" style="align-items: center;">
+        <div class="ds__row" style="align-items: center">
           <Avatar size="lg" name="Online" status="online" />
           <Avatar size="lg" name="Away" status="away" />
           <Avatar size="lg" name="Offline" status="offline" />
@@ -676,7 +934,7 @@
 
       <div class="ds__group">
         <p class="ds__label">Badge — standalone</p>
-        <div class="ds__row" style="align-items: center;">
+        <div class="ds__row" style="align-items: center">
           <Badge :value="3" variant="brand" />
           <Badge :value="12" variant="danger" />
           <Badge :value="156" variant="warning" />
@@ -688,20 +946,41 @@
 
       <div class="ds__group">
         <p class="ds__label">Badge — floating (notification)</p>
-        <div class="ds__row" style="align-items: center; gap: 16px;">
-          <div style="position: relative; display: inline-block;">
+        <div class="ds__row" style="align-items: center; gap: 16px">
+          <div style="position: relative; display: inline-block">
             <button class="ds__icon-btn">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10 21a2 2 0 0 0 4 0" />
+              </svg>
             </button>
             <Badge :value="5" floating />
           </div>
-          <div style="position: relative; display: inline-block;">
+          <div style="position: relative; display: inline-block">
             <button class="ds__icon-btn">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="m1 1 4 0 2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="m1 1 4 0 2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+              </svg>
             </button>
             <Badge :value="0" show-zero floating variant="brand" />
           </div>
-          <div style="position: relative; display: inline-block;">
+          <div style="position: relative; display: inline-block">
             <Avatar size="lg" name="Ibrohim" />
             <Badge dot floating variant="success" />
           </div>
@@ -716,11 +995,11 @@
       <div class="ds__group">
         <p class="ds__label">Profile loading state</p>
         <Card variant="filled">
-          <div style="display: flex; gap: 14px; align-items: center;">
+          <div style="display: flex; gap: 14px; align-items: center">
             <Skeleton variant="circle" width="56" height="56" />
-            <div style="flex: 1;">
+            <div style="flex: 1">
               <Skeleton variant="text" height="14" width="60%" />
-              <div style="margin-top: 8px;">
+              <div style="margin-top: 8px">
                 <Skeleton variant="text" height="12" width="40%" />
               </div>
             </div>
@@ -733,12 +1012,12 @@
         <div class="ds__cards-row">
           <Card v-for="i in 2" :key="i" variant="elevated" padding="none">
             <Skeleton variant="rect" height="120" />
-            <div style="padding: 12px;">
+            <div style="padding: 12px">
               <Skeleton variant="text" height="14" width="80%" />
-              <div style="margin-top: 6px;">
+              <div style="margin-top: 6px">
                 <Skeleton variant="text" height="12" width="50%" />
               </div>
-              <div style="margin-top: 12px;">
+              <div style="margin-top: 12px">
                 <Skeleton variant="text" height="16" width="60%" />
               </div>
             </div>
@@ -759,8 +1038,17 @@
             message="Mahsulotlar qo'shing — ulardan keyin buyurtma berasiz."
           >
             <template #icon>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="m1 1 4 0 2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="m1 1 4 0 2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
               </svg>
             </template>
             <template #actions>
@@ -780,8 +1068,16 @@
             size="sm"
           >
             <template #icon>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
               </svg>
             </template>
           </EmptyState>
@@ -829,22 +1125,27 @@
 
     <!-- ============== SHEET / DIALOG INSTANCES ============== -->
     <Sheet v-model="sheetBasic" title="Mahsulot tafsilotlari" subtitle="Qisqacha ma'lumot">
-      <p style="color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+      <p style="color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px">
         Bu oddiy bottom sheet — qulflanmagan kontent, oson yopiladi (backdrop yoki swipe down).
       </p>
-      <p style="color: var(--text-secondary); line-height: 1.5;">
-        Iste'mol normasi: 1-2 ml/litr suvga. Maydonga purkash uchun ertalab yoki kechqurun yoqib qo'ying.
+      <p style="color: var(--text-secondary); line-height: 1.5">
+        Iste'mol normasi: 1-2 ml/litr suvga. Maydonga purkash uchun ertalab yoki kechqurun yoqib
+        qo'ying.
       </p>
     </Sheet>
 
     <Sheet v-model="sheetForm" title="Buyurtma qo'shish" subtitle="Miqdorni va izohni kiriting">
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 4px 0;">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 4px 0">
         <Input v-model="formQty" label="Miqdor" placeholder="0.00" inputmode="decimal">
           <template #trailing>
-            <span style="color: var(--text-tertiary); font-size: 14px; font-weight: 500;">kg</span>
+            <span style="color: var(--text-tertiary); font-size: 14px; font-weight: 500">kg</span>
           </template>
         </Input>
-        <Input v-model="formNote" label="Izoh (ixtiyoriy)" placeholder="Masalan: dalaga yetkazib bering" />
+        <Input
+          v-model="formNote"
+          label="Izoh (ixtiyoriy)"
+          placeholder="Masalan: dalaga yetkazib bering"
+        />
       </div>
       <template #footer>
         <Button block @click="sheetForm = false">Tasdiqlash</Button>
@@ -853,7 +1154,11 @@
     </Sheet>
 
     <Sheet v-model="sheetFull" title="To'liq sahifa" full-height>
-      <div v-for="i in 20" :key="i" style="padding: 14px; border-bottom: 0.5px solid var(--separator); color: var(--text);">
+      <div
+        v-for="i in 20"
+        :key="i"
+        style="padding: 14px; border-bottom: 0.5px solid var(--separator); color: var(--text)"
+      >
         Element #{{ i }} — uzun ro'yxat namunasi, scrollni sinash uchun
       </div>
     </Sheet>
@@ -894,7 +1199,9 @@
       <template #actions>
         <button class="dlg-stacked-btn" @click="dlgStacked = false">Hozirgi joylashuv</button>
         <button class="dlg-stacked-btn" @click="dlgStacked = false">Boshqa manzil</button>
-        <button class="dlg-stacked-btn dlg-stacked-btn--cancel" @click="dlgStacked = false">Bekor qilish</button>
+        <button class="dlg-stacked-btn dlg-stacked-btn--cancel" @click="dlgStacked = false">
+          Bekor qilish
+        </button>
       </template>
     </Dialog>
 
@@ -903,9 +1210,7 @@
       <h2 class="ds__h2">Typography</h2>
       <div class="ds__type" v-for="t in typeScale" :key="t.name">
         <span class="ds__type-meta">{{ t.name }}</span>
-        <span class="ds__type-sample" :style="{ font: `var(${t.var})` }">
-          Ifoda Agro Kimyo
-        </span>
+        <span class="ds__type-sample" :style="{ font: `var(${t.var})` }"> Ifoda Agro Kimyo </span>
       </div>
     </section>
   </div>
@@ -959,7 +1264,7 @@ const email = ref('')
 const password = ref('')
 const search = ref('')
 const errorVal = ref('test@')
-const disabledVal = ref('O\'qib bo\'lmaydigan qiymat')
+const disabledVal = ref("O'qib bo'lmaydigan qiymat")
 const filledOutlined = ref('')
 
 // Sheet / Dialog demo
@@ -1009,7 +1314,7 @@ const regionOpts = [
   { label: 'Samarqand', value: 'samarkand' },
   { label: 'Buxoro', value: 'bukhara' },
   { label: 'Andijon', value: 'andijan' },
-  { label: 'Farg\'ona', value: 'fergana' },
+  { label: "Farg'ona", value: 'fergana' },
   { label: 'Namangan', value: 'namangan' },
 ]
 const tagOpts = [
@@ -1024,7 +1329,7 @@ const tagOpts = [
 const tabActive = ref<string>('active')
 const tabItems = [
   { label: 'Faol', value: 'active' },
-  { label: 'Yo\'lda', value: 'shipping' },
+  { label: "Yo'lda", value: 'shipping' },
   { label: 'Tugagan', value: 'done' },
 ]
 
@@ -1046,23 +1351,24 @@ const swatches = [
   { name: 'Success', var: '--success' },
 ]
 
-const typeScale = platform === 'ios'
-  ? [
-      { name: 'Large title', var: '--text-largetitle' },
-      { name: 'Title 1', var: '--text-title1' },
-      { name: 'Title 2', var: '--text-title2' },
-      { name: 'Headline', var: '--text-headline' },
-      { name: 'Body', var: '--text-body' },
-      { name: 'Footnote', var: '--text-footnote' },
-    ]
-  : [
-      { name: 'Display sm', var: '--text-display-sm' },
-      { name: 'Headline md', var: '--text-headline-md' },
-      { name: 'Title lg', var: '--text-title-lg' },
-      { name: 'Title md', var: '--text-title-md' },
-      { name: 'Body lg', var: '--text-body-lg' },
-      { name: 'Label md', var: '--text-label-md' },
-    ]
+const typeScale =
+  platform === 'ios'
+    ? [
+        { name: 'Large title', var: '--text-largetitle' },
+        { name: 'Title 1', var: '--text-title1' },
+        { name: 'Title 2', var: '--text-title2' },
+        { name: 'Headline', var: '--text-headline' },
+        { name: 'Body', var: '--text-body' },
+        { name: 'Footnote', var: '--text-footnote' },
+      ]
+    : [
+        { name: 'Display sm', var: '--text-display-sm' },
+        { name: 'Headline md', var: '--text-headline-md' },
+        { name: 'Title lg', var: '--text-title-lg' },
+        { name: 'Title md', var: '--text-title-md' },
+        { name: 'Body lg', var: '--text-body-lg' },
+        { name: 'Label md', var: '--text-label-md' },
+      ]
 </script>
 
 <style scoped>
@@ -1174,7 +1480,9 @@ const typeScale = platform === 'ios'
   height: 56px;
   border-bottom: 0.5px solid var(--separator);
 }
-.ds__swatch-meta { padding: 8px 10px; }
+.ds__swatch-meta {
+  padding: 8px 10px;
+}
 .ds__swatch-name {
   font-size: 13px;
   font-weight: 600;
@@ -1200,7 +1508,7 @@ const typeScale = platform === 'ios'
 }
 .ds__badge--accent {
   background: linear-gradient(135deg, var(--accent-soft), var(--accent));
-  color: #3D1F00;
+  color: #3d1f00;
   box-shadow: 0 2px 8px -2px var(--accent);
 }
 .ds__chip {
@@ -1223,8 +1531,13 @@ const typeScale = platform === 'ios'
   animation: ds-pulse 1.8s ease-in-out infinite;
 }
 @keyframes ds-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 var(--brand-tint-strong); }
-  50% { box-shadow: 0 0 0 5px transparent; }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--brand-tint-strong);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
 }
 
 .ds__accent-card {
@@ -1235,8 +1548,7 @@ const typeScale = platform === 'ios'
   padding: 14px 16px;
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.04)),
-    var(--bg-elevated);
+    linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.04)), var(--bg-elevated);
   border: 0.5px solid rgba(245, 158, 11, 0.25);
 }
 .ds__accent-card-icon {
@@ -1247,7 +1559,7 @@ const typeScale = platform === 'ios'
   place-items: center;
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, var(--accent-soft), var(--accent));
-  color: #3D1F00;
+  color: #3d1f00;
 }
 .ds__accent-card-title {
   font-weight: 600;
@@ -1269,7 +1581,10 @@ const typeScale = platform === 'ios'
   border: 0.5px solid var(--separator);
   isolation: isolate;
 }
-.ds__device-frame--tall { min-height: 200px; padding-bottom: 80px; }
+.ds__device-frame--tall {
+  min-height: 200px;
+  padding-bottom: 80px;
+}
 .ds__device-content {
   padding: 20px;
   color: var(--text-secondary);
@@ -1287,7 +1602,9 @@ const typeScale = platform === 'ios'
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.ds__icon-btn:hover { background: var(--surface-container-high); }
+.ds__icon-btn:hover {
+  background: var(--surface-container-high);
+}
 
 /* List container */
 .ds__list-container {
@@ -1319,7 +1636,11 @@ const typeScale = platform === 'ios'
 
 .ds__product-media {
   aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, var(--brand-tint), var(--surface-container-low, var(--bg-elevated)));
+  background: linear-gradient(
+    135deg,
+    var(--brand-tint),
+    var(--surface-container-low, var(--bg-elevated))
+  );
   display: grid;
   place-items: center;
 }
@@ -1340,8 +1661,12 @@ const typeScale = platform === 'ios'
   -webkit-tap-highlight-color: transparent;
   font-weight: 600;
 }
-.dlg-stacked-btn:first-child { border-top: 0.5px solid var(--separator); }
-.dlg-stacked-btn:active { background: var(--brand-tint); }
+.dlg-stacked-btn:first-child {
+  border-top: 0.5px solid var(--separator);
+}
+.dlg-stacked-btn:active {
+  background: var(--brand-tint);
+}
 .dlg-stacked-btn--cancel {
   color: var(--text-secondary);
   font-weight: 400;

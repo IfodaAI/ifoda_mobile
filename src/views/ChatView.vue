@@ -1,16 +1,42 @@
 <template>
-  <div class="chat-container">
+  <div class="chat-container" :class="`platform-${platform}`">
     <!-- Header -->
-    <div class="chat-header">
-      <div class="ai-avatar" :class="wsStatus">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
-          <rect x="4" y="8" width="16" height="11" rx="3"/>
-          <circle cx="9" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
-          <circle cx="15" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
-          <path d="M12 8V5"/>
-          <circle cx="12" cy="4" r="1" fill="currentColor" stroke="none"/>
-          <path d="M4 12H2M22 12h-2"/>
+    <header class="chat-header" :class="`chat-header--${platform}`">
+      <button class="header-back" type="button" @click="goBack" aria-label="Orqaga">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          width="20"
+          height="20"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6" />
         </svg>
+      </button>
+      <div class="ai-avatar" :class="wsStatus">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          width="20"
+          height="20"
+          aria-hidden="true"
+        >
+          <rect x="4" y="8" width="16" height="11" rx="3" />
+          <circle cx="9" cy="13.5" r="1.3" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="13.5" r="1.3" fill="currentColor" stroke="none" />
+          <path d="M12 8V5" />
+          <circle cx="12" cy="4" r="1" fill="currentColor" stroke="none" />
+          <path d="M4 12H2M22 12h-2" />
+        </svg>
+        <span class="avatar-pulse" :class="wsStatus" aria-hidden="true"></span>
       </div>
       <div class="ai-info">
         <div class="ai-name">AI Agronom</div>
@@ -19,35 +45,73 @@
           <span class="status-text">{{ connectionLabel }}</span>
         </div>
       </div>
-      <button class="back-button" @click="handleLogout">Chiqish</button>
-    </div>
+      <span class="header-badge" aria-hidden="true">BETA</span>
+    </header>
 
     <!-- Messages list -->
     <div ref="listEl" class="messages-list" @scroll="handleScroll">
       <div v-if="chat.isLoadingMessages" class="loading">
-        Xabarlar yuklanmoqda...
+        <div class="loading-skeleton">
+          <div class="sk-bubble sk-bubble--ai"></div>
+          <div class="sk-bubble sk-bubble--me"></div>
+          <div class="sk-bubble sk-bubble--ai sk-bubble--sm"></div>
+        </div>
       </div>
       <div v-else-if="chat.messages.length === 0" class="empty">
         <div class="empty-card">
-          <div class="empty-icon-wrap">
-            <svg viewBox="0 0 24 24" class="empty-icon" aria-hidden="true">
+          <div class="empty-icon-wrap" :class="`empty-icon-wrap--${platform}`">
+            <svg
+              v-if="platform === 'ios'"
+              viewBox="0 0 24 24"
+              class="empty-icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2v3" />
+              <circle cx="12" cy="2" r="0.8" fill="currentColor" />
+              <rect x="4" y="6" width="16" height="13" rx="3.5" />
+              <circle cx="9" cy="12" r="1.4" fill="currentColor" />
+              <circle cx="15" cy="12" r="1.4" fill="currentColor" />
+              <path d="M9 16.5c1.2.8 4.8.8 6 0" />
+              <path d="M2 13h2M20 13h2" />
+            </svg>
+            <svg
+              v-else
+              viewBox="0 0 24 24"
+              class="empty-icon"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path
-                d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z"
-                fill="currentColor"
+                d="M12 1.6a1 1 0 0 1 1 1V5h3.5A3.5 3.5 0 0 1 20 8.5v8A3.5 3.5 0 0 1 16.5 20h-9A3.5 3.5 0 0 1 4 16.5v-8A3.5 3.5 0 0 1 7.5 5H11V2.6a1 1 0 0 1 1-1Zm-3 9.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2ZM3 11h1.5v3H3a1 1 0 0 1 0-2v-1Zm16.5 0H21a1 1 0 0 1 0 2v1h-1.5v-3Z"
               />
             </svg>
           </div>
-          <p class="empty-title">Agro kimyo bo’yicha tezkor maslahat</p>
+          <p class="empty-eyebrow">AI Agronom</p>
+          <p class="empty-title">Agro savollar uchun shaxsiy maslahatchi</p>
           <p class="empty-sub">
-            Savolingizni yozing yoki rasm yuboring — mutaxassis javob beradi.
+            Yaproq rasmini yuboring yoki savol yozing — AI tezkor va aniq javob beradi.
           </p>
-          <div class="chips" aria-label="Afzalliklar">
-            <span class="chip">Tezkor javob</span>
-            <span class="chip">Rasm yuborish</span>
-            <span class="chip">Mutaxassis</span>
+          <div class="chips" aria-label="Imkoniyatlar">
+            <span class="chip">
+              <span class="chip-dot"></span>
+              Tezkor javob
+            </span>
+            <span class="chip">
+              <span class="chip-dot"></span>
+              Rasm tahlili
+            </span>
+            <span class="chip">
+              <span class="chip-dot"></span>
+              Mutaxassis bilim
+            </span>
           </div>
           <p class="empty-hint">
-            Pastdagi maydonga savol yozing va yuboring.
+            Pastdagi maydonga savol yozing yoki tezkor savollardan birini tanlang.
           </p>
 
           <p v-if="initError" class="init-error">
@@ -58,21 +122,32 @@
           </button>
         </div>
       </div>
-      <div v-else>
+      <div v-else class="messages-stream">
         <MessageBubble
           v-for="msg in renderedMessages"
           :key="msg.id"
           :message="msg"
           @retry="handleRetry"
         />
+
+        <!-- AI typing indicator (left side, AI bubble) -->
+        <Transition name="ai-typing">
+          <div
+            v-if="showTypingBubble"
+            class="typing-row"
+            aria-live="polite"
+            aria-label="AI yozmoqda"
+          >
+            <div class="typing-bubble">
+              <span class="typing-dots" aria-hidden="true"> <i></i><i></i><i></i> </span>
+            </div>
+          </div>
+        </Transition>
       </div>
     </div>
 
     <!-- Input area -->
-    <div ref="dockEl" class="input-dock">
-      <div v-if="aiStatusMessage" class="ai-status-dock">
-        {{ aiStatusMessage }}
-      </div>
+    <div ref="dockEl" class="input-dock" :class="`input-dock--${platform}`">
       <div class="quick-chips" aria-label="Tez savollar">
         <button
           v-for="chip in quickChips"
@@ -84,7 +159,7 @@
           @click="chip.camera ? triggerCamera() : handleSendText(chip.message)"
         >
           <span class="qchip-icon" aria-hidden="true">{{ chip.icon }}</span>
-          {{ chip.label }}
+          <span class="qchip-label">{{ chip.label }}</span>
         </button>
       </div>
       <MessageInput
@@ -116,6 +191,8 @@ import { resizeImageIfNeeded } from '../utils/image'
 import { humanizeApiError, isGloballyHandled } from '../utils/errors'
 import { onAuthLogout } from '../stores/auth'
 
+const platform = __IFODA_PLATFORM__
+
 // Windowing cap: keep chat render cost O(constant) regardless of history size.
 // Older messages remain in store (for context and streaming state) but only
 // the last N are rendered; scrolling up expands the window before paging.
@@ -136,16 +213,38 @@ const pendingAutoSendText = chat.consumeAutoSend()
 
 const connectionLabel = computed(() => {
   switch (wsStatus.value) {
-    case 'connected': return 'Onlayn · 24/7 maslahat'
+    case 'connected':
+      return 'Onlayn · 24/7 maslahat'
     case 'connecting':
-    case 'idle': return 'Ulanmoqda...'
-    case 'disconnected': return 'Ulanish uzildi'
-    case 'error': return 'Ulanish xatosi'
-    default: return 'Ulanmoqda...'
+    case 'idle':
+      return 'Ulanmoqda...'
+    case 'disconnected':
+      return 'Ulanish uzildi'
+    case 'error':
+      return 'Ulanish xatosi'
+    default:
+      return 'Ulanmoqda...'
   }
 })
 const initError = ref('')
-const aiStatusMessage = computed(() => (aiStatus.value?.message ? String(aiStatus.value.message) : ''))
+const aiStatusMessage = computed(() =>
+  aiStatus.value?.message ? String(aiStatus.value.message) : '',
+)
+
+// Show a left-aligned AI typing bubble when AI is processing AND we don't
+// already have a streaming AI message at the tail (which has its own cursor).
+const showTypingBubble = computed(() => {
+  if (!chat.awaitingAi) return false
+  const last = renderedMessages.value[renderedMessages.value.length - 1]
+  if (!last) return true
+  // If last bubble is the AI's own streaming reply, the bubble cursor handles it.
+  const isAiStreaming = (
+    last as { sender?: string; role?: string; status?: string; is_streaming?: boolean }
+  ).is_streaming
+  if (isAiStreaming) return false
+  // If the latest message is the user's just-sent one, AI hasn't started yet → show typing.
+  return true
+})
 const ws = useWebSocket({
   onMessage: (m) => {
     // Echo muammosi uchun: odatda WS orqali faqat admin javoblarini qabul qilamiz.
@@ -170,11 +269,38 @@ const msgInputRef = ref<{ triggerImagePick: () => void } | null>(null)
 
 const quickChips = [
   { icon: '📷', label: 'Rasmdan kasallik aniqlash', camera: true, message: '' },
-  { icon: '🐛', label: 'Hasharot', camera: false, message: "Ekinimda hasharot/zararkunanda paydo bo'ldi. Qanday dori qo'llashim kerak?" },
-  { icon: '🌱', label: "O'g'it maslahat", camera: false, message: "Ekinlarimga qaysi o'g'it va qancha miqdorda berish kerak? Ekin turini va bosqichini ayting deb so'rang." },
-  { icon: '💧', label: "Sug'orish", camera: false, message: "Bugungi ob-havo va ekin turiga qarab sug'orish vaqti va miqdori haqida maslahat ber." },
-  { icon: '🌿', label: 'Profilaktika', camera: false, message: "Kasallik va zararkunandalardan oldindan himoya qilish uchun qanday choralar ko'rish kerak?" },
-  { icon: '⏱️', label: 'Ekish vaqti', camera: false, message: "Hozirgi mavsum va hududim uchun qaysi ekinlarni ekish vaqti keldi?" },
+  {
+    icon: '🐛',
+    label: 'Hasharot',
+    camera: false,
+    message: "Ekinimda hasharot/zararkunanda paydo bo'ldi. Qanday dori qo'llashim kerak?",
+  },
+  {
+    icon: '🌱',
+    label: "O'g'it maslahat",
+    camera: false,
+    message:
+      "Ekinlarimga qaysi o'g'it va qancha miqdorda berish kerak? Ekin turini va bosqichini ayting deb so'rang.",
+  },
+  {
+    icon: '💧',
+    label: "Sug'orish",
+    camera: false,
+    message: "Bugungi ob-havo va ekin turiga qarab sug'orish vaqti va miqdori haqida maslahat ber.",
+  },
+  {
+    icon: '🌿',
+    label: 'Profilaktika',
+    camera: false,
+    message:
+      "Kasallik va zararkunandalardan oldindan himoya qilish uchun qanday choralar ko'rish kerak?",
+  },
+  {
+    icon: '⏱️',
+    label: 'Ekish vaqti',
+    camera: false,
+    message: 'Hozirgi mavsum va hududim uchun qaysi ekinlarni ekish vaqti keldi?',
+  },
 ]
 
 function triggerCamera() {
@@ -211,7 +337,7 @@ watch(
     // the viewport back to the bottom when new messages stream in.
     if (userScrolledUp.value) return
     await scrollToBottom()
-  }
+  },
 )
 
 // Chat fills the viewport with a fixed layout; prevent the outer page from
@@ -219,7 +345,8 @@ watch(
 // used to be pushed off by the app-shell's reserved bottom padding + URL-bar
 // collapse on mobile browsers).
 const prevBodyOverflow = typeof document !== 'undefined' ? document.body.style.overflow : ''
-const prevHtmlOverflow = typeof document !== 'undefined' ? document.documentElement.style.overflow : ''
+const prevHtmlOverflow =
+  typeof document !== 'undefined' ? document.documentElement.style.overflow : ''
 if (typeof document !== 'undefined') {
   document.body.style.overflow = 'hidden'
   document.documentElement.style.overflow = 'hidden'
@@ -275,7 +402,7 @@ watch(
   (token) => {
     if (token) ws.updateToken(token)
     else ws.disconnect()
-  }
+  },
 )
 
 // Centralized lifecycle: on logout (explicit or 401-forced), tear down WS and
@@ -372,10 +499,7 @@ async function onScrollSettled() {
     await chat.fetchMoreMessages(chat.room.id)
     await nextTick()
     // Grow the window along with the store so the newly prepended page renders.
-    visibleCount.value = Math.min(
-      chat.messages.length,
-      visibleCount.value + RENDER_WINDOW_STEP
-    )
+    visibleCount.value = Math.min(chat.messages.length, visibleCount.value + RENDER_WINDOW_STEP)
     await nextTick()
     const newHeight = el.scrollHeight
     el.scrollTop = newHeight - prevHeight
@@ -411,7 +535,11 @@ async function handleRetry(message: import('../api/types').Message) {
     await chat.sendTextMessage(chat.room.id, String(message.text))
   } catch (e) {
     if (!isGloballyHandled(e)) {
-      ui.toast(humanizeApiError(e) ?? 'Qayta yuborilmadi. Internetni tekshirib ko‘ring.', 'error', 4200)
+      ui.toast(
+        humanizeApiError(e) ?? 'Qayta yuborilmadi. Internetni tekshirib ko‘ring.',
+        'error',
+        4200,
+      )
     }
   }
 }
@@ -425,9 +553,17 @@ async function handleSendImage(file: File) {
   } catch (error) {
     console.error('Failed to send image:', error)
     if (!isGloballyHandled(error)) {
-      ui.toast(humanizeApiError(error) ?? 'Rasm yuborishda xatolik. Qayta urinib ko‘ring.', 'error', 4200)
+      ui.toast(
+        humanizeApiError(error) ?? 'Rasm yuborishda xatolik. Qayta urinib ko‘ring.',
+        'error',
+        4200,
+      )
     }
   }
+}
+
+function goBack() {
+  router.push('/products')
 }
 
 async function handleLogout() {
@@ -448,59 +584,132 @@ async function handleLogout() {
 
 <style scoped>
 .chat-container {
-  /* Anchor to the viewport so the app-shell's `padding-bottom: 92px`
-     (reserved for BottomNav on `showNav` routes) cannot push our layout
-     off-screen. `100dvh` tracks the URL-bar collapse on mobile browsers. */
   position: fixed;
   inset: 0;
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  background: var(--color-bg);
+  background: var(--bg);
+  font-family: var(--font-sans);
   z-index: 1;
 }
 
+/* ===== Header ===== */
 .chat-header {
-  /* Sticky is defensive: even if any future parent gains overflow, the header
-     stays pinned to the top of the scroll container.
-     `.chat-container` uses `position: fixed; inset: 0` (bypasses app-shell
-     safe-area padding), so we add the notch inset directly to the header's
-     top padding — otherwise the title/logout row sits under the iPhone X+
-     Dynamic Island / notch. */
   position: sticky;
   top: 0;
   z-index: 9;
   flex-shrink: 0;
-  background: var(--color-surface);
-  color: var(--color-text);
-  padding: calc(14px + var(--safe-top-padded, var(--safe-area-inset-top, 0px))) 16px 14px 16px;
+  padding: calc(10px + var(--safe-top, env(safe-area-inset-top, 0px))) 14px 12px 8px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--separator);
+}
+
+.chat-header--ios {
+  background: color-mix(in srgb, var(--surface-elevated) 78%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.chat-header--android {
+  background: var(--surface-container);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 8px 16px rgba(22, 163, 74, 0.10);
-  border-bottom: 1px solid var(--color-border);
+    0 1px 0 var(--separator),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.header-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 160ms var(--ease-apple),
+    transform 160ms var(--ease-apple);
+}
+
+.header-back:hover {
+  background: var(--surface-container-high);
+}
+
+.header-back:active {
+  transform: scale(0.92);
+  background: var(--surface-container-high);
 }
 
 .ai-avatar {
+  position: relative;
   width: 40px;
   height: 40px;
   border-radius: 14px;
-  border: 1.5px solid var(--color-primary);
-  color: var(--color-primary);
+  background: var(--brand-tint);
+  color: var(--brand);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--color-primary-50);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  transition:
+    background 220ms var(--ease-apple),
+    color 220ms var(--ease-apple);
 }
 
 .ai-avatar.disconnected,
 .ai-avatar.error {
-  color: #991b1b;
-  border-color: #991b1b;
-  background: #fef2f2;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 24%, transparent);
+}
+
+.avatar-pulse {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  border: 2px solid var(--surface);
+}
+
+.avatar-pulse.connected {
+  background: #22c55e;
+  box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 50%, transparent);
+  animation: avatarPulse 2s ease-out infinite;
+}
+
+.avatar-pulse.disconnected,
+.avatar-pulse.error {
+  background: var(--danger);
+}
+
+.avatar-pulse.connecting,
+.avatar-pulse.idle {
+  background: var(--brand);
+  animation: statusPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes avatarPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 45%, transparent);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, #22c55e 0%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 0%, transparent);
+  }
 }
 
 .ai-info {
@@ -509,16 +718,18 @@ async function handleLogout() {
 }
 
 .ai-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-text);
-  letter-spacing: -0.1px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .ai-status-line {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin-top: 2px;
 }
 
@@ -526,7 +737,7 @@ async function handleLogout() {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-muted);
+  background: var(--text-tertiary);
   flex-shrink: 0;
 }
 
@@ -536,88 +747,102 @@ async function handleLogout() {
 
 .status-dot.disconnected,
 .status-dot.error {
-  background: #ef4444;
+  background: var(--danger);
 }
 
 .status-dot.connecting,
 .status-dot.idle {
-  background: var(--color-accent);
-  animation: statusPulse 1.2s ease-in-out infinite;
+  background: var(--brand);
+  animation: statusPulse 1.4s ease-in-out infinite;
 }
 
 @keyframes statusPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .status-text {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
 }
 
-.back-button {
-  background: #fff;
-  border: none;
-  color: var(--color-text);
-  padding: 8px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.2s ease, color 0.2s ease;
+.header-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  background: var(--brand-tint);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
   flex-shrink: 0;
 }
 
-.back-button:hover {
-  background: #fef2f2;
-  color: #991b1b;
-}
-
+/* ===== Messages list ===== */
 .messages-list {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  /* `contain` keeps rubber-band/bounce scrolling from leaking to the body —
-     this is the main reason the top bar or input used to momentarily vanish. */
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  /* Reserve room for: fixed input-dock height (set at runtime via
-     `--dock-height`, already includes safe-area padding) + its 78px offset
-     above BottomNav + a small breathing gap so the final bubble never
-     touches the dock. */
-  padding: 14px 12px
-    calc(var(--dock-height, 88px) + 78px + 12px)
-    12px;
+  padding: 16px 12px calc(var(--dock-height, 88px) + 78px + 14px) 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.messages-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .input-dock {
   position: fixed;
   left: 0;
   right: 0;
-  /* BottomNav: 8px bottom + 60px height = 68px top edge. 80px gives ~12px gap. */
-  bottom: calc(80px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+  /* Chat route has showNav:false — dock sits flush to the bottom edge
+     (plus iPhone safe-area inset only). */
+  bottom: 0;
+  padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
   z-index: 8500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  background: linear-gradient(
+    to top,
+    var(--bg) 0%,
+    var(--bg) 55%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 100%
+  );
 }
 
 .messages-list::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 .messages-list::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.12);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
   border-radius: 999px;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   background-clip: content-box;
 }
 
+/* ===== Quick chips ===== */
 .quick-chips {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   overflow-x: auto;
-  padding: 0 12px 10px;
+  padding: 2px 12px 4px;
   scrollbar-width: none;
 }
 
@@ -629,34 +854,40 @@ async function handleLogout() {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  border-radius: 999px;
-  padding: 7px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text);
+  gap: 6px;
+  border: 1px solid var(--separator);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s;
+  transition:
+    background 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple),
+    transform 140ms var(--ease-apple);
+  letter-spacing: -0.01em;
 }
 
 .qchip:active:not(:disabled) {
-  background: var(--color-primary-50);
-  border-color: rgba(47, 115, 80, 0.25);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--text-on-brand, #fff);
+  transform: scale(0.97);
 }
 
 .qchip:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
 }
 
 .qchip--cam {
-  background: var(--color-primary-50);
-  border-color: rgba(47, 115, 80, 0.2);
-  color: var(--color-primary);
-  font-weight: 700;
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--text-on-brand, #fff);
+  font-weight: 600;
 }
 
 .qchip-icon {
@@ -664,109 +895,266 @@ async function handleLogout() {
   line-height: 1;
 }
 
-.ai-status-dock {
-  margin: 0 12px 10px 12px;
-  align-self: center;
-  max-width: min(520px, 100%);
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--color-muted);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+.qchip-label {
+  display: inline-block;
 }
 
+/* ===== AI typing bubble (left-aligned, inside messages list) ===== */
+.typing-row {
+  display: flex;
+  justify-content: flex-start;
+  padding: 4px 12px 8px;
+}
+
+.typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 36px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 3px color-mix(in srgb, #000 6%, transparent);
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 12px;
+}
+
+.typing-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 65%, var(--text-tertiary));
+  display: inline-block;
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+
+.typing-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.ai-typing-enter-active,
+.ai-typing-leave-active {
+  transition:
+    opacity 200ms var(--ease-apple),
+    transform 220ms var(--ease-apple);
+}
+
+.ai-typing-enter-from,
+.ai-typing-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+}
+
+/* ===== Loading / Empty ===== */
 .loading,
 .empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  color: var(--color-muted);
+  min-height: 100%;
+  color: var(--text-secondary);
   font-size: 14px;
+}
+
+.loading-skeleton {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 4px;
+}
+
+.sk-bubble {
+  height: 44px;
+  border-radius: 18px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--text) 6%, transparent) 0%,
+    color-mix(in srgb, var(--text) 10%, transparent) 50%,
+    color-mix(in srgb, var(--text) 6%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: bsShimmer 1.4s ease-in-out infinite;
+}
+
+.sk-bubble--ai {
+  width: 70%;
+  align-self: flex-start;
+}
+
+.sk-bubble--me {
+  width: 55%;
+  align-self: flex-end;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand) 14%, transparent) 0%,
+    color-mix(in srgb, var(--brand) 22%, transparent) 50%,
+    color-mix(in srgb, var(--brand) 14%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: bsShimmer 1.4s ease-in-out infinite;
+}
+
+.sk-bubble--sm {
+  width: 40%;
+  height: 32px;
+}
+
+@keyframes bsShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .empty-card {
   width: min(520px, 100%);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  padding: 20px 16px 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: 22px;
+  padding: 24px 20px 18px;
   text-align: left;
 }
 
 .empty-icon-wrap {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: var(--color-primary);
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: var(--brand-tint);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 16px auto;
+  margin: 0 0 18px 0;
+  color: var(--brand);
+}
+
+.empty-icon-wrap--android {
+  background: var(--brand);
+  color: var(--text-on-brand);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 28%, transparent);
 }
 
 .empty-icon {
-  width: 30px;
-  height: 30px;
-  color: #fff;
+  width: 44px;
+  height: 44px;
+}
+
+.empty-eyebrow {
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand);
 }
 
 .empty-title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .empty-sub {
-  margin: 6px 0 12px 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--color-muted);
+  margin: 8px 0 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
 }
 
 .chips {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
+  font-weight: 500;
   padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--color-primary-50);
-  border: 1px solid rgba(5, 150, 105, 0.16);
-  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  background: var(--brand-tint);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  color: var(--brand);
+  letter-spacing: -0.01em;
+}
+
+.chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
 }
 
 .empty-hint {
   margin: 0;
   font-size: 13px;
-  color: var(--color-muted);
+  color: var(--text-tertiary);
+  line-height: 1.5;
 }
 
 .init-error {
-  margin: 12px 0 0 0;
+  margin: 14px 0 0 0;
   font-size: 13px;
-  color: #991b1b;
+  color: var(--danger);
+  font-weight: 500;
 }
 
 .retry {
   margin-top: 10px;
-  background: #fff;
-  border: 1px solid rgba(153, 27, 27, 0.20);
-  color: #991b1b;
-  border-radius: 12px;
-  padding: 10px 12px;
+  background: var(--brand);
+  border: none;
+  color: var(--text-on-brand);
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    transform 140ms var(--ease-apple),
+    background 180ms var(--ease-apple);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 25%, transparent);
 }
 
-.retry:hover {
-  background: #fef2f2;
+.retry:active {
+  transform: scale(0.97);
+  background: var(--brand-hover);
 }
 </style>

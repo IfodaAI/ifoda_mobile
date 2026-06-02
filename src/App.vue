@@ -3,13 +3,14 @@ import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from './stores/auth'
 import { useAppLocationStore } from './stores/appLocation'
+import { useUiStore } from './stores/ui'
 import { useDeepLink } from './composables/useDeepLink'
 import { useResumablePolling } from './composables/useResumablePolling'
 import { useAppLocationProfile } from './composables/useAppLocationProfile'
 import ToastHost from './components/ToastHost.vue'
 import OfflineBanner from './components/OfflineBanner.vue'
 import { useOnlineStatus } from './composables/useOnlineStatus'
-import ConfirmDialogHost from './components/ConfirmDialogHost.vue'
+import ConfirmDialogHost from './components/ConfirmDialogHost.platform.vue'
 import { BottomNav, type BottomNavItem } from './components/ui/BottomNav'
 import { Package, ShoppingCart, PackageOpen, User } from '@lucide/vue'
 import { TopBar } from './components/ui/TopBar'
@@ -18,6 +19,7 @@ import RegionDistrictModal from './components/RegionDistrictModal.vue'
 
 const auth = useAuthStore()
 const appLocation = useAppLocationStore()
+const ui = useUiStore()
 useDeepLink() // ← Deep link listener setup
 useAppLocationProfile() // lokatsiya, ob-havo, check_user, viloyat modal
 const { isOnline } = useOnlineStatus()
@@ -66,7 +68,7 @@ const navItems = computed<BottomNavItem[]>(() => [
   },
 ])
 const showTopBar = computed(() => Boolean(route.meta.showTopBar))
-const topBarTitle = computed(() => String(route.meta.topBarTitle || ''))
+const topBarTitle = computed(() => ui.topBarTitleOverride || String(route.meta.topBarTitle || ''))
 const showTopBarBasket = computed(() => Boolean(route.meta.showTopBarBasket))
 
 /**
@@ -84,9 +86,7 @@ const showTopBarBasket = computed(() => Boolean(route.meta.showTopBarBasket))
 // Yangi sticky TopBar o'zi safe-top + 44/64px joy egallaydi.
 // Shell faqat TopBar yo'q paytda safe-top reservation qiladi.
 const shellStyle = computed(() => ({
-  paddingTop: showTopBar.value
-    ? '0'
-    : 'var(--safe-top-padded, var(--safe-area-inset-top, 0px))',
+  paddingTop: showTopBar.value ? '0' : 'var(--safe-top-padded, var(--safe-area-inset-top, 0px))',
 }))
 
 function handleBack() {

@@ -2,18 +2,23 @@
   <label class="sel" :class="{ 'sel--disabled': disabled, 'sel--error': !!error }">
     <span v-if="label" class="sel__label">{{ label }}</span>
 
-    <button
-      type="button"
-      class="sel__trigger"
-      :disabled="disabled"
-      @click="open = true"
-    >
+    <button type="button" class="sel__trigger" :disabled="disabled" @click="open = true">
       <span v-if="$slots.leading" class="sel__leading"><slot name="leading" /></span>
       <span class="sel__value" :class="{ 'sel__value--placeholder': !displayValue }">
         {{ displayValue || placeholder }}
       </span>
-      <svg class="sel__caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"/>
+      <svg
+        class="sel__caret"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="6 9 12 15 18 9" />
       </svg>
     </button>
 
@@ -32,8 +37,19 @@
           @click="pick(opt.value)"
         >
           <span class="sel__opt-label">{{ opt.label }}</span>
-          <svg v-if="isSelected(opt.value)" class="sel__opt-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
+          <svg
+            v-if="isSelected(opt.value)"
+            class="sel__opt-check"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
           </svg>
         </button>
       </div>
@@ -50,7 +66,10 @@
 import { computed, ref } from 'vue'
 import { Sheet } from '../Sheet'
 
-interface Option { label: string; value: T }
+interface Option {
+  label: string
+  value: T
+}
 
 const props = withDefaults(
   defineProps<{
@@ -80,9 +99,7 @@ const displayValue = computed(() => {
   if (props.multiple) {
     const arr = (props.modelValue as T[] | null) ?? []
     if (!arr.length) return ''
-    const labels = arr
-      .map((v) => props.options.find((o) => o.value === v)?.label)
-      .filter(Boolean)
+    const labels = arr.map((v) => props.options.find((o) => o.value === v)?.label).filter(Boolean)
     return labels.length > 2 ? `${labels.length} tanlandi` : labels.join(', ')
   }
   return props.options.find((o) => o.value === props.modelValue)?.label ?? ''
@@ -97,7 +114,7 @@ function isSelected(v: T) {
 
 function pick(v: T) {
   if (props.multiple) {
-    const arr = [...(((props.modelValue as T[] | null) ?? []))]
+    const arr = [...((props.modelValue as T[] | null) ?? [])]
     const i = arr.indexOf(v)
     if (i >= 0) arr.splice(i, 1)
     else arr.push(v)
@@ -116,7 +133,10 @@ function pick(v: T) {
   gap: 6px;
   width: 100%;
 }
-.sel--disabled { opacity: 0.5; pointer-events: none; }
+.sel--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
 
 .sel__label {
   font: var(--text-footnote, var(--text-label-md));
@@ -135,7 +155,9 @@ function pick(v: T) {
   -webkit-backdrop-filter: var(--glass-blur-thin);
   border: none;
   border-radius: var(--radius-md);
-  box-shadow: 0 0 0 0.5px var(--separator) inset, var(--shadow-xs);
+  box-shadow:
+    0 0 0 0.5px var(--separator) inset,
+    var(--shadow-xs);
   cursor: pointer;
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
@@ -143,10 +165,18 @@ function pick(v: T) {
   font: var(--text-body);
   transition: box-shadow 200ms var(--ease-apple);
 }
-.sel__trigger:active { box-shadow: 0 0 0 1.5px var(--brand) inset; }
-.sel--error .sel__trigger { box-shadow: 0 0 0 1.5px var(--danger) inset; }
+.sel__trigger:active {
+  box-shadow: 0 0 0 1.5px var(--brand) inset;
+}
+.sel--error .sel__trigger {
+  box-shadow: 0 0 0 1.5px var(--danger) inset;
+}
 
-.sel__leading { color: var(--text-tertiary); display: inline-flex; align-items: center; }
+.sel__leading {
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+}
 .sel__value {
   flex: 1;
   min-width: 0;
@@ -154,11 +184,22 @@ function pick(v: T) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.sel__value--placeholder { color: var(--text-tertiary); }
-.sel__caret { color: var(--text-tertiary); flex-shrink: 0; }
+.sel__value--placeholder {
+  color: var(--text-tertiary);
+}
+.sel__caret {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
 
-.sel__msg { font: var(--text-caption, var(--text-label-md)); color: var(--text-tertiary); margin-left: 4px; }
-.sel__msg--err { color: var(--danger); }
+.sel__msg {
+  font: var(--text-caption, var(--text-label-md));
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+.sel__msg--err {
+  color: var(--danger);
+}
 
 /* Option list inside Sheet */
 .sel__opt-list {
@@ -181,10 +222,19 @@ function pick(v: T) {
   -webkit-tap-highlight-color: transparent;
   border-bottom: 0.5px solid var(--separator);
 }
-.sel__opt:active { background: var(--brand-tint); }
-.sel__opt:last-child { border-bottom: none; }
-.sel__opt--selected .sel__opt-label { color: var(--brand); font-weight: 600; }
-.sel__opt-check { color: var(--brand); }
+.sel__opt:active {
+  background: var(--brand-tint);
+}
+.sel__opt:last-child {
+  border-bottom: none;
+}
+.sel__opt--selected .sel__opt-label {
+  color: var(--brand);
+  font-weight: 600;
+}
+.sel__opt-check {
+  color: var(--brand);
+}
 
 .sel__done {
   width: 100%;

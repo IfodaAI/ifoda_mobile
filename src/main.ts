@@ -50,7 +50,7 @@ if (typeof sentryDsn === 'string' && sentryDsn.trim().length > 0) {
             // Inline redaction of query tokens in navigation/http breadcrumbs
             data[k] = v.replace(
               /([?&](?:token|access_token|refresh_token|ticket|code|otp)=)[^&\s"']+/gi,
-              '$1[REDACTED]'
+              '$1[REDACTED]',
             )
           }
         }

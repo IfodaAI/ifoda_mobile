@@ -41,7 +41,9 @@ export const useProductsStore = defineStore('products', () => {
   const subcategoriesByCategory = ref<Record<string, CacheEntry<ProductSubcategory[]>>>({})
 
   // key: queryKey -> { pages: Record<page, PaginatedResponse<Product>>, mergedIds: string[] }
-  const productsPages = ref<Record<string, CacheEntry<Record<number, PaginatedResponse<Product>>>>>({})
+  const productsPages = ref<Record<string, CacheEntry<Record<number, PaginatedResponse<Product>>>>>(
+    {},
+  )
 
   // key: productId -> Product detail
   const productById = ref<Record<string, CacheEntry<Product>>>({})
@@ -113,7 +115,7 @@ export const useProductsStore = defineStore('products', () => {
       product_skus?: boolean
       product_images?: boolean
     },
-    options?: { force?: boolean }
+    options?: { force?: boolean },
   ) {
     const force = Boolean(options?.force)
     const queryKey = buildProductsQuery(params)
@@ -170,9 +172,65 @@ export const useProductsStore = defineStore('products', () => {
     return merged
   }
 
+  /**
+   * Batch-hydrate product details by ID list. Used by chat message history
+   * (PRODUCT-type messages arrive with only product UUIDs — we need full
+   * data to render cards). Skips IDs already in cache unless `force` is set.
+   * Fetches in chunks via the products list endpoint with `ids` filter.
+   */
+  async function fetchProductsByIds(
+    ids: string[],
+    options?: { force?: boolean; product_skus?: boolean; product_images?: boolean },
+  ) {
+    if (!Array.isArray(ids) || ids.length === 0) return
+    const force = Boolean(options?.force)
+    const wantSkus = Boolean(options?.product_skus)
+    const wantImages = Boolean(options?.product_images)
+
+    // Find which IDs need fetching
+    const need: string[] = []
+    const seen = new Set<string>()
+    for (const id of ids) {
+      if (!id || typeof id !== 'string' || seen.has(id)) continue
+      seen.add(id)
+      const entry = productById.value[id]
+      if (force || !isFresh(entry, TTL_PRODUCT_DETAIL)) need.push(id)
+    }
+    if (need.length === 0) return
+
+    const chunkSize = 50
+    for (let i = 0; i < need.length; i += chunkSize) {
+      const chunk = need.slice(i, i + chunkSize)
+      try {
+        const pageData = await productsApi.getProducts({
+          ids: chunk,
+          page: 1,
+          page_size: chunkSize,
+          product_skus: wantSkus,
+          product_images: wantImages,
+        })
+        const t = now()
+        const updates: Record<string, CacheEntry<Product>> = {}
+        for (const p of pageData.results) {
+          if (p?.id) updates[p.id] = { at: t, data: p }
+        }
+        if (Object.keys(updates).length) {
+          productById.value = { ...productById.value, ...updates }
+        }
+      } catch {
+        // best-effort: a failed chunk shouldn't block chat rendering
+      }
+    }
+  }
+
+  function getCachedProduct(id: string): Product | null {
+    const entry = productById.value[id]
+    return entry?.data ?? null
+  }
+
   async function fetchProductDetail(
     id: string,
-    options?: { force?: boolean; product_skus?: boolean; product_images?: boolean }
+    options?: { force?: boolean; product_skus?: boolean; product_images?: boolean },
   ) {
     const force = Boolean(options?.force)
     const existing = productById.value[id]
@@ -208,8 +266,9 @@ export const useProductsStore = defineStore('products', () => {
     fetchProductsPage,
     mergeProductsPages,
     fetchProductDetail,
+    fetchProductsByIds,
+    getCachedProduct,
     buildProductsQuery,
     reset,
   }
 })
-

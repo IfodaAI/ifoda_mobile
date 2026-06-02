@@ -21,7 +21,8 @@ const SENSITIVE_QUERY_PARAMS = new Set([
   'email',
 ])
 
-const SENSITIVE_BODY_KEYS = /^(authorization|token|access_token|refresh_token|password|pwd|otp|pin|phone(_number)?|email)$/i
+const SENSITIVE_BODY_KEYS =
+  /^(authorization|token|access_token|refresh_token|password|pwd|otp|pin|phone(_number)?|email)$/i
 
 const REDACTED = '[REDACTED]'
 
@@ -93,10 +94,7 @@ function redactDeep(value: unknown, depth = 0): unknown {
  * Also drops Axios error responses' `request.url` inside hint.originalException
  * when it embeds a sensitive query.
  */
-export function sentryBeforeSend(
-  event: ErrorEvent,
-  _hint: EventHint
-): ErrorEvent | null {
+export function sentryBeforeSend(event: ErrorEvent, _hint: EventHint): ErrorEvent | null {
   try {
     if (event.request) {
       const req = event.request as Record<string, unknown>
@@ -134,7 +132,7 @@ export function sentryBeforeSend(
     if (typeof event.message === 'string') {
       event.message = event.message.replace(
         /([?&](?:token|access_token|refresh_token|ticket|code|otp)=)[^&\s"']+/gi,
-        `$1${REDACTED}`
+        `$1${REDACTED}`,
       )
     }
 

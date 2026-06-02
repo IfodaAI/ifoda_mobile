@@ -41,7 +41,13 @@
     </svg>
     <!-- Tuman -->
     <svg v-else-if="kind === 'fog'" viewBox="0 0 24 24" class="svg">
-      <path d="M4 14h16M4 17h12M6 11h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path
+        d="M4 14h16M4 17h12M6 11h12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      />
     </svg>
     <!-- Yomg'ir -->
     <svg v-else-if="kind === 'rain'" viewBox="0 0 24 24" class="svg">
@@ -52,7 +58,13 @@
         stroke-width="1.6"
         stroke-linejoin="round"
       />
-      <path d="M10 20l-1 2M14 20l-1 2M12 19l-1 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <path
+        d="M10 20l-1 2M14 20l-1 2M12 19l-1 2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
     </svg>
     <!-- Qor -->
     <svg v-else-if="kind === 'snow'" viewBox="0 0 24 24" class="svg">
@@ -63,7 +75,13 @@
         stroke-width="1.6"
         stroke-linejoin="round"
       />
-      <path d="M12 18v2M10.5 19h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      <path
+        d="M12 18v2M10.5 19h3"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+      />
     </svg>
     <!-- Momaqaldiroq -->
     <svg v-else-if="kind === 'thunder'" viewBox="0 0 24 24" class="svg">
@@ -74,7 +92,13 @@
         stroke-width="1.6"
         stroke-linejoin="round"
       />
-      <path d="M13 15l-2 4h3l-1 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      <path
+        d="M13 15l-2 4h3l-1 3"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
     </svg>
     <svg v-else viewBox="0 0 24 24" class="svg">
       <path

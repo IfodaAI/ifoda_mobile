@@ -26,12 +26,7 @@
         role="search"
         @click="!searchOpen && openSearch()"
       >
-        <Search
-          :size="20"
-          :stroke-width="2"
-          class="ps-head__search-icon"
-          aria-hidden="true"
-        />
+        <Search :size="20" :stroke-width="2" class="ps-head__search-icon" aria-hidden="true" />
         <input
           ref="searchInputRef"
           v-model="q"
@@ -97,11 +92,7 @@
           </button>
         </div>
 
-        <button
-          type="button"
-          class="ps-tip__more"
-          @click="askAiAboutTip"
-        >
+        <button type="button" class="ps-tip__more" @click="askAiAboutTip">
           <span>AI dan batafsil so'rash</span>
           <ChevronRight :size="14" :stroke-width="2.2" />
         </button>
@@ -112,12 +103,7 @@
     <section class="ps-grid-wrap">
       <!-- Skeleton loading -->
       <div v-if="isLoading && filtered.length === 0" class="ps-grid">
-        <div
-          v-for="n in 6"
-          :key="`sk-${n}`"
-          class="ps-card ps-card--skeleton"
-          aria-hidden="true"
-        >
+        <div v-for="n in 6" :key="`sk-${n}`" class="ps-card ps-card--skeleton" aria-hidden="true">
           <div class="ps-card__media ps-skel"></div>
           <div class="ps-card__body">
             <div class="ps-skel ps-skel--line"></div>
@@ -163,11 +149,7 @@
               />
             </template>
             <span v-else class="ps-card__placeholder">{{ badgeFor(p) }}</span>
-            <span
-              v-if="isInBasket(p.id)"
-              class="ps-card__basket"
-              aria-label="Savatda mavjud"
-            >
+            <span v-if="isInBasket(p.id)" class="ps-card__basket" aria-label="Savatda mavjud">
               <ShoppingCart :size="12" :stroke-width="2.4" />
               <span>Savatda</span>
             </span>
@@ -206,12 +188,7 @@
       ></div>
 
       <!-- End marker -->
-      <p
-        v-else-if="filtered.length > 0 && !isLoading"
-        class="ps-more__end"
-      >
-        — Hammasi shu —
-      </p>
+      <p v-else-if="filtered.length > 0 && !isLoading" class="ps-more__end">— Hammasi shu —</p>
     </section>
 
     <!-- Scroll-to-top FAB -->
@@ -228,11 +205,7 @@
     </Transition>
   </div>
 
-  <Sheet
-    v-model="showFilterSheet"
-    title="Filtr"
-    :subtitle="filterSubtitle"
-  >
+  <Sheet v-model="showFilterSheet" title="Filtr" :subtitle="filterSubtitle">
     <div class="ps-filter">
       <!-- Kategoriya -->
       <section class="ps-filter__section">
@@ -252,15 +225,10 @@
       </section>
 
       <!-- Subkategoriya — kategoriya tanlangan bo'lsa -->
-      <section
-        v-if="draftCategoryId !== 'all'"
-        class="ps-filter__section"
-      >
+      <section v-if="draftCategoryId !== 'all'" class="ps-filter__section">
         <h3 class="ps-filter__heading">Subkategoriya</h3>
 
-        <div v-if="isLoadingDraftSubs" class="ps-filter__loading">
-          Yuklanmoqda…
-        </div>
+        <div v-if="isLoadingDraftSubs" class="ps-filter__loading">Yuklanmoqda…</div>
 
         <div v-else-if="draftSubcategoryChips.length > 1" class="ps-filter__chips">
           <button
@@ -275,9 +243,7 @@
           </button>
         </div>
 
-        <p v-else class="ps-filter__hint">
-          Bu kategoriyada subkategoriyalar yo'q.
-        </p>
+        <p v-else class="ps-filter__hint">Bu kategoriyada subkategoriyalar yo'q.</p>
       </section>
     </div>
 
@@ -292,164 +258,12 @@
         >
           Tozalash
         </button>
-        <button
-          type="button"
-          class="ps-filter__btn ps-filter__btn--primary"
-          @click="onApplyFilter"
-        >
+        <button type="button" class="ps-filter__btn ps-filter__btn--primary" @click="onApplyFilter">
           Qo'llash
         </button>
       </div>
     </template>
   </Sheet>
-
-  <template v-if="false">
-  <div class="wrap">
-    <div class="sticky">
-      <div class="header">
-        <div class="weatherPill">
-          <WeatherIcon :wmo-code="weatherWmo" class="weatherPillIcon" />
-          <span class="weatherPillTemp">{{ weatherTemp }}</span>
-          <span class="weatherPillDivider"></span>
-          <span class="weatherPillCity">{{ weatherCity }}</span>
-        </div>
-        <BasketTopButton />
-      </div>
-
-      <div class="toolbar">
-        <div class="search">
-          <svg class="sIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M16.2 16.2 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <input v-model="q" class="sInput" type="text" placeholder="Qidirish..." />
-        </div>
-        <button class="filter" type="button" @click="reload(true)" aria-label="Yangilash">
-          <svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <button class="filter calcTrigger" type="button" @click="showDosage = true" aria-label="Doza kalkulyatori">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="rIcon" aria-hidden="true">
-            <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Daily AI tip -->
-      <div v-if="tip && !tipDismissed" class="tip">
-        <div class="tipTop">
-          <svg class="tipIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path v-if="tip.icon === 'sun'" d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M3 12h1M20 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>
-            <path v-else-if="tip.icon === 'rain'" d="M7 15a4 4 0 0 1 .6-7.96A6 6 0 0 1 19 9.5 3.5 3.5 0 0 1 18.5 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/>
-            <path v-else-if="tip.icon === 'wind'" d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>
-            <path v-else d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M3 12h1M20 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>
-          </svg>
-          <p class="tipText">{{ tip.tip }}</p>
-          <button class="tipClose" type="button" @click="tipDismissed = true" aria-label="Yopish">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="12" height="12"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <button class="tipMore" type="button" @click="askAiAboutTip">
-          AI dan batafsil so'rash
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-
-      <div class="chips" aria-label="Kategoriyalar">
-        <button
-          v-for="c in categoryChips"
-          :key="c.id"
-          class="chip"
-          :class="{ active: selectedCategoryId === c.id }"
-          type="button"
-          @click="selectCategory(c.id)"
-        >
-          {{ c.title }}
-        </button>
-      </div>
-
-      <div v-if="selectedCategoryId !== 'all'" class="chips subcats" aria-label="Subkategoriyalar">
-        <button
-          v-for="sc in subcategoryChips"
-          :key="sc.id"
-          class="chip"
-          :class="{ active: selectedSubcategoryId === sc.id }"
-          type="button"
-          @click="selectSubcategory(sc.id)"
-        >
-          {{ sc.title }}
-        </button>
-      </div>
-    </div>
-
-    <div ref="listEl" class="list">
-      <div v-if="isLoading" class="empty">
-        <div class="emptyCard">
-          <p class="emptyTitle">Yuklanmoqda...</p>
-          <p class="emptySub">Mahsulotlar ro‘yxati olinmoqda.</p>
-        </div>
-      </div>
-
-      <div v-else-if="filtered.length === 0" class="empty">
-        <div class="emptyCard">
-          <p class="emptyTitle">Hech narsa topilmadi</p>
-          <p class="emptySub">Qidiruvni o‘zgartirib ko‘ring yoki boshqa kategoriyani tanlang.</p>
-        </div>
-      </div>
-
-      <div v-else class="grid">
-        <button
-          v-for="p in filtered"
-          :key="p.id"
-          class="card"
-          type="button"
-          @click="openProduct(p.id)"
-        >
-          <div class="img" aria-hidden="true">
-            <img
-              v-if="p.image_thumbnail"
-              class="thumb"
-              :src="p.image_thumbnail"
-              :alt="p.name"
-              loading="lazy"
-              decoding="async"
-            />
-            <span v-else class="imgText">{{ badgeFor(p) }}</span>
-          </div>
-          <div class="body">
-            <p class="name">{{ p.name }}</p>
-            <p class="desc">{{ previewFor(p) }}</p>
-            <div class="row">
-              <span class="price">{{ formatPrice(priceFor(p)) }}</span>
-              <span v-if="p.product_skus?.length" class="tag">{{ p.product_skus.length }} SKU</span>
-            </div>
-          </div>
-        </button>
-      </div>
-
-      <div v-if="!isLoading && filtered.length > 0" class="moreWrap">
-        <div ref="moreSentinel" class="sentinel" aria-hidden="true"></div>
-
-        <button
-          v-if="hasMore"
-          class="moreBtn"
-          type="button"
-          :disabled="isLoadingMore"
-          @click="fetchMore"
-        >
-          <span v-if="!isLoadingMore">Yana yuklash</span>
-          <span v-else>Yuklanmoqda...</span>
-        </button>
-
-        <p v-else class="moreEnd">Hammasi shu.</p>
-      </div>
-    </div>
-  </div>
-
-  <DosageCalculator v-model="showDosage" />
-  </template>
 </template>
 
 <script setup lang="ts">
@@ -464,7 +278,19 @@ import { isGloballyHandled } from '../utils/errors'
 import WeatherIcon from '../components/WeatherIcon.vue'
 import BasketTopButton from '../components/BasketTopButton.vue'
 import DosageCalculator from '../components/DosageCalculator.vue'
-import { Search, X, SlidersHorizontal, Check, Sun, CloudRain, Wind, Sparkles, ChevronRight, ArrowUp, ShoppingCart } from '@lucide/vue'
+import {
+  Search,
+  X,
+  SlidersHorizontal,
+  Check,
+  Sun,
+  CloudRain,
+  Wind,
+  Sparkles,
+  ChevronRight,
+  ArrowUp,
+  ShoppingCart,
+} from '@lucide/vue'
 import type { Component } from 'vue'
 import { Sheet } from '../components/ui/Sheet'
 import { getDailyTip, type DailyTipResponse } from '../api/aiFeatures'
@@ -525,10 +351,13 @@ function onImgLoad(id: string) {
 // ===== AI Tip icon mapping =====
 const tipIconComponent = computed<Component>(() => {
   switch (tip.value?.icon) {
-    case 'rain': return CloudRain
-    case 'wind': return Wind
+    case 'rain':
+      return CloudRain
+    case 'wind':
+      return Wind
     case 'sun':
-    default: return Sun
+    default:
+      return Sun
   }
 })
 
@@ -539,7 +368,12 @@ const draftSubcategories = ref<ProductSubcategory[]>([])
 const isLoadingDraftSubs = ref(false)
 
 const draftSubcategoryChips = computed(() => [
-  { id: 'all', title: 'Barchasi', slug: 'all', category: draftCategoryId.value } as ProductSubcategory,
+  {
+    id: 'all',
+    title: 'Barchasi',
+    slug: 'all',
+    category: draftCategoryId.value,
+  } as ProductSubcategory,
   ...draftSubcategories.value,
 ])
 
@@ -551,9 +385,7 @@ const filterCount = computed(() => {
 })
 
 const filterSubtitle = computed(() =>
-  filterCount.value === 0
-    ? 'Filtr qo\'llanmagan'
-    : `${filterCount.value} ta filtr qo'llangan`,
+  filterCount.value === 0 ? "Filtr qo'llanmagan" : `${filterCount.value} ta filtr qo'llangan`,
 )
 
 async function loadDraftSubcategories(catId: string) {
@@ -611,7 +443,9 @@ const chatStore = useChatStore()
 
 function askAiAboutTip() {
   if (!tip.value) return
-  chatStore.setAutoSend(`Bugungi maslahat: "${tip.value.tip}" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?`)
+  chatStore.setAutoSend(
+    `Bugungi maslahat: "${tip.value.tip}" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?`,
+  )
   router.push('/chat')
 }
 
@@ -660,7 +494,12 @@ const categoryChips = computed(() => {
 
 const subcategoryChips = computed(() => {
   return [
-    { id: 'all', title: 'Barchasi', slug: 'all', category: selectedCategoryId.value } as ProductSubcategory,
+    {
+      id: 'all',
+      title: 'Barchasi',
+      slug: 'all',
+      category: selectedCategoryId.value,
+    } as ProductSubcategory,
     ...subcategories.value,
   ]
 })
@@ -682,7 +521,7 @@ function selectSubcategory(id: string) {
 
 function formatPrice(v: number) {
   try {
-    return new Intl.NumberFormat('uz-UZ').format(v) + " so‘m"
+    return new Intl.NumberFormat('uz-UZ').format(v) + ' so‘m'
   } catch {
     return `${v} so‘m`
   }
@@ -767,7 +606,8 @@ async function reload(force: boolean = false) {
     const { queryKey, page } = await productsStore.fetchProductsPage(
       {
         categoryId: selectedCategoryId.value !== 'all' ? selectedCategoryId.value : undefined,
-        subcategoryId: selectedSubcategoryId.value !== 'all' ? selectedSubcategoryId.value : undefined,
+        subcategoryId:
+          selectedSubcategoryId.value !== 'all' ? selectedSubcategoryId.value : undefined,
         ids: idsFilter.value.length ? idsFilter.value : undefined,
         name: q.value.trim() || undefined,
         product_skus: true,
@@ -775,7 +615,7 @@ async function reload(force: boolean = false) {
         page: 1,
         page_size: 30,
       },
-      { force }
+      { force },
     )
     items.value = productsStore.mergeProductsPages(queryKey)
     currentPage.value = 1
@@ -798,7 +638,8 @@ async function fetchMore() {
     const { queryKey, page } = await productsStore.fetchProductsPage(
       {
         categoryId: selectedCategoryId.value !== 'all' ? selectedCategoryId.value : undefined,
-        subcategoryId: selectedSubcategoryId.value !== 'all' ? selectedSubcategoryId.value : undefined,
+        subcategoryId:
+          selectedSubcategoryId.value !== 'all' ? selectedSubcategoryId.value : undefined,
         ids: idsFilter.value.length ? idsFilter.value : undefined,
         name: q.value.trim() || undefined,
         product_skus: true,
@@ -806,7 +647,7 @@ async function fetchMore() {
         page: nextPage,
         page_size: 30,
       },
-      { force: false }
+      { force: false },
     )
     items.value = productsStore.mergeProductsPages(queryKey)
     currentPage.value = nextPage
@@ -838,7 +679,12 @@ async function fetchTip() {
 onMounted(async () => {
   // If route has ?ids=<id1,id2>, show only those products (recommendations)
   const idsStr = typeof route.query.ids === 'string' ? route.query.ids : ''
-  idsFilter.value = idsStr ? idsStr.split(',').map((s) => s.trim()).filter(Boolean) : []
+  idsFilter.value = idsStr
+    ? idsStr
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : []
   try {
     await loadCategories()
   } catch {
@@ -860,7 +706,7 @@ onMounted(async () => {
       root: null,
       rootMargin: '400px 0px',
       threshold: 0.01,
-    }
+    },
   )
   if (moreSentinel.value) io.observe(moreSentinel.value)
 })
@@ -876,9 +722,14 @@ watch(
   () => route.query.ids,
   (v) => {
     const s = typeof v === 'string' ? v : ''
-    idsFilter.value = s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []
+    idsFilter.value = s
+      ? s
+          .split(',')
+          .map((x) => x.trim())
+          .filter(Boolean)
+      : []
     reload(false)
-  }
+  },
 )
 
 watch(q, () => {
@@ -936,10 +787,7 @@ onUnmounted(() => {
   grid-template-columns: 1fr 40px 40px;
   align-items: center;
   gap: 8px;
-  padding:
-    calc(var(--safe-top, 0px) + 10px)
-    14px
-    12px;
+  padding: calc(var(--safe-top, 0px) + 10px) 14px 12px;
   background: var(--surface);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -1240,7 +1088,9 @@ onUnmounted(() => {
   color: var(--text-tertiary);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 180ms var(--ease-apple, ease), transform 120ms ease;
+  transition:
+    background-color 180ms var(--ease-apple, ease),
+    transform 120ms ease;
 }
 .ps-tip__close:active {
   transform: scale(0.92);
@@ -1424,7 +1274,12 @@ onUnmounted(() => {
   height: 48px;
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--brand) 55%, var(--brand-hover) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--brand-soft) 0%,
+    var(--brand) 55%,
+    var(--brand-hover) 100%
+  );
   color: var(--text-on-brand);
   border: none;
   border-radius: 50%;
@@ -1529,12 +1384,18 @@ onUnmounted(() => {
 }
 
 @keyframes ps-shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ps-skel { animation: none; }
+  .ps-skel {
+    animation: none;
+  }
 }
 
 /* Empty */
@@ -1910,7 +1771,10 @@ onUnmounted(() => {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .chip.active {
@@ -1971,8 +1835,7 @@ onUnmounted(() => {
   border-radius: 16px;
   background:
     radial-gradient(120px 80px at 20% 20%, rgba(47, 115, 80, 0.22), transparent 55%),
-    radial-gradient(120px 80px at 80% 60%, rgba(47, 115, 80, 0.12), transparent 55%),
-    #fff;
+    radial-gradient(120px 80px at 80% 60%, rgba(47, 115, 80, 0.12), transparent 55%), #fff;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -1991,7 +1854,7 @@ onUnmounted(() => {
   color: var(--color-primary-600);
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(47, 115, 80, 0.10);
+  background: rgba(47, 115, 80, 0.1);
   border: 1px solid rgba(47, 115, 80, 0.18);
 }
 
@@ -2114,4 +1977,3 @@ onUnmounted(() => {
   color: var(--color-muted);
 }
 </style>
-

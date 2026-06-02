@@ -75,11 +75,17 @@ const style = computed(() => {
 }
 
 @keyframes skel-shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skel { animation: none; }
+  .skel {
+    animation: none;
+  }
 }
 </style>

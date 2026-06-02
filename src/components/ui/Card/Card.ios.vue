@@ -1,12 +1,7 @@
 <template>
   <component
     :is="tag"
-    :class="[
-      'card',
-      `card--${variant}`,
-      `card--pad-${padding}`,
-      { 'card--clickable': clickable },
-    ]"
+    :class="['card', `card--${variant}`, `card--pad-${padding}`, { 'card--clickable': clickable }]"
     :href="href"
     :type="tag === 'button' ? 'button' : undefined"
     @click="onClick"
@@ -73,7 +68,7 @@ function onClick(e: MouseEvent) {
   overflow: hidden;
   isolation: isolate;
   transition:
-    transform 220ms var(--ease-apple, cubic-bezier(0.32,0.72,0,1)),
+    transform 220ms var(--ease-apple, cubic-bezier(0.32, 0.72, 0, 1)),
     box-shadow 220ms var(--ease-apple),
     background-color 220ms var(--ease-apple);
   -webkit-tap-highlight-color: transparent;
@@ -110,10 +105,18 @@ function onClick(e: MouseEvent) {
 }
 
 /* ---------- Padding ---------- */
-.card--pad-none { padding: 0; }
-.card--pad-sm { padding: 12px 14px; }
-.card--pad-md { padding: 16px; }
-.card--pad-lg { padding: 20px; }
+.card--pad-none {
+  padding: 0;
+}
+.card--pad-sm {
+  padding: 12px 14px;
+}
+.card--pad-md {
+  padding: 16px;
+}
+.card--pad-lg {
+  padding: 20px;
+}
 
 /* ---------- Sub-slots ---------- */
 .card__media {
@@ -122,10 +125,19 @@ function onClick(e: MouseEvent) {
   display: block;
   overflow: hidden;
 }
-.card--pad-none .card__media { margin: 0; margin-bottom: 0; }
-.card--pad-sm .card__media { margin: -12px -14px 12px; }
-.card--pad-md .card__media { margin: -16px -16px 14px; }
-.card--pad-lg .card__media { margin: -20px -20px 16px; }
+.card--pad-none .card__media {
+  margin: 0;
+  margin-bottom: 0;
+}
+.card--pad-sm .card__media {
+  margin: -12px -14px 12px;
+}
+.card--pad-md .card__media {
+  margin: -16px -16px 14px;
+}
+.card--pad-lg .card__media {
+  margin: -20px -20px 16px;
+}
 
 .card__media :deep(img),
 .card__media :deep(picture > img) {
@@ -173,7 +185,11 @@ function onClick(e: MouseEvent) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-  .card--clickable:active { transform: none; }
+  .card {
+    transition: none;
+  }
+  .card--clickable:active {
+    transform: none;
+  }
 }
 </style>

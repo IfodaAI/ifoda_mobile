@@ -29,9 +29,22 @@
       </slot>
     </div>
 
-    <span v-if="chevron && isClickable && !$slots.trailing && !trailingText" class="li__chevron" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"/>
+    <span
+      v-if="chevron && isClickable && !$slots.trailing && !trailingText"
+      class="li__chevron"
+      aria-hidden="true"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="9 18 15 12 9 6" />
       </svg>
     </span>
   </component>
@@ -111,8 +124,12 @@ function onPointerDown(e: PointerEvent) {
   -webkit-tap-highlight-color: transparent;
   transition: background-color 180ms var(--ease-emphasized);
 }
-.li--clickable { cursor: pointer; }
-.li--clickable:hover { background: var(--surface-container-low); }
+.li--clickable {
+  cursor: pointer;
+}
+.li--clickable:hover {
+  background: var(--surface-container-low);
+}
 
 .li:not(.li--no-border):not(.li--card)::after {
   content: '';
@@ -185,7 +202,9 @@ function onPointerDown(e: PointerEvent) {
   min-height: 64px;
   padding: 12px 16px;
 }
-.li--card::after { content: none; }
+.li--card::after {
+  content: none;
+}
 
 /* M3 ripple */
 :deep(.li__ripple) {
@@ -198,15 +217,28 @@ function onPointerDown(e: PointerEvent) {
   pointer-events: none;
   z-index: 0;
 }
-.li > * { position: relative; z-index: 1; }
+.li > * {
+  position: relative;
+  z-index: 1;
+}
 
 @keyframes li-md-ripple {
-  0% { transform: scale(0); opacity: 0.14; }
-  100% { transform: scale(1); opacity: 0; }
+  0% {
+    transform: scale(0);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .li { transition: none; }
-  :deep(.li__ripple) { display: none; }
+  .li {
+    transition: none;
+  }
+  :deep(.li__ripple) {
+    display: none;
+  }
 }
 </style>

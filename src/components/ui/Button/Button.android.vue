@@ -108,11 +108,22 @@ function addRipple(e: PointerEvent) {
   line-height: 24px;
   font-weight: 500;
 }
-.btn--icon-only.btn--sm { width: 40px; padding: 0; }
-.btn--icon-only.btn--md { width: 48px; padding: 0; }
-.btn--icon-only.btn--lg { width: 56px; padding: 0; }
+.btn--icon-only.btn--sm {
+  width: 40px;
+  padding: 0;
+}
+.btn--icon-only.btn--md {
+  width: 48px;
+  padding: 0;
+}
+.btn--icon-only.btn--lg {
+  width: 56px;
+  padding: 0;
+}
 
-.btn--block { width: 100%; }
+.btn--block {
+  width: 100%;
+}
 
 .btn:active:not(:disabled) {
   transform: scale(0.97);
@@ -125,7 +136,12 @@ function addRipple(e: PointerEvent) {
 
 /* ---------- Filled (M3 primary) with vital gradient ---------- */
 .btn--primary {
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--brand) 55%, var(--brand-hover) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--brand-soft) 0%,
+    var(--brand) 55%,
+    var(--brand-hover) 100%
+  );
   color: var(--text-on-brand);
   box-shadow:
     0 4px 14px -4px var(--brand-tint-strong),
@@ -169,7 +185,7 @@ function addRipple(e: PointerEvent) {
 /* ---------- Danger (M3 error semantic) ---------- */
 .btn--danger {
   background: var(--danger);
-  color: #FFFFFF;
+  color: #ffffff;
   box-shadow: var(--elev-1);
 }
 
@@ -180,8 +196,12 @@ function addRipple(e: PointerEvent) {
   gap: var(--space-2);
   z-index: 1;
 }
-.btn__content--hidden { visibility: hidden; }
-.btn__label { white-space: nowrap; }
+.btn__content--hidden {
+  visibility: hidden;
+}
+.btn__label {
+  white-space: nowrap;
+}
 
 .btn__spinner {
   position: absolute;
@@ -206,19 +226,37 @@ function addRipple(e: PointerEvent) {
 }
 
 @keyframes btn-md-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes btn-md-ripple {
-  0% { transform: scale(0); opacity: 0.20; }
-  60% { opacity: 0.16; }
-  100% { transform: scale(1); opacity: 0; }
+  0% {
+    transform: scale(0);
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
-  .btn:active:not(:disabled) { transform: none; }
-  :deep(.btn__ripple) { display: none; }
-  .btn__spinner { animation-duration: 1.5s; }
+  .btn {
+    transition: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+  :deep(.btn__ripple) {
+    display: none;
+  }
+  .btn__spinner {
+    animation-duration: 1.5s;
+  }
 }
 </style>

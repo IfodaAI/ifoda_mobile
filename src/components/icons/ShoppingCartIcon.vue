@@ -27,7 +27,7 @@ withDefaults(
     /** px */
     size?: number
   }>(),
-  { size: 22 }
+  { size: 22 },
 )
 </script>
 

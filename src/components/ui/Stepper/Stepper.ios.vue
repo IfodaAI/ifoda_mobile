@@ -7,8 +7,16 @@
       :aria-label="`-${step}`"
       @click="dec"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-        <line x1="5" y1="12" x2="19" y2="12"/>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+      >
+        <line x1="5" y1="12" x2="19" y2="12" />
       </svg>
     </button>
     <span class="step__val" aria-live="polite">{{ formatted }}</span>
@@ -19,8 +27,17 @@
       :aria-label="`+${step}`"
       @click="inc"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+      >
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
       </svg>
     </button>
   </div>
@@ -74,12 +91,15 @@ function dec() {
 .step {
   display: inline-flex;
   align-items: stretch;
-  background: var(--surface-container-high, rgba(120,120,128,0.16));
+  background: var(--surface-container-high, rgba(120, 120, 128, 0.16));
   border-radius: var(--radius-pill);
   padding: 2px;
   gap: 2px;
 }
-.step--disabled { opacity: 0.4; pointer-events: none; }
+.step--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
 
 .step__btn {
   width: 36px;
@@ -92,10 +112,18 @@ function dec() {
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 150ms var(--ease-apple), transform 100ms var(--ease-apple);
+  transition:
+    opacity 150ms var(--ease-apple),
+    transform 100ms var(--ease-apple);
 }
-.step__btn:active:not(:disabled) { opacity: 0.7; transform: scale(0.93); }
-.step__btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.step__btn:active:not(:disabled) {
+  opacity: 0.7;
+  transform: scale(0.93);
+}
+.step__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
 
 .step__val {
   min-width: 48px;

@@ -26,7 +26,7 @@ describe('Auth Store', () => {
     expect(auth.refreshToken).toBe('refresh_token_456')
   })
 
-  it('logout - token va userlarni o\'chirish', async () => {
+  it("logout - token va userlarni o'chirish", async () => {
     const auth = useAuthStore()
 
     // Avval token set qilsh

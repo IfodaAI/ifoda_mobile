@@ -43,8 +43,12 @@ withDefaults(
   padding: 32px 24px;
   color: var(--text);
 }
-.es--sm { padding: 20px 16px; }
-.es--lg { padding: 48px 32px; }
+.es--sm {
+  padding: 20px 16px;
+}
+.es--lg {
+  padding: 48px 32px;
+}
 
 .es__icon {
   display: grid;
@@ -56,8 +60,16 @@ withDefaults(
   color: var(--brand);
   background: var(--brand-tint);
 }
-.es--sm .es__icon { width: 48px; height: 48px; margin-bottom: 12px; }
-.es--lg .es__icon { width: 80px; height: 80px; margin-bottom: 20px; }
+.es--sm .es__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+}
+.es--lg .es__icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+}
 
 .es__icon > :deep(svg) {
   width: 50%;
@@ -65,7 +77,7 @@ withDefaults(
 }
 
 .es__icon--neutral {
-  background: var(--surface-container-high, rgba(120,120,128,0.12));
+  background: var(--surface-container-high, rgba(120, 120, 128, 0.12));
   color: var(--text-tertiary);
 }
 .es__icon--danger {

@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import type { Room, Message, AiStatusEvent } from '../api/types'
 import * as chatApi from '../api/chat'
+import { useProductsStore } from './products'
 
 export const useChatStore = defineStore('chat', () => {
   let activeAnswerStreamId: string | null = null
@@ -49,10 +50,13 @@ export const useChatStore = defineStore('chat', () => {
     awaitingProduct = false
     clearAwaitingTimers()
     // Safety: never block forever (network glitches) — release after 2 minutes.
-    awaitingHardTimeout = window.setTimeout(() => {
-      awaitingAi.value = false
-      awaitingHardTimeout = null
-    }, 2 * 60 * 1000)
+    awaitingHardTimeout = window.setTimeout(
+      () => {
+        awaitingAi.value = false
+        awaitingHardTimeout = null
+      },
+      2 * 60 * 1000,
+    )
   }
 
   function finishAwaitingAiSoon() {
@@ -102,7 +106,8 @@ export const useChatStore = defineStore('chat', () => {
   function normalizeMessage(m: Message): Message {
     // Backend may return diseases_info while WS may return diseases objects.
     if (!m.diseases && Array.isArray((m as unknown as { diseases_info?: unknown }).diseases_info)) {
-      const di = (m as unknown as { diseases_info?: Array<{ name: string; description: string }> }).diseases_info
+      const di = (m as unknown as { diseases_info?: Array<{ name: string; description: string }> })
+        .diseases_info
       if (di?.length) return { ...m, diseases: di }
     }
     return m
@@ -171,6 +176,12 @@ export const useChatStore = defineStore('chat', () => {
       rebuildIdIndex()
       currentPage.value = page
       hasMore.value = Boolean(data.next)
+
+      // Hydrate product details for PRODUCT-type messages on this page.
+      // History endpoint only returns product UUIDs — we need full data to
+      // render cards inline. Fire-and-forget; bubbles will react when cache fills.
+      void hydrateProductsFromMessages(normalizedResults)
+
       return data
     } catch (error) {
       console.error('Failed to fetch messages:', error)
@@ -181,6 +192,27 @@ export const useChatStore = defineStore('chat', () => {
       } else {
         isLoadingMore.value = false
       }
+    }
+  }
+
+  async function hydrateProductsFromMessages(rows: Message[]) {
+    const ids = new Set<string>()
+    for (const m of rows) {
+      if (m?.content_type === 'PRODUCT' && Array.isArray(m.products)) {
+        for (const id of m.products) {
+          if (typeof id === 'string' && id) ids.add(id)
+        }
+      }
+    }
+    if (ids.size === 0) return
+    try {
+      const ps = useProductsStore()
+      await ps.fetchProductsByIds(Array.from(ids), {
+        product_skus: true,
+        product_images: false,
+      })
+    } catch {
+      // best-effort hydration — failure shouldn't break chat history
     }
   }
 
@@ -238,7 +270,9 @@ export const useChatStore = defineStore('chat', () => {
       console.error('Failed to send text message:', error)
       awaitingAi.value = false
       clearAwaitingTimers()
-      const idx = idIndex.get(client_id) ?? messages.value.findIndex((m) => m.client_id === client_id || m.id === client_id)
+      const idx =
+        idIndex.get(client_id) ??
+        messages.value.findIndex((m) => m.client_id === client_id || m.id === client_id)
       if (idx >= 0) {
         const prev = messages.value[idx]
         if (prev) {
@@ -252,11 +286,7 @@ export const useChatStore = defineStore('chat', () => {
   /**
    * Rasm xabar yuborish
    */
-  async function sendImageMessage(
-    roomId: string,
-    image: File,
-    onProgress?: (pct: number) => void
-  ) {
+  async function sendImageMessage(roomId: string, image: File, onProgress?: (pct: number) => void) {
     try {
       startAwaitingAi()
       isUploadingImage.value = true
@@ -330,7 +360,10 @@ export const useChatStore = defineStore('chat', () => {
       const isStreamingNow = message.stream !== false
 
       // Prefer stable id from backend if provided
-      const targetId = message.id || activeAnswerStreamId || `stream-${Date.now()}-${Math.random().toString(16).slice(2)}`
+      const targetId =
+        message.id ||
+        activeAnswerStreamId ||
+        `stream-${Date.now()}-${Math.random().toString(16).slice(2)}`
       // O(1) id lookup — previously an O(n) findIndex ran on every streaming
       // chunk, which quickly dominates CPU on long chats.
       const idxById = idIndex.get(targetId) ?? -1
@@ -402,7 +435,11 @@ export const useChatStore = defineStore('chat', () => {
 
     const tail = messages.value.slice(-25)
     const sameContent = (m: Message) => {
-      if (m.sender !== message.sender || m.role !== message.role || m.content_type !== message.content_type) {
+      if (
+        m.sender !== message.sender ||
+        m.role !== message.role ||
+        m.content_type !== message.content_type
+      ) {
         return false
       }
       if (message.content_type === 'PRODUCT') {

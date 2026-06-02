@@ -37,7 +37,11 @@
               aria-label="Yopish"
               @click="close"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.3 13.3a1 1 0 1 1-1.4 1.4L12 13.4l-2.9 2.9a1 1 0 0 1-1.4-1.4l2.9-2.9-2.9-2.9A1 1 0 0 1 9.1 7.7L12 10.6l2.9-2.9a1 1 0 0 1 1.4 1.4L13.4 12l2.9 2.9Z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.3 13.3a1 1 0 1 1-1.4 1.4L12 13.4l-2.9 2.9a1 1 0 0 1-1.4-1.4l2.9-2.9-2.9-2.9A1 1 0 0 1 9.1 7.7L12 10.6l2.9-2.9a1 1 0 0 1 1.4 1.4L13.4 12l2.9 2.9Z"
+                />
+              </svg>
             </button>
           </header>
 
@@ -139,7 +143,11 @@ function onDragEnd(e: PointerEvent) {
   dragging.value = false
   dragY.value = 0
   activePointerId = null
-  try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId) } catch { /* noop */ }
+  try {
+    ;(e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId)
+  } catch {
+    /* noop */
+  }
 }
 
 // Escape to close
@@ -178,7 +186,7 @@ watch(
   position: relative;
   background: var(--bg-elevated);
   border-radius: 22px 22px 0 0;
-  box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.20);
+  box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.2);
   max-height: 92vh;
   padding-bottom: var(--safe-bottom);
   display: flex;
@@ -204,7 +212,9 @@ watch(
   justify-content: center;
   cursor: grab;
 }
-.sheet__handle-area:active { cursor: grabbing; }
+.sheet__handle-area:active {
+  cursor: grabbing;
+}
 
 .sheet__handle {
   width: 36px;
@@ -255,7 +265,9 @@ watch(
   -webkit-tap-highlight-color: transparent;
   transition: opacity 150ms var(--ease-apple);
 }
-.sheet__close:active { opacity: 0.6; }
+.sheet__close:active {
+  opacity: 0.6;
+}
 
 .sheet__body {
   flex: 1;
@@ -295,6 +307,8 @@ watch(
 @media (prefers-reduced-motion: reduce) {
   .sheet-enter-active .sheet,
   .sheet-leave-active .sheet,
-  .sheet { transition: none; }
+  .sheet {
+    transition: none;
+  }
 }
 </style>

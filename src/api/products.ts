@@ -104,7 +104,11 @@ export async function getProducts(params?: {
   if (params?.category) qp.category = params.category
   if (params?.subcategory) (qp as Record<string, unknown>).subcategory = params.subcategory
   if (params?.ids) {
-    const ids = Array.isArray(params.ids) ? params.ids : String(params.ids).split(',').map((s) => s.trim())
+    const ids = Array.isArray(params.ids)
+      ? params.ids
+      : String(params.ids)
+          .split(',')
+          .map((s) => s.trim())
     const cleaned = ids.filter(Boolean).join(',')
     if (cleaned) (qp as Record<string, unknown>).ids = cleaned
   }
@@ -118,7 +122,7 @@ export async function getProducts(params?: {
 
 export async function getProduct(
   id: string,
-  params?: { product_skus?: boolean; product_images?: boolean }
+  params?: { product_skus?: boolean; product_images?: boolean },
 ) {
   const res = await api.get<Product>(`/api/products/${id}/`)
   if (!params?.product_skus && !params?.product_images) return res.data
@@ -138,4 +142,3 @@ export async function getProductSkus(productId: string, page: number = 1, page_s
   })
   return res.data
 }
-
