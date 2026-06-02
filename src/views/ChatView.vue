@@ -177,13 +177,10 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, onUnmounted, nextTick, ref, watch } from 'vue'
-import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { useChatStore } from '../stores/chat'
 import { useUiStore } from '../stores/ui'
-import { useProductsStore } from '../stores/products'
-import { useCartStore } from '../stores/cart'
 import MessageBubble from '../components/MessageBubble.vue'
 import MessageInput from '../components/MessageInput.vue'
 import { useWebSocket, type WsStatus } from '../composables/useWebSocket'
@@ -202,10 +199,7 @@ const RENDER_WINDOW_STEP = 100
 const router = useRouter()
 const auth = useAuthStore()
 const chat = useChatStore()
-const { aiStatus } = storeToRefs(chat)
 const ui = useUiStore()
-const productsStore = useProductsStore()
-const cart = useCartStore()
 const wsStatus = ref<WsStatus>('idle')
 
 const initialDraft = chat.consumeDraftMessage()
@@ -227,9 +221,6 @@ const connectionLabel = computed(() => {
   }
 })
 const initError = ref('')
-const aiStatusMessage = computed(() =>
-  aiStatus.value?.message ? String(aiStatus.value.message) : '',
-)
 
 // Show a left-aligned AI typing bubble when AI is processing AND we don't
 // already have a streaming AI message at the tail (which has its own cursor).
@@ -564,21 +555,6 @@ async function handleSendImage(file: File) {
 
 function goBack() {
   router.push('/products')
-}
-
-async function handleLogout() {
-  const ok = await ui.confirm({
-    title: 'Chiqish',
-    message: 'Chiqishga ishonchisiz?',
-    confirmText: 'Chiqish',
-    cancelText: 'Bekor qilish',
-  })
-  if (!ok) return
-  // auth.logout() runs registered hooks (WS disconnect + chat.reset) centrally.
-  productsStore.reset()
-  await cart.reset()
-  await auth.logout()
-  await router.push('/login')
 }
 </script>
 
