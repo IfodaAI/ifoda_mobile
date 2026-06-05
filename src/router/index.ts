@@ -30,7 +30,13 @@ const routes: RouteRecordRaw[] = [
     path: '/chat',
     component: ChatView,
     name: 'chat',
-    meta: { requiresAuth: true, showNav: false },
+    meta: {
+      requiresAuth: true,
+      showNav: false,
+      // Status bar = chat-header surface, nav bar = MessageInput surface
+      // so the system strips fuse with the in-app chrome.
+      bars: { status: '--surface-container', nav: '--surface-container' },
+    },
   },
   {
     path: '/products',

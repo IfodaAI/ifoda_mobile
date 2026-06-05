@@ -32,7 +32,7 @@
           v-model="q"
           class="ps-head__search-input"
           type="text"
-          placeholder="Mahsulot qidirish..."
+          :placeholder="t('products.search.placeholder')"
           :tabindex="searchOpen ? 0 : -1"
           :aria-hidden="!searchOpen"
           @keyup.escape="closeSearch"
@@ -40,7 +40,7 @@
         <button
           type="button"
           class="ps-head__search-close"
-          aria-label="Yopish"
+          :aria-label="t('products.common.close')"
           :tabindex="searchOpen ? 0 : -1"
           :aria-hidden="!searchOpen"
           @click.stop="closeSearch"
@@ -52,7 +52,7 @@
       <button
         type="button"
         class="ps-head__icon-btn ps-head__filter"
-        aria-label="Filtr"
+        :aria-label="t('products.filter.label')"
         :tabindex="searchOpen ? -1 : 0"
         :aria-hidden="searchOpen"
         @click="showFilterSheet = true"
@@ -67,7 +67,7 @@
         v-if="tip && !tipDismissed"
         class="ps-tip"
         role="region"
-        aria-label="Bugungi AI maslahat"
+        :aria-label="t('products.aiTip.regionLabel')"
       >
         <div class="ps-tip__head">
           <div class="ps-tip__icon" aria-hidden="true">
@@ -77,7 +77,7 @@
           <div class="ps-tip__body">
             <div class="ps-tip__meta">
               <Sparkles :size="12" :stroke-width="2.4" />
-              <span>Bugungi AI maslahat</span>
+              <span>{{ t('products.aiTip.heading') }}</span>
             </div>
             <p class="ps-tip__text">{{ tip.tip }}</p>
           </div>
@@ -85,7 +85,7 @@
           <button
             type="button"
             class="ps-tip__close"
-            aria-label="Yopish"
+            :aria-label="t('products.common.close')"
             @click="tipDismissed = true"
           >
             <X :size="16" :stroke-width="2.2" />
@@ -93,7 +93,7 @@
         </div>
 
         <button type="button" class="ps-tip__more" @click="askAiAboutTip">
-          <span>AI dan batafsil so'rash</span>
+          <span>{{ t('products.aiTip.askMore') }}</span>
           <ChevronRight :size="14" :stroke-width="2.2" />
         </button>
       </article>
@@ -115,8 +115,8 @@
 
       <!-- Empty -->
       <div v-else-if="filtered.length === 0" class="ps-empty">
-        <p class="ps-empty__title">Hech narsa topilmadi</p>
-        <p class="ps-empty__sub">Qidiruvni o'zgartirib ko'ring.</p>
+        <p class="ps-empty__title">{{ t('products.empty.title') }}</p>
+        <p class="ps-empty__sub">{{ t('products.empty.message') }}</p>
       </div>
 
       <!-- Real cards + load-more skeleton qator -->
@@ -149,9 +149,9 @@
               />
             </template>
             <span v-else class="ps-card__placeholder">{{ badgeFor(p) }}</span>
-            <span v-if="isInBasket(p.id)" class="ps-card__basket" aria-label="Savatda mavjud">
+            <span v-if="isInBasket(p.id)" class="ps-card__basket" :aria-label="t('products.card.inBasketLabel')">
               <ShoppingCart :size="12" :stroke-width="2.4" />
-              <span>Savatda</span>
+              <span>{{ t('products.card.inBasket') }}</span>
             </span>
           </div>
 
@@ -188,7 +188,7 @@
       ></div>
 
       <!-- End marker -->
-      <p v-else-if="filtered.length > 0 && !isLoading" class="ps-more__end">— Hammasi shu —</p>
+      <p v-else-if="filtered.length > 0 && !isLoading" class="ps-more__end">{{ t('products.endMarker') }}</p>
     </section>
 
     <!-- Scroll-to-top FAB -->
@@ -197,7 +197,7 @@
         v-show="showScrollTop"
         type="button"
         class="ps-top"
-        aria-label="Yuqoriga qaytish"
+        :aria-label="t('products.scrollTop')"
         @click="scrollToTop"
       >
         <ArrowUp :size="20" :stroke-width="2.2" />
@@ -205,11 +205,11 @@
     </Transition>
   </div>
 
-  <Sheet v-model="showFilterSheet" title="Filtr" :subtitle="filterSubtitle">
+  <Sheet v-model="showFilterSheet" :title="t('products.filter.title')" :subtitle="filterSubtitle">
     <div class="ps-filter">
       <!-- Kategoriya -->
       <section class="ps-filter__section">
-        <h3 class="ps-filter__heading">Kategoriya</h3>
+        <h3 class="ps-filter__heading">{{ t('products.filter.category') }}</h3>
         <div class="ps-filter__chips">
           <button
             v-for="c in categoryChips"
@@ -226,9 +226,9 @@
 
       <!-- Subkategoriya — kategoriya tanlangan bo'lsa -->
       <section v-if="draftCategoryId !== 'all'" class="ps-filter__section">
-        <h3 class="ps-filter__heading">Subkategoriya</h3>
+        <h3 class="ps-filter__heading">{{ t('products.filter.subcategory') }}</h3>
 
-        <div v-if="isLoadingDraftSubs" class="ps-filter__loading">Yuklanmoqda…</div>
+        <div v-if="isLoadingDraftSubs" class="ps-filter__loading">{{ t('products.common.loading') }}</div>
 
         <div v-else-if="draftSubcategoryChips.length > 1" class="ps-filter__chips">
           <button
@@ -243,7 +243,7 @@
           </button>
         </div>
 
-        <p v-else class="ps-filter__hint">Bu kategoriyada subkategoriyalar yo'q.</p>
+        <p v-else class="ps-filter__hint">{{ t('products.filter.noSubcategories') }}</p>
       </section>
     </div>
 
@@ -256,10 +256,10 @@
           :disabled="filterCount === 0 && draftCategoryId === 'all' && draftSubcategoryId === 'all'"
           @click="onClearFilter"
         >
-          Tozalash
+          {{ t('products.filter.clear') }}
         </button>
         <button type="button" class="ps-filter__btn ps-filter__btn--primary" @click="onApplyFilter">
-          Qo'llash
+          {{ t('products.filter.apply') }}
         </button>
       </div>
     </template>
@@ -268,6 +268,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useUiStore } from '../stores/ui'
 import { useAppLocationStore } from '../stores/appLocation'
 import { useRoute, useRouter } from 'vue-router'
@@ -296,6 +297,7 @@ import { Sheet } from '../components/ui/Sheet'
 import { getDailyTip, type DailyTipResponse } from '../api/aiFeatures'
 import { useChatStore } from '../stores/chat'
 
+const { t } = useI18n()
 const ui = useUiStore()
 const appLocation = useAppLocationStore()
 
@@ -370,7 +372,7 @@ const isLoadingDraftSubs = ref(false)
 const draftSubcategoryChips = computed(() => [
   {
     id: 'all',
-    title: 'Barchasi',
+    title: t('products.common.all'),
     slug: 'all',
     category: draftCategoryId.value,
   } as ProductSubcategory,
@@ -385,7 +387,9 @@ const filterCount = computed(() => {
 })
 
 const filterSubtitle = computed(() =>
-  filterCount.value === 0 ? "Filtr qo'llanmagan" : `${filterCount.value} ta filtr qo'llangan`,
+  filterCount.value === 0
+    ? t('products.filter.subtitleNone')
+    : t('products.filter.subtitleApplied', { count: filterCount.value }),
 )
 
 async function loadDraftSubcategories(catId: string) {
@@ -444,7 +448,7 @@ const chatStore = useChatStore()
 function askAiAboutTip() {
   if (!tip.value) return
   chatStore.setAutoSend(
-    `Bugungi maslahat: "${tip.value.tip}" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?`,
+    t('products.aiTip.chatPrompt', { tip: tip.value.tip }),
   )
   router.push('/chat')
 }
@@ -489,14 +493,14 @@ let io: IntersectionObserver | null = null
 let searchTimer: ReturnType<typeof setTimeout> | null = null
 
 const categoryChips = computed(() => {
-  return [{ id: 'all', title: 'Barchasi', slug: 'all' } as ProductCategory, ...categories.value]
+  return [{ id: 'all', title: t('products.common.all'), slug: 'all' } as ProductCategory, ...categories.value]
 })
 
 const subcategoryChips = computed(() => {
   return [
     {
       id: 'all',
-      title: 'Barchasi',
+      title: t('products.common.all'),
       slug: 'all',
       category: selectedCategoryId.value,
     } as ProductSubcategory,
@@ -520,10 +524,11 @@ function selectSubcategory(id: string) {
 }
 
 function formatPrice(v: number) {
+  const unit = t('products.price.unit')
   try {
-    return new Intl.NumberFormat('uz-UZ').format(v) + ' so‘m'
+    return new Intl.NumberFormat('uz-UZ').format(v) + ' ' + unit
   } catch {
-    return `${v} so‘m`
+    return `${v} ${unit}`
   }
 }
 
@@ -622,7 +627,7 @@ async function reload(force: boolean = false) {
     hasMore.value = Boolean(page.next)
   } catch (e) {
     if (!isGloballyHandled(e)) {
-      ui.toast('Mahsulotlarni yuklab bo‘lmadi.', 'error', 3200)
+      ui.toast(t('products.error.loadFailed'), 'error', 3200)
     }
   } finally {
     isLoading.value = false
@@ -654,7 +659,7 @@ async function fetchMore() {
     hasMore.value = Boolean(page.next)
   } catch (e) {
     if (!isGloballyHandled(e)) {
-      ui.toast('Yana yuklab bo‘lmadi. Internetni tekshiring.', 'error', 3200)
+      ui.toast(t('products.error.loadMoreFailed'), 'error', 3200)
     }
   } finally {
     isLoadingMore.value = false

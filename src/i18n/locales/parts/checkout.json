@@ -1,0 +1,72 @@
+{
+  "checkout": {
+    "empty": {
+      "title": "Savatingiz bo'sh",
+      "message": "Buyurtma uchun mahsulot tanlang.",
+      "cta": "Mahsulotlarga o'tish"
+    },
+    "summary": {
+      "count": "{count} ta mahsulot"
+    },
+    "delivery": {
+      "title": "Yetkazib berish",
+      "groupLabel": "Yetkazish turi",
+      "pickup": "Filialdan",
+      "delivery": "Manzilga"
+    },
+    "pickup": {
+      "locationDenied": "Lokatsiya o'chiq (eng yaqin filialni tanlash cheklanishi mumkin).",
+      "retryLocation": "Qayta so'rash",
+      "loading": "Filiallar yuklanmoqda...",
+      "changeBranch": "Boshqa filialni tanlash",
+      "sheetTitle": "Filialni tanlang",
+      "sheetGroupLabel": "Filiallar",
+      "branchLabelWithDistance": "{name} ({distance})"
+    },
+    "address": {
+      "label": "Manzil",
+      "placeholder": "Aniq manzil...",
+      "hint": "Xaritadan joy tanlang — manzil avtomatik to'ldiriladi; kerak bo'lsa qo'lda ham yozishingiz mumkin."
+    },
+    "payment": {
+      "title": "To'lov",
+      "groupLabel": "To'lov usuli",
+      "payme": "Payme",
+      "click": "Click",
+      "hint": "Yetkazib berish uchun to'lov usuli tanlanadi."
+    },
+    "contact": {
+      "title": "Aloqa",
+      "phoneLabel": "Telefon",
+      "phonePlaceholder": "+998 __ ___ __ __"
+    },
+    "submit": {
+      "totalLabel": "Jami · {count} ta",
+      "confirm": "Tasdiqlash",
+      "sending": "Yuborilmoqda..."
+    },
+    "sheet": {
+      "close": "Yopish",
+      "cancel": "Bekor qilish",
+      "select": "Tanlash"
+    },
+    "price": {
+      "format": "{value} so'm"
+    },
+    "distance": {
+      "meters": "{value} m",
+      "km": "{value} km",
+      "approx": "≈ {value}"
+    },
+    "error": {
+      "addressRequired": "Manzilni kiriting.",
+      "branchRequired": "Filialni tanlang.",
+      "branchesNotFound": "Filial topilmadi.",
+      "branchesLoadFailed": "Filiallar yuklanmadi.",
+      "orderFailed": "Buyurtma yaratilmadi."
+    },
+    "success": {
+      "orderCreated": "Buyurtma yaratildi."
+    }
+  }
+}

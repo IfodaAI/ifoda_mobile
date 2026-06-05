@@ -74,16 +74,17 @@ function onClick(item: T, idx: number) {
  * solid surface-container.
  */
 .bn {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  /* Static — sits in the flex column shell, NOT fixed. Android 15+ (SDK 35+)
+     enforces edge-to-edge; setNavigationBarColor is a no-op and the WebView
+     extends under the gesture bar. We reserve safe-bottom inside .bn so the
+     icons sit above the system gesture strip. */
+  position: relative;
+  flex: 0 0 auto;
   display: flex;
   align-items: stretch;
   justify-content: space-around;
   gap: 0;
-  padding: 0;
-  padding-bottom: var(--safe-bottom, 0px);
+  padding: 0 0 var(--safe-bottom, 0px);
   /* Material 3 — neutral tonal surface (token already carries subtle brand tinge) */
   background: var(--surface-container, var(--bg-elevated));
   border-top: 1px solid var(--separator, rgba(0, 0, 0, 0.06));

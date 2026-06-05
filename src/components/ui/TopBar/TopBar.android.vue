@@ -78,10 +78,13 @@ defineEmits<{ back: [] }>()
  * Scroll behavior: changes surface tint when content scrolled under.
  */
 .tb {
-  position: sticky;
-  top: 0;
+  /* Static — body is locked and #app is a flex column, so the bar naturally
+     occupies its own row at the top without fixed/sticky positioning. The
+     native status bar sits ABOVE this row (overlaysWebView: false), so no
+     safe-top padding is needed inside the bar. */
+  position: relative;
   z-index: 50;
-  padding-top: var(--safe-top, 0);
+  flex: 0 0 auto;
   background: var(--surface);
   transition:
     background-color 200ms var(--ease-emphasized),

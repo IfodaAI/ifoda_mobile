@@ -1,0 +1,43 @@
+{
+  "account": {
+    "profile": {
+      "fallbackName": "Foydalanuvchi"
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "theme": "Mavzu",
+      "language": "Til"
+    },
+    "themeSheet": {
+      "title": "Mavzu",
+      "options": {
+        "light": {
+          "label": "Yorug'",
+          "sub": "Light mode"
+        },
+        "dark": {
+          "label": "Qorong'i",
+          "sub": "Dark mode"
+        },
+        "system": {
+          "label": "Tizimga moslash",
+          "sub": "System"
+        }
+      }
+    },
+    "localeSheet": {
+      "title": "Til"
+    },
+    "logout": {
+      "cta": "Hisobdan chiqish",
+      "confirmTitle": "Chiqish",
+      "confirmMessage": "Hisobdan chiqishga ishonchingiz komilmi?",
+      "confirmCta": "Chiqish"
+    },
+    "common": {
+      "close": "Yopish",
+      "cancel": "Bekor qilish"
+    },
+    "version": "Versiya {version}"
+  }
+}

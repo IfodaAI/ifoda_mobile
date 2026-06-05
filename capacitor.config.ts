@@ -4,6 +4,10 @@ const config: CapacitorConfig = {
   appId: 'uz.ifoda.app',
   appName: 'Ifoda',
   webDir: 'dist',
+  server: {
+    url: 'http://10.0.2.2:5173',
+    cleartext: true,
+  },
   plugins: {
     // Route `fetch` / `XMLHttpRequest` through the native HTTP client
     // (URLSession on iOS, OkHttp on Android) instead of the WebView. Bypasses
@@ -21,6 +25,10 @@ const config: CapacitorConfig = {
     // island even if CSS safe-area padding is present (varies by iOS version,
     // WKWebView insets, and transparency). Turning overlay off makes the
     // WebView start below the status bar consistently.
+    // WebView sits BELOW the status bar (not under it). The status bar is its
+    // own strip whose color is set via StatusBar.setBackgroundColor() to match
+    // our surface. The system navigation bar is colored from MainActivity to
+    // match our bottom nav. No env() safe-area math needed on Android.
     StatusBar: {
       overlaysWebView: false,
     },

@@ -32,9 +32,9 @@
           <circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle>
         </svg>
       </div>
-      <h1 class="empty-title">Yuklab bo‘lmadi</h1>
+      <h1 class="empty-title">{{ t('orders.error.loadFailedTitle') }}</h1>
       <p class="empty-sub">{{ error }}</p>
-      <button class="cta" type="button" @click="load()">Qayta urinish</button>
+      <button class="cta" type="button" @click="load()">{{ t('orders.list.retry') }}</button>
     </div>
 
     <!-- Empty state -->
@@ -60,10 +60,10 @@
           ></path>
         </svg>
       </div>
-      <h1 class="empty-title">Hozircha buyurtma yo‘q</h1>
-      <p class="empty-sub">Mahsulotlardan tanlab, birinchi buyurtmangizni bering.</p>
+      <h1 class="empty-title">{{ t('orders.empty.list.title') }}</h1>
+      <p class="empty-sub">{{ t('orders.empty.list.message') }}</p>
       <button class="cta" type="button" @click="router.push('/products')">
-        Mahsulotlarga o‘tish
+        {{ t('orders.empty.list.cta') }}
       </button>
     </div>
 
@@ -102,10 +102,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useUiStore } from '../stores/ui'
 import { humanizeApiError, isGloballyHandled } from '../utils/errors'
 import { getOrders, type Order, type OrderStatus } from '../api/orders'
 
+const { t } = useI18n()
 const ui = useUiStore()
 const router = useRouter()
 const platform = __IFODA_PLATFORM__
@@ -116,11 +118,11 @@ const error = ref('')
 
 function statusLabel(s: OrderStatus) {
   const m: Record<OrderStatus, string> = {
-    PENDING: 'Kutilmoqda',
-    PROCESSING: 'Jarayonda',
-    IN_TRANSIT: 'Yo‘lda',
-    COMPLETED: 'Yetkazildi',
-    REJECTED: 'Bekor qilindi',
+    PENDING: t('orders.status.pending'),
+    PROCESSING: t('orders.status.processing'),
+    IN_TRANSIT: t('orders.status.inTransit'),
+    COMPLETED: t('orders.status.completed'),
+    REJECTED: t('orders.status.rejected'),
   }
   return m[s] ?? s
 }
@@ -208,8 +210,10 @@ onMounted(() => {
 
 <style scoped>
 .wrap {
-  min-height: 100vh;
-  padding: 12px 16px calc(96px + var(--safe-bottom, 0px)) 16px;
+  /* min-height: 100% — app-shell balandligini to'ldiradi, ortiq scroll
+     yaratmaydi. Content ko'p bo'lsa app-shell o'z-o'zidan scroll qiladi. */
+  min-height: 100%;
+  padding: 12px 16px calc(24px + var(--safe-bottom, 0px)) 16px;
   background: var(--bg);
   font-family: var(--font-sans);
 }

@@ -1,0 +1,164 @@
+{
+  "account": {
+    "profile": {
+      "fallbackName": "Пользователь"
+    },
+    "settings": {
+      "title": "Настройки",
+      "theme": "Тема",
+      "language": "Язык"
+    },
+    "themeSheet": {
+      "title": "Тема",
+      "options": {
+        "light": {
+          "label": "Светлая",
+          "sub": "Light mode"
+        },
+        "dark": {
+          "label": "Тёмная",
+          "sub": "Dark mode"
+        },
+        "system": {
+          "label": "Системная",
+          "sub": "System"
+        }
+      }
+    },
+    "localeSheet": {
+      "title": "Язык"
+    },
+    "logout": {
+      "cta": "Выйти",
+      "confirmTitle": "Выход",
+      "confirmMessage": "Вы уверены, что хотите выйти?",
+      "confirmCta": "Выйти"
+    },
+    "common": {
+      "close": "Закрыть",
+      "cancel": "Отмена"
+    },
+    "version": "Версия {version}"
+  },
+  "basket": {
+    "empty": {
+      "title": "Корзина пуста",
+      "message": "Выберите товары и добавьте в корзину — они появятся здесь.",
+      "cta": "К товарам"
+    },
+    "item": {
+      "meta": "{quantity} {unit} · {price} сум",
+      "decrease": "Уменьшить",
+      "increase": "Увеличить",
+      "remove": "Удалить"
+    },
+    "remove": {
+      "title": "Удалить из корзины",
+      "message": "Удалить \"{name}\" из корзины?",
+      "confirm": "Удалить",
+      "cancel": "Отмена"
+    },
+    "summary": {
+      "totalLabel": "Итого · {count} шт."
+    },
+    "checkout": {
+      "cta": "Оформить заказ"
+    },
+    "currency": {
+      "sum": "сум"
+    }
+  },
+  "login": {
+    "title": "Ifoda",
+    "tagline": "Агрохимическая защита · советы и покупки",
+    "cta": {
+      "continue": "Войти через Telegram",
+      "cancel": "Отмена"
+    },
+    "polling": {
+      "title": "Подтвердите в Telegram",
+      "subtitle": "Продолжите диалог с ботом"
+    },
+    "trust": {
+      "passwordless": "Без пароля · безопасно",
+      "fast": "~10 секунд"
+    },
+    "privacy": {
+      "title": "Конфиденциальность",
+      "subtitle": "Какие данные и как хранятся",
+      "intro": "Приложение использует Telegram для авторизации и предоставляет советы ИИ и покупку товаров.",
+      "storedHeading": "Хранимые данные",
+      "items": {
+        "telegram": {
+          "title": "Идентификатор Telegram",
+          "subtitle": "Только для вашей идентификации. Телефон и пароль не требуются."
+        },
+        "tokens": {
+          "title": "Токены авторизации",
+          "subtitle": "Безопасно хранятся на устройстве. Не передаются в сеть."
+        },
+        "camera": {
+          "title": "Камера и галерея",
+          "subtitle": "Только при отправке фото — по желанию."
+        }
+      },
+      "note": "Полная обновлённая версия будет позже. Сейчас здесь основные пункты.",
+      "acknowledge": "Понятно"
+    },
+    "error": {
+      "network": "Проблема с интернетом. Проверьте сеть.",
+      "expired": "Время вышло, попробуйте снова"
+    }
+  },
+  "nav": {
+    "products": "Товары",
+    "basket": "Корзина",
+    "chat": "Чат",
+    "orders": "Заказы",
+    "account": "Профиль"
+  },
+  "products": {
+    "search": {
+      "placeholder": "Поиск товаров..."
+    },
+    "common": {
+      "close": "Закрыть",
+      "loading": "Загрузка…",
+      "all": "Все"
+    },
+    "scrollTop": "Наверх",
+    "endMarker": "— Это всё —",
+    "card": {
+      "inBasket": "В корзине",
+      "inBasketLabel": "Уже в корзине"
+    },
+    "empty": {
+      "title": "Ничего не найдено",
+      "message": "Попробуйте изменить запрос."
+    },
+    "aiTip": {
+      "regionLabel": "Совет ИИ на сегодня",
+      "heading": "Совет ИИ на сегодня",
+      "askMore": "Подробнее у ИИ",
+      "chatPrompt": "Сегодняшний совет: \"{tip}\" — расскажите подробнее. Как это сделать, какие товары нужны и когда лучшее время?"
+    },
+    "filter": {
+      "label": "Фильтр",
+      "title": "Фильтр",
+      "category": "Категория",
+      "subcategory": "Подкатегория",
+      "noSubcategories": "В этой категории нет подкатегорий.",
+      "clear": "Сбросить",
+      "apply": "Применить",
+      "subtitleNone": "Фильтр не применён",
+      "subtitleApplied": "Применено фильтров: {count}"
+    },
+    "price": {
+      "unit": "сум"
+    },
+    "error": {
+      "loadFailed": "Не удалось загрузить товары.",
+      "loadMoreFailed": "Не удалось загрузить ещё. Проверьте интернет."
+    }
+  }
+}

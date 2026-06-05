@@ -21,6 +21,7 @@
 
     <div class="input-area">
       <button
+        type="button"
         class="attach-button"
         :disabled="disabled"
         @click="handlePickImage"
@@ -55,6 +56,7 @@
       </div>
 
       <button
+        type="button"
         class="send-button"
         :class="{ 'is-active': !!text.trim() && !disabled }"
         :disabled="disabled || !text.trim()"
@@ -64,17 +66,17 @@
         <svg
           v-if="!uploading"
           viewBox="0 0 24 24"
-          width="18"
-          height="18"
+          width="20"
+          height="20"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          stroke-width="2.4"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path d="M22 2 11 13" />
-          <path d="M22 2 15 22l-4-9-9-4 20-7Z" />
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
         </svg>
         <span v-else class="send-spinner" aria-hidden="true" />
       </button>
@@ -195,7 +197,7 @@ async function handlePickImage() {
 <style scoped>
 .input-wrap {
   position: relative;
-  padding: 8px 12px calc(10px + var(--safe-bottom, 0px)) 12px;
+  padding: 8px 12px var(--safe-bottom, 0px) 12px;
   background: var(--surface-elevated, var(--color-surface));
   border-top: 1px solid var(--separator, var(--color-border));
   backdrop-filter: var(--glass-blur, blur(20px));
@@ -207,7 +209,9 @@ async function handlePickImage() {
 }
 
 .p-android {
-  background: var(--surface-container-high, var(--surface-elevated));
+  /* chat-header bilan bir xil sirt — ko'zga yorqir urilmaydi.
+     S22 dynamic color (Material You) bilan ham organik chiqadi. */
+  background: var(--surface-container, var(--surface-elevated));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -318,8 +322,9 @@ async function handlePickImage() {
 }
 
 .p-android .input-area {
-  border-radius: 14px;
-  background: var(--surface-container-low, var(--surface-container));
+  border-radius: 22px;
+  background: var(--surface, var(--bg));
+  border-color: color-mix(in srgb, var(--separator) 70%, transparent);
 }
 
 .input-area:focus-within {
@@ -413,10 +418,10 @@ async function handlePickImage() {
 }
 
 .p-android .send-button {
-  border-radius: 12px;
+  border-radius: 50%;
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.18),
-    0 2px 6px rgba(0, 0, 0, 0.1);
+    0 1px 2px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .send-button.is-active:hover {
@@ -435,7 +440,7 @@ async function handlePickImage() {
 }
 
 .send-button svg {
-  transform: translateX(-1px);
+  transform: translateY(0);
 }
 
 .send-spinner {

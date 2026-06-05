@@ -1,0 +1,44 @@
+{
+  "login": {
+    "title": "Ifoda",
+    "tagline": "Agro Kimyo Himoya · maslahat va xarid",
+    "cta": {
+      "continue": "Telegram orqali kirish",
+      "cancel": "Bekor qilish"
+    },
+    "polling": {
+      "title": "Telegram'da tasdiqlang",
+      "subtitle": "Bot bilan suhbatni davom ettiring"
+    },
+    "trust": {
+      "passwordless": "Parolsiz · xavfsiz",
+      "fast": "~10 soniyada"
+    },
+    "privacy": {
+      "title": "Maxfiylik siyosati",
+      "subtitle": "Qaysi ma'lumotlar qanday saqlanadi",
+      "intro": "Ushbu ilova Telegram orqali avtorizatsiya qiladi va sizga AI maslahat hamda mahsulot xarid xizmatini taqdim etadi.",
+      "storedHeading": "Saqlanadigan ma'lumotlar",
+      "items": {
+        "telegram": {
+          "title": "Telegram identifikatori",
+          "subtitle": "Faqat sizni tanish uchun. Telefon va parol talab qilinmaydi."
+        },
+        "tokens": {
+          "title": "Avtorizatsiya tokenlari",
+          "subtitle": "Qurilmangizda xavfsiz saqlanadi. Tarmoqqa yuborilmaydi."
+        },
+        "camera": {
+          "title": "Kamera va galereya",
+          "subtitle": "Faqat rasm yuborganingizda — ixtiyoriy."
+        }
+      },
+      "note": "Yangilangan to'liq versiyaga keyinroq ulanasiz. Hozirda asosiy bandlar shu yerda.",
+      "acknowledge": "Tushunarli"
+    },
+    "error": {
+      "network": "Internet bilan muammo. Tarmoqni tekshiring.",
+      "expired": "Vaqt tugadi, qayta urinib ko'ring"
+    }
+  }
+}

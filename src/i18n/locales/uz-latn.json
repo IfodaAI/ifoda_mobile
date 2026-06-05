@@ -1,0 +1,310 @@
+{
+  "account": {
+    "profile": {
+      "fallbackName": "Foydalanuvchi"
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "theme": "Mavzu",
+      "language": "Til"
+    },
+    "themeSheet": {
+      "title": "Mavzu",
+      "options": {
+        "light": {
+          "label": "Yorug'",
+          "sub": "Light mode"
+        },
+        "dark": {
+          "label": "Qorong'i",
+          "sub": "Dark mode"
+        },
+        "system": {
+          "label": "Tizimga moslash",
+          "sub": "System"
+        }
+      }
+    },
+    "localeSheet": {
+      "title": "Til"
+    },
+    "logout": {
+      "cta": "Hisobdan chiqish",
+      "confirmTitle": "Chiqish",
+      "confirmMessage": "Hisobdan chiqishga ishonchingiz komilmi?",
+      "confirmCta": "Chiqish"
+    },
+    "common": {
+      "close": "Yopish",
+      "cancel": "Bekor qilish"
+    },
+    "version": "Versiya {version}"
+  },
+  "basket": {
+    "empty": {
+      "title": "Savatingiz bo'sh",
+      "message": "Mahsulot tanlab savatga qo'shing — bu yerda ko'rinadi.",
+      "cta": "Mahsulotlarga o'tish"
+    },
+    "item": {
+      "meta": "{quantity} {unit} · {price} so'm",
+      "decrease": "Kamaytirish",
+      "increase": "Ko'paytirish",
+      "remove": "Olib tashlash"
+    },
+    "remove": {
+      "title": "Savatdan olib tashlash",
+      "message": "\"{name}\" ni savatdan olib tashlamoqchimisiz?",
+      "confirm": "Olib tashlash",
+      "cancel": "Bekor qilish"
+    },
+    "summary": {
+      "totalLabel": "Jami · {count} ta"
+    },
+    "checkout": {
+      "cta": "Buyurtma berish"
+    },
+    "currency": {
+      "sum": "so‘m"
+    }
+  },
+  "login": {
+    "title": "Ifoda",
+    "tagline": "Agro Kimyo Himoya · maslahat va xarid",
+    "cta": {
+      "continue": "Telegram orqali kirish",
+      "cancel": "Bekor qilish"
+    },
+    "polling": {
+      "title": "Telegram'da tasdiqlang",
+      "subtitle": "Bot bilan suhbatni davom ettiring"
+    },
+    "trust": {
+      "passwordless": "Parolsiz · xavfsiz",
+      "fast": "~10 soniyada"
+    },
+    "privacy": {
+      "title": "Maxfiylik siyosati",
+      "subtitle": "Qaysi ma'lumotlar qanday saqlanadi",
+      "intro": "Ushbu ilova Telegram orqali avtorizatsiya qiladi va sizga AI maslahat hamda mahsulot xarid xizmatini taqdim etadi.",
+      "storedHeading": "Saqlanadigan ma'lumotlar",
+      "items": {
+        "telegram": {
+          "title": "Telegram identifikatori",
+          "subtitle": "Faqat sizni tanish uchun. Telefon va parol talab qilinmaydi."
+        },
+        "tokens": {
+          "title": "Avtorizatsiya tokenlari",
+          "subtitle": "Qurilmangizda xavfsiz saqlanadi. Tarmoqqa yuborilmaydi."
+        },
+        "camera": {
+          "title": "Kamera va galereya",
+          "subtitle": "Faqat rasm yuborganingizda — ixtiyoriy."
+        }
+      },
+      "note": "Yangilangan to'liq versiyaga keyinroq ulanasiz. Hozirda asosiy bandlar shu yerda.",
+      "acknowledge": "Tushunarli"
+    },
+    "error": {
+      "network": "Internet bilan muammo. Tarmoqni tekshiring.",
+      "expired": "Vaqt tugadi, qayta urinib ko'ring"
+    }
+  },
+  "nav": {
+    "products": "Mahsulotlar",
+    "basket": "Savat",
+    "chat": "Chat",
+    "orders": "Buyurtmalar",
+    "account": "Hisob"
+  },
+  "checkout": {
+    "empty": {
+      "title": "Savatingiz bo'sh",
+      "message": "Buyurtma uchun mahsulot tanlang.",
+      "cta": "Mahsulotlarga o'tish"
+    },
+    "summary": {
+      "count": "{count} ta mahsulot"
+    },
+    "delivery": {
+      "title": "Yetkazib berish",
+      "groupLabel": "Yetkazish turi",
+      "pickup": "Filialdan",
+      "delivery": "Manzilga"
+    },
+    "pickup": {
+      "locationDenied": "Lokatsiya o'chiq (eng yaqin filialni tanlash cheklanishi mumkin).",
+      "retryLocation": "Qayta so'rash",
+      "loading": "Filiallar yuklanmoqda...",
+      "changeBranch": "Boshqa filialni tanlash",
+      "sheetTitle": "Filialni tanlang",
+      "sheetGroupLabel": "Filiallar",
+      "branchLabelWithDistance": "{name} ({distance})"
+    },
+    "address": {
+      "label": "Manzil",
+      "placeholder": "Aniq manzil...",
+      "hint": "Xaritadan joy tanlang — manzil avtomatik to'ldiriladi; kerak bo'lsa qo'lda ham yozishingiz mumkin."
+    },
+    "payment": {
+      "title": "To'lov",
+      "groupLabel": "To'lov usuli",
+      "payme": "Payme",
+      "click": "Click",
+      "hint": "Yetkazib berish uchun to'lov usuli tanlanadi."
+    },
+    "contact": {
+      "title": "Aloqa",
+      "phoneLabel": "Telefon",
+      "phonePlaceholder": "+998 __ ___ __ __"
+    },
+    "submit": {
+      "totalLabel": "Jami · {count} ta",
+      "confirm": "Tasdiqlash",
+      "sending": "Yuborilmoqda..."
+    },
+    "sheet": {
+      "close": "Yopish",
+      "cancel": "Bekor qilish",
+      "select": "Tanlash"
+    },
+    "price": {
+      "format": "{value} so'm"
+    },
+    "distance": {
+      "meters": "{value} m",
+      "km": "{value} km",
+      "approx": "≈ {value}"
+    },
+    "error": {
+      "addressRequired": "Manzilni kiriting.",
+      "branchRequired": "Filialni tanlang.",
+      "branchesNotFound": "Filial topilmadi.",
+      "branchesLoadFailed": "Filiallar yuklanmadi.",
+      "orderFailed": "Buyurtma yaratilmadi."
+    },
+    "success": {
+      "orderCreated": "Buyurtma yaratildi."
+    }
+  },
+  "products": {
+    "search": {
+      "placeholder": "Mahsulot qidirish..."
+    },
+    "common": {
+      "close": "Yopish",
+      "loading": "Yuklanmoqda…",
+      "all": "Barchasi"
+    },
+    "scrollTop": "Yuqoriga qaytish",
+    "endMarker": "— Hammasi shu —",
+    "card": {
+      "inBasket": "Savatda",
+      "inBasketLabel": "Savatda mavjud"
+    },
+    "empty": {
+      "title": "Hech narsa topilmadi",
+      "message": "Qidiruvni o'zgartirib ko'ring."
+    },
+    "aiTip": {
+      "regionLabel": "Bugungi AI maslahat",
+      "heading": "Bugungi AI maslahat",
+      "askMore": "AI dan batafsil so'rash",
+      "chatPrompt": "Bugungi maslahat: \"{tip}\" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?"
+    },
+    "filter": {
+      "label": "Filtr",
+      "title": "Filtr",
+      "category": "Kategoriya",
+      "subcategory": "Subkategoriya",
+      "noSubcategories": "Bu kategoriyada subkategoriyalar yo'q.",
+      "clear": "Tozalash",
+      "apply": "Qo'llash",
+      "subtitleNone": "Filtr qo'llanmagan",
+      "subtitleApplied": "{count} ta filtr qo'llangan"
+    },
+    "price": {
+      "unit": "so‘m"
+    },
+    "error": {
+      "loadFailed": "Mahsulotlarni yuklab bo‘lmadi.",
+      "loadMoreFailed": "Yana yuklab bo‘lmadi. Internetni tekshiring."
+    },
+    "detail": {
+      "topBarTitle": "Mahsulot • {name}",
+      "error": {
+        "title": "Xatolik",
+        "retry": "Qayta urinish",
+        "loadFailed": "Mahsulot yuklanmadi."
+      },
+      "gallery": {
+        "cartShortcut": "Savatga o'tish",
+        "cartBadge": "Savatdagi son"
+      },
+      "ai": {
+        "askAbout": "AI dan ushbu mahsulot haqida so'rash",
+        "chatPrompt": "\"{name}\"{skuInfo} haqida batafsil ma'lumot bering: qanday ishlatiladi, dozasi, qaysi ekinlarga mos keladi?"
+      },
+      "sku": {
+        "selectLabel": "Tanlang",
+        "inCartBadge": "Savatdagi miqdor"
+      },
+      "description": {
+        "title": "Tavsif"
+      },
+      "cta": {
+        "addToCart": "Savatga qo'shish",
+        "justAdded": "Savatga qo'shildi",
+        "decrease": "Kamaytirish",
+        "increase": "Ko'paytirish"
+      },
+      "remove": {
+        "title": "Savatdan olib tashlash",
+        "message": "Ushbu variantni savatdan olib tashlamoqchimisiz?",
+        "confirm": "Olib tashlash",
+        "cancel": "Bekor qilish"
+      }
+    }
+  },
+  "orders": {
+    "status": {
+      "pending": "Kutilmoqda",
+      "processing": "Jarayonda",
+      "inTransit": "Yo‘lda",
+      "completed": "Yetkazildi",
+      "rejected": "Bekor qilindi"
+    },
+    "list": {
+      "retry": "Qayta urinish"
+    },
+    "detail": {
+      "numberLabel": "№",
+      "deliveryKey": "Yetkazish",
+      "addressKey": "Manzil",
+      "phoneKey": "Telefon",
+      "itemsTitle": "Mahsulotlar",
+      "paymentTitle": "To‘lov",
+      "paymentHint": "To‘lov linki tashqi brauzerda ochiladi.",
+      "retry": "Qayta urinish",
+      "unit": {
+        "piece": "dona"
+      }
+    },
+    "empty": {
+      "list": {
+        "title": "Hozircha buyurtma yo‘q",
+        "message": "Mahsulotlardan tanlab, birinchi buyurtmangizni bering.",
+        "cta": "Mahsulotlarga o‘tish"
+      },
+      "detail": {
+        "title": "Buyurtma topilmadi"
+      }
+    },
+    "error": {
+      "loadFailedTitle": "Yuklab bo‘lmadi",
+      "listFailed": "Buyurtmalarni yuklab bo‘lmadi.",
+      "detailFailed": "Buyurtma yuklanmadi.",
+      "paymentFailed": "Payment link olinmadi."
+    }
+  }
+}

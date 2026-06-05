@@ -1,0 +1,46 @@
+{
+  "products": {
+    "search": {
+      "placeholder": "Mahsulot qidirish..."
+    },
+    "common": {
+      "close": "Yopish",
+      "loading": "Yuklanmoqda…",
+      "all": "Barchasi"
+    },
+    "scrollTop": "Yuqoriga qaytish",
+    "endMarker": "— Hammasi shu —",
+    "card": {
+      "inBasket": "Savatda",
+      "inBasketLabel": "Savatda mavjud"
+    },
+    "empty": {
+      "title": "Hech narsa topilmadi",
+      "message": "Qidiruvni o'zgartirib ko'ring."
+    },
+    "aiTip": {
+      "regionLabel": "Bugungi AI maslahat",
+      "heading": "Bugungi AI maslahat",
+      "askMore": "AI dan batafsil so'rash",
+      "chatPrompt": "Bugungi maslahat: \"{tip}\" — bu haqida batafsil aytib bering. Qanday qilish kerak, qaysi mahsulotlar kerak va qachon eng yaxshi vaqt?"
+    },
+    "filter": {
+      "label": "Filtr",
+      "title": "Filtr",
+      "category": "Kategoriya",
+      "subcategory": "Subkategoriya",
+      "noSubcategories": "Bu kategoriyada subkategoriyalar yo'q.",
+      "clear": "Tozalash",
+      "apply": "Qo'llash",
+      "subtitleNone": "Filtr qo'llanmagan",
+      "subtitleApplied": "{count} ta filtr qo'llangan"
+    },
+    "price": {
+      "unit": "so‘m"
+    },
+    "error": {
+      "loadFailed": "Mahsulotlarni yuklab bo‘lmadi.",
+      "loadMoreFailed": "Yana yuklab bo‘lmadi. Internetni tekshiring."
+    }
+  }
+}

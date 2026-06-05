@@ -36,6 +36,7 @@
     "leaflet": "^1.9.4",
     "pinia": "^3.0.4",
     "vue": "^3.5.31",
+    "vue-i18n": "^11.4.4",
     "vue-router": "^5.0.4"
   },
   "devDependencies": {

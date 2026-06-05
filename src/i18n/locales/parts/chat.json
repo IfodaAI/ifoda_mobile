@@ -1,0 +1,66 @@
+{
+  "chat": {
+    "header": {
+      "back": "Orqaga",
+      "aiName": "AI Agronom",
+      "badge": "BETA"
+    },
+    "status": {
+      "connected": "Onlayn · 24/7 maslahat",
+      "connecting": "Ulanmoqda...",
+      "disconnected": "Ulanish uzildi",
+      "error": "Ulanish xatosi"
+    },
+    "empty": {
+      "eyebrow": "AI Agronom",
+      "title": "Agro savollar uchun shaxsiy maslahatchi",
+      "sub": "Yaproq rasmini yuboring yoki savol yozing — AI tezkor va aniq javob beradi.",
+      "chipsAria": "Imkoniyatlar",
+      "chip": {
+        "fast": "Tezkor javob",
+        "image": "Rasm tahlili",
+        "expert": "Mutaxassis bilim"
+      },
+      "hint": "Pastdagi maydonga savol yozing yoki tezkor savollardan birini tanlang.",
+      "retry": "Qayta urinish"
+    },
+    "typing": {
+      "aria": "AI yozmoqda"
+    },
+    "quickChips": {
+      "aria": "Tez savollar",
+      "camera": {
+        "label": "Rasmdan kasallik aniqlash"
+      },
+      "pest": {
+        "label": "Hasharot",
+        "message": "Ekinimda hasharot/zararkunanda paydo bo'ldi. Qanday dori qo'llashim kerak?"
+      },
+      "fertilizer": {
+        "label": "O'g'it maslahat",
+        "message": "Ekinlarimga qaysi o'g'it va qancha miqdorda berish kerak? Ekin turini va bosqichini ayting deb so'rang."
+      },
+      "irrigation": {
+        "label": "Sug'orish",
+        "message": "Bugungi ob-havo va ekin turiga qarab sug'orish vaqti va miqdori haqida maslahat ber."
+      },
+      "prevention": {
+        "label": "Profilaktika",
+        "message": "Kasallik va zararkunandalardan oldindan himoya qilish uchun qanday choralar ko'rish kerak?"
+      },
+      "planting": {
+        "label": "Ekish vaqti",
+        "message": "Hozirgi mavsum va hududim uchun qaysi ekinlarni ekish vaqti keldi?"
+      }
+    },
+    "error": {
+      "roomNotFound": "Room topilmadi.",
+      "sessionExpired": "Sessiya muddati tugagan. Qaytadan kiring.",
+      "initFailed": "Chat yuklanmadi. Internetni tekshirib qayta urinib ko‘ring.",
+      "loadMoreFailed": "Eski xabarlarni yuklab bo‘lmadi.",
+      "sendFailed": "Xabar yuborilmadi. Qayta urinib ko‘ring.",
+      "retryFailed": "Qayta yuborilmadi. Internetni tekshirib ko‘ring.",
+      "imageFailed": "Rasm yuborishda xatolik. Qayta urinib ko‘ring."
+    }
+  }
+}

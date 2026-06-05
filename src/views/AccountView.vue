@@ -47,7 +47,7 @@
 
     <!-- Settings -->
     <section class="ac__section">
-      <h2 class="ac__section-label">Sozlamalar</h2>
+      <h2 class="ac__section-label">{{ t('account.settings.title') }}</h2>
 
       <div class="ac__card">
         <!-- Theme row -->
@@ -68,7 +68,7 @@
             </svg>
           </span>
           <span class="ac__row-text">
-            <span class="ac__row-label">Mavzu</span>
+            <span class="ac__row-label">{{ t('account.settings.theme') }}</span>
             <span class="ac__row-value">{{ themeLabel }}</span>
           </span>
           <svg
@@ -106,7 +106,7 @@
             </svg>
           </span>
           <span class="ac__row-text">
-            <span class="ac__row-label">Til</span>
+            <span class="ac__row-label">{{ t('account.settings.language') }}</span>
             <span class="ac__row-value">{{ currentLocaleLabel }}</span>
           </span>
           <svg
@@ -141,10 +141,10 @@
           <line x1="21" y1="12" x2="9" y2="12" />
         </svg>
       </span>
-      <span class="ac__logout-text">Hisobdan chiqish</span>
+      <span class="ac__logout-text">{{ t('account.logout.cta') }}</span>
     </button>
 
-    <p class="ac__version">Versiya {{ APP_VERSION }}</p>
+    <p class="ac__version">{{ t('account.version', { version: APP_VERSION }) }}</p>
 
     <!-- ===== Theme sheet ===== -->
     <teleport to="body">
@@ -159,11 +159,11 @@
         <div class="ac__sheet" @click.stop>
           <div class="ac__sheet-handle" aria-hidden="true" />
           <div class="ac__sheet-head">
-            <h3 id="theme-sheet-title" class="ac__sheet-title">Mavzu</h3>
+            <h3 id="theme-sheet-title" class="ac__sheet-title">{{ t('account.themeSheet.title') }}</h3>
             <button
               class="ac__sheet-close"
               type="button"
-              aria-label="Yopish"
+              :aria-label="t('account.common.close')"
               @click="themeSheetOpen = false"
             >
               <svg
@@ -252,11 +252,11 @@
         <div class="ac__sheet" @click.stop>
           <div class="ac__sheet-handle" aria-hidden="true" />
           <div class="ac__sheet-head">
-            <h3 id="locale-sheet-title" class="ac__sheet-title">Til</h3>
+            <h3 id="locale-sheet-title" class="ac__sheet-title">{{ t('account.localeSheet.title') }}</h3>
             <button
               class="ac__sheet-close"
               type="button"
-              aria-label="Yopish"
+              :aria-label="t('account.common.close')"
               @click="localeSheetOpen = false"
             >
               <svg
@@ -312,6 +312,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { useChatStore } from '../stores/chat'
@@ -322,6 +323,7 @@ import { useSettingsStore, LOCALE_OPTIONS, type Locale, type Theme } from '../st
 import FlagIcon from '../components/FlagIcon.vue'
 import { APP_VERSION } from '../version'
 
+const { t } = useI18n()
 const router = useRouter()
 const auth = useAuthStore()
 const chat = useChatStore()
@@ -335,18 +337,28 @@ const platform = __IFODA_PLATFORM__
 const themeSheetOpen = ref(false)
 const localeSheetOpen = ref(false)
 
-const THEME_OPTIONS: ReadonlyArray<{ value: Theme; label: string; sub: string }> = [
-  { value: 'light', label: 'Yorug', sub: 'Light mode' },
-  { value: 'dark', label: "Qorong'i", sub: 'Dark mode' },
-]
+const THEME_OPTIONS = computed<ReadonlyArray<{ value: Theme; label: string; sub: string }>>(() => [
+  {
+    value: 'light',
+    label: t('account.themeSheet.options.light.label'),
+    sub: t('account.themeSheet.options.light.sub'),
+  },
+  {
+    value: 'dark',
+    label: t('account.themeSheet.options.dark.label'),
+    sub: t('account.themeSheet.options.dark.sub'),
+  },
+])
+
+const fallbackUserName = computed(() => t('account.profile.fallbackName'))
 
 const displayName = computed(() => {
-  return auth.user?.full_name || auth.user?.first_name || 'Foydalanuvchi'
+  return auth.user?.full_name || auth.user?.first_name || fallbackUserName.value
 })
 
 const initials = computed(() => {
   const name = displayName.value.trim()
-  if (!name || name === 'Foydalanuvchi') return 'IF'
+  if (!name || name === fallbackUserName.value) return 'IF'
   const parts = name.split(/\s+/).filter(Boolean)
   const first = parts[0]?.[0] ?? ''
   const second = parts[1]?.[0] ?? ''
@@ -363,7 +375,10 @@ const profilePictureUrl = computed<string | null>(() => {
 })
 
 const themeLabel = computed(() => {
-  return THEME_OPTIONS.find((o) => o.value === settings.theme)?.label ?? 'Yorug'
+  return (
+    THEME_OPTIONS.value.find((o) => o.value === settings.theme)?.label ??
+    t('account.themeSheet.options.light.label')
+  )
 })
 
 const currentLocaleLabel = computed(() => {
@@ -393,10 +408,10 @@ onMounted(async () => {
 
 async function handleLogout() {
   const ok = await ui.confirm({
-    title: 'Chiqish',
-    message: 'Hisobdan chiqishga ishonchingiz komilmi?',
-    confirmText: 'Chiqish',
-    cancelText: 'Bekor qilish',
+    title: t('account.logout.confirmTitle'),
+    message: t('account.logout.confirmMessage'),
+    confirmText: t('account.logout.confirmCta'),
+    cancelText: t('account.common.cancel'),
   })
   if (!ok) return
   chat.reset()
@@ -409,8 +424,12 @@ async function handleLogout() {
 
 <style scoped>
 .ac {
-  min-height: 100vh;
-  padding: 16px 16px calc(120px + var(--safe-bottom, 0px)) 16px;
+  height: 100%;
+  /* Profile sahifa scrollsiz — content app-shell ichiga sig'sin.
+     min-height: 100vh viewport balandligini majburlardi va spurious scroll
+     yaratardi (TopBar/BottomNav hisobga olinmasdan). */
+  overflow: hidden;
+  padding: calc(var(--safe-top, 0px) + 16px) 16px calc(20px + var(--safe-bottom, 0px)) 16px;
   background: var(--bg);
   display: flex;
   flex-direction: column;

@@ -1,0 +1,43 @@
+{
+  "orders": {
+    "status": {
+      "pending": "Kutilmoqda",
+      "processing": "Jarayonda",
+      "inTransit": "Yo‘lda",
+      "completed": "Yetkazildi",
+      "rejected": "Bekor qilindi"
+    },
+    "list": {
+      "retry": "Qayta urinish"
+    },
+    "detail": {
+      "numberLabel": "№",
+      "deliveryKey": "Yetkazish",
+      "addressKey": "Manzil",
+      "phoneKey": "Telefon",
+      "itemsTitle": "Mahsulotlar",
+      "paymentTitle": "To‘lov",
+      "paymentHint": "To‘lov linki tashqi brauzerda ochiladi.",
+      "retry": "Qayta urinish",
+      "unit": {
+        "piece": "dona"
+      }
+    },
+    "empty": {
+      "list": {
+        "title": "Hozircha buyurtma yo‘q",
+        "message": "Mahsulotlardan tanlab, birinchi buyurtmangizni bering.",
+        "cta": "Mahsulotlarga o‘tish"
+      },
+      "detail": {
+        "title": "Buyurtma topilmadi"
+      }
+    },
+    "error": {
+      "loadFailedTitle": "Yuklab bo‘lmadi",
+      "listFailed": "Buyurtmalarni yuklab bo‘lmadi.",
+      "detailFailed": "Buyurtma yuklanmadi.",
+      "paymentFailed": "Payment link olinmadi."
+    }
+  }
+}

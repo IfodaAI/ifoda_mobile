@@ -16,10 +16,10 @@
           <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
         </svg>
       </div>
-      <h2 class="co__empty-title">Savatingiz bo'sh</h2>
-      <p class="co__empty-sub">Buyurtma uchun mahsulot tanlang.</p>
+      <h2 class="co__empty-title">{{ t('checkout.empty.title') }}</h2>
+      <p class="co__empty-sub">{{ t('checkout.empty.message') }}</p>
       <button class="co__empty-cta" type="button" @click="router.replace('/products')">
-        Mahsulotlarga o'tish
+        {{ t('checkout.empty.cta') }}
       </button>
     </div>
 
@@ -33,7 +33,7 @@
           @click="orderListOpen = !orderListOpen"
         >
           <div class="co__sum-text">
-            <span class="co__sum-count">{{ cart.totalCount }} ta mahsulot</span>
+            <span class="co__sum-count">{{ t('checkout.summary.count', { count: cart.totalCount }) }}</span>
             <span class="co__sum-amount">{{ formatPrice(cart.totalAmount) }}</span>
           </div>
           <svg
@@ -64,8 +64,8 @@
 
       <!-- ===== Yetkazib berish ===== -->
       <section class="co__card">
-        <h2 class="co__sec-title">Yetkazib berish</h2>
-        <div class="co__seg" role="radiogroup" aria-label="Yetkazish turi">
+        <h2 class="co__sec-title">{{ t('checkout.delivery.title') }}</h2>
+        <div class="co__seg" role="radiogroup" :aria-label="t('checkout.delivery.groupLabel')">
           <button
             type="button"
             class="co__seg-btn"
@@ -87,7 +87,7 @@
               <path d="M5 9V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" />
               <path d="M4 9l1 11a2 2 0 0 0 2 1.8h10a2 2 0 0 0 2-1.8L20 9" />
             </svg>
-            <span>Filialdan</span>
+            <span>{{ t('checkout.delivery.pickup') }}</span>
           </button>
           <button
             type="button"
@@ -111,20 +111,20 @@
               <circle cx="6" cy="20" r="2" />
               <circle cx="18" cy="20" r="2" />
             </svg>
-            <span>Manzilga</span>
+            <span>{{ t('checkout.delivery.delivery') }}</span>
           </button>
         </div>
 
         <!-- Pickup branch -->
         <template v-if="deliveryMethod === 'PICK_UP'">
           <p v-if="pickupLocDenied" class="co__warn">
-            Lokatsiya o'chiq (eng yaqin filialni tanlash cheklanishi mumkin).
+            {{ t('checkout.pickup.locationDenied') }}
             <button type="button" class="co__link" @click="retryPickupLocation">
-              Qayta so'rash
+              {{ t('checkout.pickup.retryLocation') }}
             </button>
           </p>
 
-          <p v-if="branchesLoading" class="co__hint">Filiallar yuklanmoqda...</p>
+          <p v-if="branchesLoading" class="co__hint">{{ t('checkout.pickup.loading') }}</p>
           <p v-else-if="branchesLoadError" class="co__hint co__hint--err">
             {{ branchesLoadError }}
           </p>
@@ -169,7 +169,7 @@
             />
 
             <button type="button" class="co__branch-pick" @click="openBranchPicker">
-              <span>Boshqa filialni tanlash</span>
+              <span>{{ t('checkout.pickup.changeBranch') }}</span>
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -188,8 +188,13 @@
         <!-- Delivery address -->
         <template v-if="deliveryMethod === 'DELIVERY'">
           <label class="co__field">
-            <span class="co__field-label">Manzil</span>
-            <input v-model="address" class="co__input" type="text" placeholder="Aniq manzil..." />
+            <span class="co__field-label">{{ t('checkout.address.label') }}</span>
+            <input
+              v-model="address"
+              class="co__input"
+              type="text"
+              :placeholder="t('checkout.address.placeholder')"
+            />
           </label>
 
           <div class="co__geo">
@@ -200,10 +205,7 @@
               @change="onLocationChange"
             />
           </div>
-          <p class="co__hint">
-            Xaritadan joy tanlang — manzil avtomatik to'ldiriladi; kerak bo'lsa qo'lda ham
-            yozishingiz mumkin.
-          </p>
+          <p class="co__hint">{{ t('checkout.address.hint') }}</p>
         </template>
       </section>
 

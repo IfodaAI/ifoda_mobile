@@ -1,0 +1,164 @@
+{
+  "account": {
+    "profile": {
+      "fallbackName": "User"
+    },
+    "settings": {
+      "title": "Settings",
+      "theme": "Theme",
+      "language": "Language"
+    },
+    "themeSheet": {
+      "title": "Theme",
+      "options": {
+        "light": {
+          "label": "Light",
+          "sub": "Light mode"
+        },
+        "dark": {
+          "label": "Dark",
+          "sub": "Dark mode"
+        },
+        "system": {
+          "label": "System",
+          "sub": "System"
+        }
+      }
+    },
+    "localeSheet": {
+      "title": "Language"
+    },
+    "logout": {
+      "cta": "Log out",
+      "confirmTitle": "Log out",
+      "confirmMessage": "Are you sure you want to log out?",
+      "confirmCta": "Log out"
+    },
+    "common": {
+      "close": "Close",
+      "cancel": "Cancel"
+    },
+    "version": "Version {version}"
+  },
+  "basket": {
+    "empty": {
+      "title": "Your cart is empty",
+      "message": "Pick products and add them to your cart — they'll appear here.",
+      "cta": "Browse products"
+    },
+    "item": {
+      "meta": "{quantity} {unit} · {price} soʻm",
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "remove": "Remove"
+    },
+    "remove": {
+      "title": "Remove from cart",
+      "message": "Remove \"{name}\" from cart?",
+      "confirm": "Remove",
+      "cancel": "Cancel"
+    },
+    "summary": {
+      "totalLabel": "Total · {count} items"
+    },
+    "checkout": {
+      "cta": "Checkout"
+    },
+    "currency": {
+      "sum": "soʻm"
+    }
+  },
+  "login": {
+    "title": "Ifoda",
+    "tagline": "Agrochemicals · advice and shopping",
+    "cta": {
+      "continue": "Continue with Telegram",
+      "cancel": "Cancel"
+    },
+    "polling": {
+      "title": "Confirm in Telegram",
+      "subtitle": "Continue the chat with the bot"
+    },
+    "trust": {
+      "passwordless": "Passwordless · secure",
+      "fast": "~10 seconds"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "subtitle": "What we store and how",
+      "intro": "This app signs you in via Telegram and provides AI advice along with product shopping.",
+      "storedHeading": "What's stored",
+      "items": {
+        "telegram": {
+          "title": "Telegram ID",
+          "subtitle": "Only to identify you. No phone or password needed."
+        },
+        "tokens": {
+          "title": "Auth tokens",
+          "subtitle": "Stored securely on your device. Never sent to the network."
+        },
+        "camera": {
+          "title": "Camera and gallery",
+          "subtitle": "Only when you send a photo — optional."
+        }
+      },
+      "note": "The full updated version will be available later. For now, the key points are here.",
+      "acknowledge": "Got it"
+    },
+    "error": {
+      "network": "Network problem. Check your connection.",
+      "expired": "Timed out. Please try again."
+    }
+  },
+  "nav": {
+    "products": "Products",
+    "basket": "Cart",
+    "chat": "Chat",
+    "orders": "Orders",
+    "account": "Account"
+  },
+  "products": {
+    "search": {
+      "placeholder": "Search products..."
+    },
+    "common": {
+      "close": "Close",
+      "loading": "Loading…",
+      "all": "All"
+    },
+    "scrollTop": "Back to top",
+    "endMarker": "— That's all —",
+    "card": {
+      "inBasket": "In cart",
+      "inBasketLabel": "Already in cart"
+    },
+    "empty": {
+      "title": "Nothing found",
+      "message": "Try a different search."
+    },
+    "aiTip": {
+      "regionLabel": "Today's AI tip",
+      "heading": "Today's AI tip",
+      "askMore": "Ask AI for details",
+      "chatPrompt": "Today's tip: \"{tip}\" — tell me more about it. What should I do, what products do I need, and when is the best time?"
+    },
+    "filter": {
+      "label": "Filter",
+      "title": "Filter",
+      "category": "Category",
+      "subcategory": "Subcategory",
+      "noSubcategories": "No subcategories in this category.",
+      "clear": "Clear",
+      "apply": "Apply",
+      "subtitleNone": "No filters applied",
+      "subtitleApplied": "{count} filter(s) applied"
+    },
+    "price": {
+      "unit": "soʻm"
+    },
+    "error": {
+      "loadFailed": "Could not load products.",
+      "loadMoreFailed": "Could not load more. Check your connection."
+    }
+  }
+}

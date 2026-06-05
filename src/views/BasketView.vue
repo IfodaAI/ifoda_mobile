@@ -35,10 +35,10 @@
           />
         </svg>
       </div>
-      <h2 class="bs__empty-title">Savatingiz bo'sh</h2>
-      <p class="bs__empty-sub">Mahsulot tanlab savatga qo'shing — bu yerda ko'rinadi.</p>
+      <h2 class="bs__empty-title">{{ t('basket.empty.title') }}</h2>
+      <p class="bs__empty-sub">{{ t('basket.empty.message') }}</p>
       <button class="bs__empty-cta" type="button" @click="router.replace('/products')">
-        Mahsulotlarga o'tish
+        {{ t('basket.empty.cta') }}
       </button>
     </div>
 
@@ -69,7 +69,13 @@
           <div class="bs__info">
             <p class="bs__name">{{ it.productName }}</p>
             <p class="bs__meta">
-              {{ it.quantity }} {{ it.unit }} · {{ formatPriceShort(it.price) }} so'm
+              {{
+                t('basket.item.meta', {
+                  quantity: it.quantity,
+                  unit: it.unit,
+                  price: formatPriceShort(it.price),
+                })
+              }}
             </p>
             <p class="bs__line-total">{{ formatPrice(it.price * it.count) }}</p>
           </div>
@@ -78,7 +84,7 @@
             <button
               type="button"
               class="bs__step"
-              :aria-label="it.count > 1 ? 'Kamaytirish' : 'Olib tashlash'"
+              :aria-label="it.count > 1 ? t('basket.item.decrease') : t('basket.item.remove')"
               @click="onDec(it.skuId, it.count, it.productName)"
             >
               <svg
@@ -113,7 +119,7 @@
             <button
               type="button"
               class="bs__step"
-              aria-label="Ko'paytirish"
+              :aria-label="t('basket.item.increase')"
               @click="cart.inc(it.skuId)"
             >
               <svg
@@ -136,13 +142,15 @@
       <!-- Sticky summary bar -->
       <div class="bs__summary" :class="`bs__summary--${platform}`">
         <div class="bs__total">
-          <span class="bs__total-label">Jami · {{ cart.totalCount }} ta</span>
+          <span class="bs__total-label">{{
+            t('basket.summary.totalLabel', { count: cart.totalCount })
+          }}</span>
           <span class="bs__total-sum">{{ formatPrice(cart.totalAmount) }}</span>
         </div>
 
         <button class="bs__order" type="button" @click="openCheckout">
           <ShoppingCartIcon :size="20" />
-          <span>Buyurtma berish</span>
+          <span>{{ t('basket.checkout.cta') }}</span>
         </button>
       </div>
     </template>
@@ -152,10 +160,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useUiStore } from '../stores/ui'
 import { useCartStore } from '../stores/cart'
 import ShoppingCartIcon from '../components/icons/ShoppingCartIcon.vue'
 
+const { t } = useI18n()
 const router = useRouter()
 const ui = useUiStore()
 const cart = useCartStore()
@@ -170,10 +180,11 @@ onMounted(async () => {
 })
 
 function formatPrice(v: number) {
+  const sum = t('basket.currency.sum')
   try {
-    return new Intl.NumberFormat('uz-UZ').format(v) + ' so‘m'
+    return new Intl.NumberFormat('uz-UZ').format(v) + ' ' + sum
   } catch {
-    return `${v} so‘m`
+    return `${v} ${sum}`
   }
 }
 
@@ -193,10 +204,10 @@ function goToProduct(productId: string) {
 async function onDec(skuId: string, count: number, name: string) {
   if (count <= 1) {
     const ok = await ui.confirm({
-      title: 'Savatdan olib tashlash',
-      message: `"${name}" ni savatdan olib tashlamoqchimisiz?`,
-      confirmText: 'Olib tashlash',
-      cancelText: 'Bekor qilish',
+      title: t('basket.remove.title'),
+      message: t('basket.remove.message', { name }),
+      confirmText: t('basket.remove.confirm'),
+      cancelText: t('basket.remove.cancel'),
     })
     if (!ok) return
   }
@@ -211,8 +222,13 @@ function openCheckout() {
 <style scoped>
 /* ===== Main view (list + summary + empty/loading) ===== */
 .bs {
-  min-height: 100vh;
-  padding: 12px 12px calc(180px + var(--safe-bottom, 0px)) 12px;
+  /* 100% (not 100vh) so the page fits the scroll container; vh is the full
+     viewport and would exceed .app-shell (which gives room to TopBar + nav),
+     forcing scroll even when there is only one item. Padding-bottom is now
+     just breathing room — BottomNav is in flow, not fixed, so nothing to
+     clear. */
+  min-height: 100%;
+  padding: 12px;
   background: var(--bg);
   display: flex;
   flex-direction: column;

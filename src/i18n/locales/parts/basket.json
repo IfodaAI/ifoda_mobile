@@ -1,0 +1,30 @@
+{
+  "basket": {
+    "empty": {
+      "title": "Savatingiz bo'sh",
+      "message": "Mahsulot tanlab savatga qo'shing — bu yerda ko'rinadi.",
+      "cta": "Mahsulotlarga o'tish"
+    },
+    "item": {
+      "meta": "{quantity} {unit} · {price} so'm",
+      "decrease": "Kamaytirish",
+      "increase": "Ko'paytirish",
+      "remove": "Olib tashlash"
+    },
+    "remove": {
+      "title": "Savatdan olib tashlash",
+      "message": "\"{name}\" ni savatdan olib tashlamoqchimisiz?",
+      "confirm": "Olib tashlash",
+      "cancel": "Bekor qilish"
+    },
+    "summary": {
+      "totalLabel": "Jami · {count} ta"
+    },
+    "checkout": {
+      "cta": "Buyurtma berish"
+    },
+    "currency": {
+      "sum": "so‘m"
+    }
+  }
+}

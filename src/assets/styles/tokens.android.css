@@ -109,11 +109,15 @@
   --dur-slow: 500ms;
   --dur-modal: 600ms;
 
-  /* ---------- Safe area ---------- */
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
+  /* ---------- Safe area ----------
+   * Android WebView does NOT auto-populate env(safe-area-inset-*) — MainActivity
+   * pushes the real insets into --android-safe-* via JS on every layout pass.
+   * We prefer those values; env() stays as a fallback for cases where the
+   * native bridge hasn't fired yet (e.g. first frame). */
+  --safe-top: var(--android-safe-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--android-safe-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--android-safe-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--android-safe-right, env(safe-area-inset-right, 0px));
   --safe-area-inset-top: var(--safe-top);
   --safe-area-inset-bottom: var(--safe-bottom);
   --safe-top-padded: calc(var(--safe-top) + 2px);
@@ -196,6 +200,16 @@ body {
   font: var(--text-body-md);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Lock the document itself so overscroll bounce can't drag fixed top/bottom
+     bars with it. The scroll container is .app-shell inside #app. */
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#app {
+  height: 100%;
+  overflow: hidden;
 }
 
 button,

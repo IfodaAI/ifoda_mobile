@@ -13,8 +13,8 @@
           <img src="/logo.png" alt="Ifoda" class="login__logo" />
         </div>
 
-        <h1 class="login__title">Ifoda</h1>
-        <p class="login__tagline">Agro&nbsp;Kimyo Himoya · maslahat va xarid</p>
+        <h1 class="login__title">{{ t('login.title') }}</h1>
+        <p class="login__tagline">{{ t('login.tagline') }}</p>
       </section>
 
       <!-- Action zone -->
@@ -25,16 +25,16 @@
             <div class="login__polling-inner">
               <Spinner size="md" />
               <div class="login__polling-text">
-                <div class="login__polling-title">Telegram'da tasdiqlang</div>
+                <div class="login__polling-title">{{ t('login.polling.title') }}</div>
                 <div class="login__polling-sub">
-                  Bot bilan suhbatni davom ettiring ·
+                  {{ t('login.polling.subtitle') }} ·
                   <span class="login__mono">{{ pollingSeconds }}s</span>
                 </div>
               </div>
             </div>
             <Progress indeterminate />
             <div class="login__polling-actions">
-              <Button variant="ghost" size="sm" @click="cancelPolling">Bekor qilish</Button>
+              <Button variant="ghost" size="sm" @click="cancelPolling">{{ t('login.cta.cancel') }}</Button>
             </div>
           </Card>
 
@@ -56,7 +56,7 @@
                   />
                 </svg>
               </template>
-              Telegram orqali kirish
+              {{ t('login.cta.continue') }}
             </Button>
 
             <div class="login__trust">
@@ -74,7 +74,7 @@
                   <rect x="3" y="11" width="18" height="11" rx="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <span>Parolsiz · xavfsiz</span>
+                <span>{{ t('login.trust.passwordless') }}</span>
               </div>
               <div class="login__trust-divider" />
               <div class="login__trust-item">
@@ -91,7 +91,7 @@
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
-                <span>~10 soniyada</span>
+                <span>{{ t('login.trust.fast') }}</span>
               </div>
             </div>
           </div>
@@ -101,7 +101,7 @@
       <!-- Footer -->
       <footer class="login__footer">
         <button class="login__privacy" type="button" @click="isPrivacyOpen = true">
-          Maxfiylik siyosati
+          {{ t('login.privacy.title') }}
         </button>
       </footer>
     </main>
@@ -109,18 +109,17 @@
     <!-- Privacy policy sheet -->
     <Sheet
       v-model="isPrivacyOpen"
-      title="Maxfiylik siyosati"
-      subtitle="Qaysi ma'lumotlar qanday saqlanadi"
+      :title="t('login.privacy.title')"
+      :subtitle="t('login.privacy.subtitle')"
     >
       <p class="login__policy-text">
-        Ushbu ilova Telegram orqali avtorizatsiya qiladi va sizga AI maslahat hamda mahsulot xarid
-        xizmatini taqdim etadi.
+        {{ t('login.privacy.intro') }}
       </p>
 
-      <h3 class="login__policy-h">Saqlanadigan ma'lumotlar</h3>
+      <h3 class="login__policy-h">{{ t('login.privacy.storedHeading') }}</h3>
       <ListItem
-        title="Telegram identifikatori"
-        subtitle="Faqat sizni tanish uchun. Telefon va parol talab qilinmaydi."
+        :title="t('login.privacy.items.telegram.title')"
+        :subtitle="t('login.privacy.items.telegram.subtitle')"
         no-border
         chevron
       >
@@ -144,8 +143,8 @@
         </template>
       </ListItem>
       <ListItem
-        title="Avtorizatsiya tokenlari"
-        subtitle="Qurilmangizda xavfsiz saqlanadi. Tarmoqqa yuborilmaydi."
+        :title="t('login.privacy.items.tokens.title')"
+        :subtitle="t('login.privacy.items.tokens.subtitle')"
         no-border
         chevron
       >
@@ -169,8 +168,8 @@
         </template>
       </ListItem>
       <ListItem
-        title="Kamera va galereya"
-        subtitle="Faqat rasm yuborganingizda — ixtiyoriy."
+        :title="t('login.privacy.items.camera.title')"
+        :subtitle="t('login.privacy.items.camera.subtitle')"
         no-border
         chevron
       >
@@ -197,11 +196,11 @@
       </ListItem>
 
       <Alert tone="info" style="margin-top: 12px">
-        Yangilangan to'liq versiyaga keyinroq ulanasiz. Hozirda asosiy bandlar shu yerda.
+        {{ t('login.privacy.note') }}
       </Alert>
 
       <template #footer>
-        <Button block @click="isPrivacyOpen = false">Tushunarli</Button>
+        <Button block @click="isPrivacyOpen = false">{{ t('login.privacy.acknowledge') }}</Button>
       </template>
     </Sheet>
   </div>
@@ -210,6 +209,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { Preferences } from '@capacitor/preferences'
 import { useAuthStore } from '../stores/auth'
 import { openExternalUrl } from '../utils/openExternalUrl'
@@ -223,6 +223,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { Progress } from '@/components/ui/Progress'
 import { ListItem } from '@/components/ui/ListItem'
 
+const { t } = useI18n()
 const router = useRouter()
 const auth = useAuthStore()
 
@@ -252,7 +253,7 @@ async function handleLogin() {
     await openExternalUrl(tg_url)
     await startPolling(token)
   } catch (err) {
-    error.value = humanizeApiError(err) ?? 'Internet bilan muammo. Tarmoqni tekshiring.'
+    error.value = humanizeApiError(err) ?? t('login.error.network')
     if (import.meta.env.DEV) console.error('Login error:', err)
   } finally {
     isLoading.value = false
@@ -322,7 +323,7 @@ async function startPolling(token: string) {
         return
       }
       if (result.status === 'expired') {
-        stop("Vaqt tugadi, qayta urinib ko'ring")
+        stop(t('login.error.expired'))
         return
       }
     } catch (err) {
@@ -408,6 +409,7 @@ onUnmounted(() => {
   border-radius: 50%;
   filter: blur(80px);
   opacity: 0.35;
+  will-change: opacity;
 }
 .login__glow--1 {
   top: -80px;
@@ -423,6 +425,19 @@ onUnmounted(() => {
   height: 360px;
   background: radial-gradient(circle, var(--brand), transparent 70%);
   opacity: 0.22;
+}
+
+/* Dark theme: yashil glow juda yorqin chiqib fonni "kemtilgan" qilardi.
+   Opacity va blur yumshatildi, mix-blend bilan fon bilan organik qo'shildi. */
+[data-theme='dark'] .login__glow {
+  filter: blur(110px);
+  mix-blend-mode: screen;
+}
+[data-theme='dark'] .login__glow--1 {
+  opacity: 0.18;
+}
+[data-theme='dark'] .login__glow--2 {
+  opacity: 0.12;
 }
 
 .login__inner {

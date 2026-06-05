@@ -22,10 +22,20 @@ import { humanizeApiError, isGloballyHandled } from './utils/errors'
 import { devWarn } from './utils/devLog'
 import { useUiStore } from './stores/ui'
 import { App as CapApp } from '@capacitor/app'
+import { StatusBar, Style as StatusBarStyle } from '@capacitor/status-bar'
+import { Capacitor, registerPlugin } from '@capacitor/core'
+
+interface ThemeBarsPlugin {
+  setTheme(options: { isDark: boolean }): Promise<void>
+}
+// Used only as a fallback when no route is active yet (boot). Per-route bar
+// colors are handled by composables/useSystemBars.ts via setColors().
+const ThemeBars = registerPlugin<ThemeBarsPlugin>('ThemeBars')
 import { sentryBeforeSend } from './utils/sentryRedact'
 // Import env early so misconfigured production builds fail at boot,
 // before any network call is made with a wrong endpoint.
 import './utils/env'
+import { i18n, setI18nLocale } from './i18n'
 
 const app = createApp(App)
 
@@ -62,6 +72,13 @@ if (typeof sentryDsn === 'string' && sentryDsn.trim().length > 0) {
 
 app.use(createPinia())
 app.use(router)
+app.use(i18n)
+
+// Keep vue-i18n locale in sync with the settings store. Loaded via a tiny
+// post-mount subscription so the initial locale (read in i18n module) and any
+// later changes from the AccountView language sheet both flow through.
+import { useSettingsStore } from './stores/settings'
+import { watch } from 'vue'
 
 // Android hardware back button:
 // - If router has history: go back
@@ -134,3 +151,36 @@ window.addEventListener('error', (event) => {
 })
 
 app.mount('#app')
+
+// Sync vue-i18n locale with settings store (so the language sheet in
+// AccountView updates the UI without a reload).
+{
+  const settings = useSettingsStore()
+  setI18nLocale(settings.locale)
+  watch(
+    () => settings.locale,
+    (next) => setI18nLocale(next),
+  )
+}
+
+// Status bar icon brightness mirrors the active in-app theme so manual
+// overrides (useTheme: 'light'/'dark') stay in sync. Background color is
+// painted by MainActivity's custom backdrop views (Android 15+ ignores
+// setBackgroundColor) — we don't fight it here.
+if (Capacitor.isNativePlatform()) {
+  const applyStatusBar = () => {
+    const isDark = document.documentElement.dataset.theme === 'dark'
+    // Status bar icon brightness (Style.Light = dark icons on light bg).
+    StatusBar.setStyle({
+      style: isDark ? StatusBarStyle.Dark : StatusBarStyle.Light,
+    }).catch(() => {})
+    // Native bar backdrop colors (Android 15+ painted by MainActivity).
+    if (Capacitor.getPlatform() === 'android') {
+      ThemeBars.setTheme({ isDark }).catch(() => {})
+    }
+  }
+  applyStatusBar()
+
+  const observer = new MutationObserver(applyStatusBar)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+}

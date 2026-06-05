@@ -4,19 +4,26 @@ import { SecureStorage } from '@aparajita/capacitor-secure-storage'
 
 const PREFIX = 'ifodaai_'
 
-let prefixReady = false
+// Single-flight promise so concurrent callers all await the same
+// `setKeyPrefix` operation. Previously we used a boolean flag flipped BEFORE
+// the await, which let a second concurrent caller skip the wait and run
+// `SecureStorage.get(...)` before the prefix was actually applied —
+// returning null for keys that were stored under the prefix in a prior
+// session. Caused tokens to look "lost" on every cold start.
+let prefixPromise: Promise<void> | null = null
 
-async function ensurePrefix() {
-  if (prefixReady) return
-  prefixReady = true
-  try {
-    // Prefix native platforms only (web uses localStorage in plugin)
-    if (Capacitor.isNativePlatform()) {
-      await SecureStorage.setKeyPrefix(PREFIX)
+function ensurePrefix(): Promise<void> {
+  if (prefixPromise) return prefixPromise
+  prefixPromise = (async () => {
+    try {
+      if (Capacitor.isNativePlatform()) {
+        await SecureStorage.setKeyPrefix(PREFIX)
+      }
+    } catch {
+      // ignore — fall back to unprefixed keys
     }
-  } catch {
-    // ignore
-  }
+  })()
+  return prefixPromise
 }
 
 function prefKey(key: string) {

@@ -38,6 +38,12 @@ export default defineConfig(({ mode }) => {
       __IFODA_PLATFORM__: JSON.stringify(platform),
     },
     plugins: [platformResolver(platform), vue()],
+    server: {
+      // Allow Android emulator (10.0.2.2) + LAN devices to load HMR client.
+      // Vite 8 strict-checks Host header by default.
+      host: '0.0.0.0',
+      allowedHosts: true,
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
