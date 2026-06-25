@@ -346,6 +346,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { Geolocation } from '@capacitor/geolocation'
 import { useUiStore } from '../stores/ui'
 import { useAuthStore } from '../stores/auth'
@@ -360,6 +361,7 @@ import { haversineKm, pickNearestBranch, sortBranchesByDistance } from '../utils
 const LocationPicker = defineAsyncComponent(() => import('../components/LocationPicker.vue'))
 const BranchMapPreview = defineAsyncComponent(() => import('../components/BranchMapPreview.vue'))
 
+const { t } = useI18n()
 const router = useRouter()
 const ui = useUiStore()
 const auth = useAuthStore()

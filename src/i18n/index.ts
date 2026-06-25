@@ -18,15 +18,19 @@ function readInitialLocale(): Locale {
   return 'uz-latn'
 }
 
+// uz-cyrl / ru / en hozir uz-latn dagi `checkout` va `orders` namespacelaridan
+// kambag'al — vue-i18n `fallbackLocale: 'uz-latn'` orqali avtomatik fallback qiladi,
+// shuning uchun type'ni MessageSchema'ga cast qilamiz. TODO: tarjima qo'shilgach
+// olib tashlash.
 export const i18n = createI18n<[MessageSchema], Locale>({
   legacy: false,
   locale: readInitialLocale(),
   fallbackLocale: 'uz-latn',
   messages: {
     'uz-latn': uzLatn,
-    'uz-cyrl': uzCyrl,
-    ru: ru,
-    en: en,
+    'uz-cyrl': uzCyrl as MessageSchema,
+    ru: ru as MessageSchema,
+    en: en as MessageSchema,
   },
   // Treat missing keys as warnings only, not errors — so the app still renders
   // during incremental rollout.
@@ -34,7 +38,11 @@ export const i18n = createI18n<[MessageSchema], Locale>({
   fallbackWarn: false,
 })
 
+type I18nGlobal = {
+  locale: { value: Locale }
+}
+
 export function setI18nLocale(locale: Locale) {
-  i18n.global.locale.value = locale
-  document.documentElement.lang = locale === 'uz-cyrl' ? 'uz-Cyrl' : locale.split('-')[0]
+  ;(i18n.global as unknown as I18nGlobal).locale.value = locale
+  document.documentElement.lang = locale === 'uz-cyrl' ? 'uz-Cyrl' : (locale.split('-')[0] ?? 'uz')
 }

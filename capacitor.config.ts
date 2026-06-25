@@ -1,13 +1,21 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+// Live-reload Vite dev serverdan ishlatish uchun:
+//   CAP_LIVE_RELOAD=1 npx cap sync android
+// Release build'da bu o'zgaruvchi berilmaydi va `server` bloki qo'shilmaydi
+// (aks holda APK/AAB emulatordagi URL'ga ulanmoqchi bo'lib oq ekran beradi).
+const isLiveReload = process.env.CAP_LIVE_RELOAD === '1';
+
 const config: CapacitorConfig = {
   appId: 'uz.ifoda.app',
   appName: 'Ifoda',
   webDir: 'dist',
-  server: {
-    url: 'http://10.0.2.2:5173',
-    cleartext: true,
-  },
+  ...(isLiveReload && {
+    server: {
+      url: 'http://10.0.2.2:5175',
+      cleartext: true,
+    },
+  }),
   plugins: {
     // Route `fetch` / `XMLHttpRequest` through the native HTTP client
     // (URLSession on iOS, OkHttp on Android) instead of the WebView. Bypasses

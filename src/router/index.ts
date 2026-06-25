@@ -9,7 +9,6 @@ import BasketView from '../views/BasketView.vue'
 import CheckoutView from '../views/CheckoutView.vue'
 import ProductDetailView from '../views/ProductDetailView.vue'
 import OrderDetailView from '../views/OrderDetailView.vue'
-import DesignSystemView from '../views/DesignSystemView.vue'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -20,11 +19,6 @@ const routes: RouteRecordRaw[] = [
     path: '/login',
     component: LoginView,
     name: 'login',
-  },
-  {
-    path: '/design-system',
-    component: DesignSystemView,
-    name: 'design_system',
   },
   {
     path: '/chat',
